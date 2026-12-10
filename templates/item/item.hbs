@@ -1,0 +1,51 @@
+<section class="spu-item">
+  <header class="spu-header">
+    <img class="portrait" src="{{item.img}}" alt="{{item.name}}" data-action="editImage" data-edit="img">
+    <div class="identity">
+      <input class="name" type="text" name="name" value="{{item.name}}" placeholder="{{localize 'SPU.Sheet.name'}}">
+      <span class="concept">{{typeLabel}}</span>
+    </div>
+  </header>
+  <div class="details">
+    {{#each details}}
+      {{#if checkboxes}}
+      {{formGroup field name=name value=value localize=true type="checkboxes" classes="stacked"}}
+      {{else}}
+      {{formGroup field name=name value=value localize=true}}
+      {{/if}}
+    {{/each}}
+  </div>
+  {{#if hasEnhancements}}
+  <h3 class="spu-title">{{localize "SPU.Item.enhancements"}}
+    {{#if editable}}<a class="add" data-action="enhancementAdd" data-tooltip="{{localize 'SPU.Item.enhancement.add'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
+  </h3>
+  {{#if enhancements.length}}
+  <ol class="spu-enhancements">
+    {{#each enhancements}}
+    <li data-index="{{index}}">
+      <input type="hidden" name="system.enhancements.{{index}}.id" value="{{id}}">
+      <input class="value" type="number" name="system.enhancements.{{index}}.value" value="{{value}}" min="1" max="3" step="1" aria-label="{{localize 'SPU.Item.enhancement.value'}}" data-tooltip="{{localize 'SPU.Item.enhancement.value'}}">
+      <input class="label" type="text" name="system.enhancements.{{index}}.label" value="{{label}}" placeholder="{{localize 'SPU.Item.enhancement.label'}}">
+      <input class="hint" type="text" name="system.enhancements.{{index}}.hint" value="{{hint}}" placeholder="{{localize 'SPU.Item.enhancement.hint'}}">
+      <label class="stacks" data-tooltip="{{localize 'SPU.Item.enhancement.stackingHint'}}"><input type="checkbox" name="system.enhancements.{{index}}.stacking" {{checked stacking}}> {{localize "SPU.Item.enhancement.stacking"}}</label>
+      {{#if @root.editable}}<a data-action="enhancementDelete" data-tooltip="{{localize 'SPU.Item.enhancement.delete'}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+    </li>
+    {{/each}}
+  </ol>
+  {{else}}
+  <p class="hint">{{localize "SPU.Item.enhancement.none"}}</p>
+  {{/if}}
+  {{/if}}
+  <h3 class="spu-title">{{localize "SPU.Item.description"}}</h3>
+  {{formInput descriptionField name="system.description" value=system.description enriched=enrichedDescription toggled=true}}
+  {{#if afterDetails.length}}
+  <h3 class="spu-title">{{afterLabel}}</h3>
+  <div class="details">
+    {{#each afterDetails}}{{formGroup field name=name value=value localize=true}}{{/each}}
+  </div>
+  {{/if}}
+  {{#each extraHTML}}
+  <h3 class="spu-title">{{label}}</h3>
+  {{formInput field name=name value=value enriched=enriched toggled=true}}
+  {{/each}}
+</section>

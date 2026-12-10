@@ -1,0 +1,34 @@
+<header class="spu-header atg-header">
+  <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" data-action="editImage" data-edit="img">
+  <div class="identity">
+    <input class="name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'SPU.Sheet.name'}}">
+    <input class="concept" type="text" name="system.concept" value="{{system.concept}}" placeholder="{{localize 'SPU.Sheet.concept'}}">
+    <div class="atg-paths">
+      <span><em>{{localize "SPU.AtG.profession"}}</em> {{#if atg.profession}}{{atg.profession}}{{else}}—{{/if}}</span>
+      <span><em>{{localize "SPU.AtG.heritage"}}</em> {{#if atg.heritage}}{{atg.heritage}}{{else}}—{{/if}}</span>
+      <span><em>{{localize "SPU.AtG.upbringing"}}</em> {{#if atg.upbringing}}{{atg.upbringing}}{{else}}—{{/if}}</span>
+    </div>
+    <div class="xp">
+      <label>{{localize "SPU.Experience.total"}} <input type="number" name="system.experience.total" value="{{system.experience.total}}" min="0" step="1"></label>
+      <label>{{localize "SPU.Experience.spent"}} <input type="number" name="system.experience.spent" value="{{system.experience.spent}}" min="0" step="1"></label>
+      <span class="unspent">{{localize "SPU.Experience.unspent"}} <strong>{{system.experience.unspent}}</strong></span>
+      <label>{{localize "SPU.Sheet.game"}} <select name="system.game">{{selectOptions games selected=system.game}}</select></label>
+    </div>
+  </div>
+  <div class="badges">
+    <label class="badge" data-tooltip="{{localize 'SPU.Stat.defenseHint'}}">
+      <span>{{localize "SPU.Stat.defense"}}</span>
+      <input type="number" name="system.defense.value" value="{{system.defense.value}}" min="0" step="1">
+    </label>
+    <label class="badge" data-tooltip="{{localize 'SPU.Stat.integrityHint'}}">
+      <span>{{localize "SPU.Stat.integrity"}}</span>
+      <input type="number" name="system.integrity.value" value="{{system.integrity.value}}" min="0" step="1">
+    </label>
+    <button type="button" class="badge rollable" data-action="roll" data-pool="{{system.initiative.value}}"
+            data-label="{{localize 'SPU.Stat.initiative'}}" data-tooltip="{{localize 'SPU.Stat.initiativeHint'}}">
+      <span>{{localize "SPU.Stat.initiative"}}</span>
+      <strong>{{system.initiative.value}}</strong>
+    </button>
+  </div>
+  <img class="spu-logo atg-logo" src="{{atg.logo}}" alt="At the Gates">
+</header>

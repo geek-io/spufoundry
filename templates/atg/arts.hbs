@@ -1,0 +1,69 @@
+<section class="tab {{tab.cssClass}} spu-tab" data-group="primary" data-tab="arts">
+
+  <h3 class="spu-title">{{localize "SPU.Section.techniques"}} <small>{{#if atg.arts}}{{localize "SPU.AtG.yourArts"}}: {{atg.arts}}{{else}}{{localize "SPU.AtG.techniquesHint"}}{{/if}}</small>
+    <a class="add" data-action="itemCreate" data-type="technique" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <p class="atg-pool{{#if atg.momentum.ready}} ready{{/if}}{{#if atg.momentum.desperate}} desperate{{/if}}">
+    {{localize "SPU.Momentum.label"}} <strong>{{atg.momentum.value}}</strong>{{#if atg.momentum.max}} / {{atg.momentum.max}}{{/if}}
+    {{#if atg.momentum.ready}}<span class="tag">{{localize "SPU.Momentum.ready"}}</span>{{/if}}
+    {{#if atg.momentum.desperate}}<span class="tag">{{localize "SPU.Momentum.desperate"}}</span>{{/if}}
+  </p>
+  <ol class="item-list atg-techniques">
+    {{#each techniques}}
+    <li class="item atg-entry" data-item-id="{{item.id}}">
+      <div class="atg-line">
+        <img src="{{item.img}}" alt="">
+        <a class="item-name" data-action="itemEdit">{{item.name}}</a>
+        {{#if item.system.cost}}<span class="tag">{{item.system.cost}}</span>{{/if}}
+        <span class="detail">{{art}}</span>
+        <a data-action="techniqueUse" data-tooltip="{{localize 'SPU.AtG.useHint'}}"><i class="ra ra-speech-bubble"></i></a>
+        <a data-action="itemDelete" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      </div>
+      {{> spuItemDesc (lookup @root.desc item.id)}}
+      {{#if item.system.readiness}}<p class="atg-note"><em>{{localize "SPU.Item.technique.readiness"}}</em> {{item.system.readiness}}</p>{{/if}}
+      {{#if item.system.desperation}}<p class="atg-note"><em>{{localize "SPU.Item.technique.desperation"}}</em> {{item.system.desperation}}</p>{{/if}}
+    </li>
+    {{else}}<li class="empty">{{localize "SPU.Sheet.empty"}}</li>
+    {{/each}}
+  </ol>
+
+  <h3 class="spu-title">{{localize "SPU.Section.spells"}} <small>{{#if atg.pillars}}{{localize "SPU.AtG.yourPillars"}}: {{atg.pillars}} · {{/if}}{{localize "SPU.AtG.energy"}} {{system.soul.energy}} / {{system.soul.max}}</small>
+    <a class="add" data-action="itemCreate" data-type="spell" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <div class="atg-resets">
+    <span>{{localize "SPU.AtG.newPeriod"}}</span>
+    <button type="button" data-action="spellReset" data-period="round" data-tooltip="{{localize 'SPU.AtG.roundHint'}}">{{localize "SPU.AtG.round"}}</button>
+    <button type="button" data-action="spellReset" data-period="scene" data-tooltip="{{localize 'SPU.AtG.sceneHint'}}">{{localize "SPU.AtG.scene"}}</button>
+    <button type="button" data-action="spellReset" data-period="session" data-tooltip="{{localize 'SPU.AtG.sessionHint'}}">{{localize "SPU.AtG.session"}}</button>
+    {{#if system.magic.keystone}}<span class="tag{{#if atg.keystoneFree}} keystone{{/if}}" data-tooltip="{{localize 'SPU.AtG.keystoneHint'}}">{{#if atg.keystoneFree}}{{localize "SPU.AtG.keystoneReady"}}{{else}}{{localize "SPU.AtG.keystoneSpent"}}{{/if}}</span>{{/if}}
+  </div>
+  <ol class="item-list atg-spells">
+    {{#each spells}}
+    <li class="item atg-entry{{#if item.system.used}} used{{/if}}{{#if locked}} locked{{/if}}" data-item-id="{{item.id}}">
+      <div class="atg-line">
+        <img src="{{item.img}}" alt="">
+        <a class="item-name" data-action="itemEdit">{{item.name}}</a>
+        <span class="tag">{{cooldown}}</span>
+        {{#if keystone}}<span class="tag keystone" data-tooltip="{{localize 'SPU.AtG.keystoneHint'}}">{{localize "SPU.AtG.keystone"}}</span>{{/if}}
+        {{#if locked}}<span class="tag" data-tooltip="{{localize 'SPU.Item.spell.echelonHint'}}">{{localize "SPU.AtG.echelon"}} {{item.system.echelon}}</span>{{/if}}
+        <span class="detail">{{item.system.pillar}}{{#if item.system.block}} · {{item.system.block}}{{/if}}</span>
+        <div class="dots" data-tooltip="{{localize 'SPU.Item.spell.levelHint'}}">
+          {{#each levelDots}}<span class="dot{{#if filled}} filled{{/if}}"></span>{{/each}}
+        </div>
+        {{#if item.system.used}}
+        {{#if keystone}}{{#if @root.atg.keystoneFree}}<a data-action="spellKeystone" data-tooltip="{{localize 'SPU.AtG.keystoneRefreshHint'}}"><i class="ra ra-gem"></i></a>{{/if}}{{/if}}
+        <a data-action="spellRefresh" data-tooltip="{{localize 'SPU.AtG.refreshHint'}}"><i class="ra ra-cycle"></i></a>
+        {{else}}
+        <a data-action="spellCast" data-tooltip="{{localize 'SPU.AtG.castHint'}}"><i class="ra ra-crystal-wand"></i></a>
+        {{/if}}
+        <a data-action="itemDelete" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      </div>
+      {{> spuItemDesc (lookup @root.desc item.id)}}
+      {{#if advancements.length}}<details class="cb-advances"><summary>{{localize "SPU.Item.spell.advancements"}}</summary>
+      {{#each advancements}}<p class="atg-note{{#unless known}} unknown{{/unless}}"><em>{{n}}</em> {{text}}</p>{{/each}}
+      </details>{{/if}}
+    </li>
+    {{else}}<li class="empty">{{localize "SPU.Sheet.empty"}}</li>
+    {{/each}}
+  </ol>
+</section>

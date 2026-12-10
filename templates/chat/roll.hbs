@@ -1,0 +1,66 @@
+<div class="spu-roll outcome-{{outcome}}">
+  <header>
+    <h4>{{label}}</h4>
+    <p class="parts">{{parts}} = {{pool}}d10{{#if double9}} · {{localize "SPU.Roll.double9"}}{{/if}}</p>
+  </header>
+  <ol class="dice">
+    {{#each dice}}<li class="die {{css}}">{{result}}</li>{{/each}}
+  </ol>
+  {{#if curseCount}}<p class="curse-legend">{{curseLegend}}</p>{{/if}}
+  {{#each legends}}<p class="dice-legend">{{this}}</p>{{/each}}
+  <table>
+    <tr><th>{{localize "SPU.Roll.diceHits"}}</th><td>{{result.diceHits}}</td></tr>
+    {{#if result.enhancement}}
+    <tr><th>{{localize "SPU.Roll.enhancement"}}</th><td>{{#if enhancementLost}}<s>+{{result.enhancement}}</s>{{else}}+{{result.enhancementApplied}}{{/if}}</td></tr>
+    {{/if}}
+    <tr class="total"><th>{{localize "SPU.Roll.hits"}}</th><td>{{result.hits}}</td></tr>
+    <tr><th>{{localize "SPU.Roll.difficulty"}}</th><td>{{result.difficulty}}</td></tr>
+    {{#if hasComplication}}<tr><th>{{localize "SPU.Roll.complication"}}</th><td>{{result.complication}}</td></tr>{{/if}}
+  </table>
+  <footer>
+    <strong class="outcome">{{outcomeLabel}}</strong>
+    <p>{{outcomeHint}}</p>
+    {{#if enhancementLost}}<p>{{localize "SPU.Roll.enhancementLost"}}</p>{{/if}}
+    {{#if leftOut}}<p>{{leftOut}}</p>{{/if}}
+    {{#if capped}}<p>{{capped}}</p>{{/if}}
+    {{#if spend.show}}
+    <section class="spu-spend">
+      <p class="left">{{spend.left}}</p>
+      {{#each spend.complications}}
+      <div class="line comp {{#if bought}}bought{{/if}}">
+        <span class="name">{{name}} <small>({{level}})</small></span>
+        {{#if bought}}
+        <span class="cost">{{localize "SPU.Card.boughtOff"}}</span>
+        <a data-spu-card="complication" data-index="{{index}}" data-tooltip="{{localize 'SPU.Card.undo'}}"><i class="fa-solid fa-rotate-left"></i></a>
+        {{else}}
+        <span class="cost">{{localize "SPU.Card.happens"}}</span>
+        {{#if canBuyOff}}<button type="button" data-spu-card="complication" data-index="{{index}}">{{buyOff}}</button>{{/if}}
+        {{/if}}
+      </div>
+      {{/each}}
+      {{#if spend.rule}}<p class="rule">{{spend.rule}}</p>{{/if}}
+      {{#each spend.list}}
+      <div class="line trick" {{#if hint}}data-tooltip="{{hint}}" data-tooltip-direction="LEFT"{{/if}}>
+        <span class="name">{{#if uuid}}<a class="content-link" data-link data-uuid="{{uuid}}" data-tooltip="{{localize 'SPU.Card.open'}}"><i class="fa-solid fa-wand-sparkles"></i>{{name}}</a>{{else}}{{name}}{{/if}}</span>
+        <span class="cost">{{costLabel}}</span>
+        <a data-spu-card="remove" data-index="{{index}}" data-tooltip="{{localize 'SPU.Card.undo'}}"><i class="fa-solid fa-xmark"></i></a>
+      </div>
+      {{/each}}
+      <div class="actions">
+        <button type="button" data-spu-card="addComplication"><i class="fa-solid fa-plus"></i> {{localize "SPU.Card.addComplication"}}</button>
+        {{#if spend.canTrick}}<button type="button" data-spu-card="trick"><i class="fa-solid fa-plus"></i> {{localize "SPU.Card.buyTrick"}}</button>{{/if}}
+      </div>
+    </section>
+    {{/if}}
+    {{#if altered}}<p class="altered" data-tooltip="{{alteredHint}}">{{altered}}</p><p>{{alteredHint}}</p>{{/if}}
+    {{#each momentumNotes}}<p class="spu-momentum-note">{{this}}</p>{{/each}}
+    {{#if retaliation}}<div class="spu-momentum-buttons"><button type="button" data-spu-retaliation="{{retaliation}}">{{retaliationLabel}}</button></div>{{/if}}
+    {{#if momentumButtons}}
+    <div class="spu-momentum-buttons">
+      {{#if canDisaster}}<button type="button" data-spu-momentum="disaster" data-tooltip="{{localize 'SPU.Momentum.disasterHint'}}">{{localize "SPU.Momentum.disaster"}}</button>
+      {{else}}<button type="button" disabled data-tooltip="{{localize 'SPU.Momentum.noDisasterHint'}}">{{localize "SPU.Momentum.disaster"}}</button>{{/if}}
+      <button type="button" data-spu-momentum="rescue" data-tooltip="{{localize 'SPU.Momentum.rescueHint'}}">{{localize "SPU.Momentum.rescue"}}</button>
+    </div>
+    {{/if}}
+  </footer>
+</div>

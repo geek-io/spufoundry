@@ -1,0 +1,39 @@
+/* Curseborne — the ash and dried blood of the book's own sheet, on top of the shared Storypath Ultra styles. */
+
+.application.spu.curseborne {
+  --spu-bg: #121011;
+  --spu-panel: #1b1819;
+  --spu-panel-2: #262122;
+  --spu-line: #453a3b;
+  --spu-muted: #a79c98;
+  --spu-primary: #b9413c;
+  --spu-accent: #e0d6cf;
+  --spu-title-font: "Modesto Condensed", "Palatino Linotype", serif;
+}
+
+.spu.curseborne .spu-header .cb-logo { height: 84px; }
+.spu.curseborne .atg-paths { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.85rem; }
+.spu.curseborne .atg-paths em { font-style: normal; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--spu-muted); margin-right: 0.3rem; }
+.spu.curseborne .spu-header .xp select { height: 1.5rem; }
+.spu.curseborne .atg-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; align-items: start; }
+.spu.curseborne .atg-column { min-width: 0; }
+.spu.curseborne .atg-columns .injury-level { min-width: 90px; }
+.spu.curseborne .atg-soul { background: var(--spu-panel); border: 1px solid var(--spu-line); border-radius: 6px; padding: 0.4rem 0.6rem; }
+.spu.curseborne .trait-name small { color: var(--spu-muted); margin-left: 0.3rem; }
+.spu.curseborne .cb-dice { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.spu.curseborne .cb-dice .box { width: 18px; height: 18px; border-color: var(--spu-primary); transform: rotate(45deg); margin: 3px; }
+.spu.curseborne .cb-dice .box.filled { background: var(--spu-primary); }
+.spu.curseborne .cb-curse-foot { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; }
+.spu.curseborne .cb-curse-foot button { flex: none; width: auto; height: 1.6rem; line-height: 1; padding: 0 0.7rem; }
+.spu.curseborne .tag.cb-damned, .spu.curseborne .atg-pool.desperate .tag { border-color: var(--spu-danger); color: var(--spu-danger); }
+.spu.curseborne .spu-title.cb-active { color: var(--spu-danger); }
+.spu.curseborne .atg-entry.cb-held { border-color: var(--spu-primary); }
+.spu.curseborne textarea.cb-motifs { width: 100%; resize: vertical; }
+/* Curse dice are red, with a red glow when they show a hit, so they stand apart from the rest of the pool. */
+.spu-roll .die.curse::before { background-color: #a3332e; }
+.spu-roll .die.curse.miss { opacity: 0.85; }
+.spu-roll .die.curse.hit, .spu-roll .die.curse.double { filter: drop-shadow(0 0 3px #e0443d) drop-shadow(0 0 2px #e0443d); }
+.spu-roll .curse-legend { margin: 0 0 0.3rem; font-size: 0.78rem; color: #d9645f; }
+.spu-roll .altered { margin: 0.3rem 0 0; font-weight: 700; color: #d9645f; }
+.cb-card h4 { margin: 0 0 0.3rem; font-weight: 700; }
+.cb-card p { margin: 0.15rem 0; }

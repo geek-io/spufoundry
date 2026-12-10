@@ -1,0 +1,136 @@
+<section class="tab {{tab.cssClass}} spu-tab" data-group="primary" data-tab="features">
+
+  <h3 class="spu-title">{{localize "SPU.Section.paths"}}
+    <a class="add" data-action="itemCreate" data-type="path" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <ol class="item-list">
+    {{#each paths}}
+    <li class="item" data-item-id="{{item.id}}">
+      <img src="{{item.img}}" alt="">
+      <a class="item-name" data-action="itemEdit">{{item.name}}</a>
+      <span class="tag">{{#if item.system.major}}{{localize "SPU.Item.path.majorShort"}}{{else}}{{localize "SPU.Item.path.minorShort"}}{{/if}}</span>
+      <span class="detail">{{item.system.category}}{{#if skills}} · {{skills}}{{/if}}</span>
+      <a data-action="itemDelete" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      {{#each notes}}<p class="path-note"><em>{{label}}</em> {{text}}</p>{{/each}}
+      {{> spuItemDesc (lookup @root.desc item.id)}}
+    </li>
+    {{else}}<li class="empty">{{localize "SPU.Sheet.emptyPaths"}}</li>
+    {{/each}}
+  </ol>
+
+  {{#if show.edges}}
+  <h3 class="spu-title">{{localize "SPU.Section.edges"}}
+    <a class="add" data-action="itemCreate" data-type="edge" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <ol class="item-list">
+    {{#each edges as |item|}}
+    <li class="item" data-item-id="{{item.id}}">
+      <img src="{{item.img}}" alt="">
+      <a class="item-name" data-action="itemEdit">{{item.name}}</a>
+      <span class="tag">{{item.system.rating}}</span>
+      <span class="detail">{{item.system.prerequisites}}</span>
+      <a data-action="itemDelete" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      {{> spuItemDesc (lookup @root.desc item.id)}}
+    </li>
+    {{else}}<li class="empty">{{localize "SPU.Sheet.empty"}}</li>
+    {{/each}}
+  </ol>
+
+  {{/if}}
+
+  {{#if show.powers}}
+  <h3 class="spu-title">{{localize "SPU.Section.powers"}}
+    <a class="add" data-action="itemCreate" data-type="power" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <ol class="item-list">
+    {{#each items.power as |item|}}
+    <li class="item" data-item-id="{{item.id}}">
+      <img src="{{item.img}}" alt="">
+      <a class="item-name" data-action="itemEdit">{{item.name}}</a>
+      {{#if item.system.rating}}<span class="tag">{{item.system.rating}}</span>{{/if}}
+      <span class="detail">{{item.system.suite}}{{#if item.system.cost}} · {{item.system.cost}}{{/if}}</span>
+      <a data-action="itemDelete" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      {{> spuItemDesc (lookup @root.desc item.id)}}
+    </li>
+    {{else}}<li class="empty">{{localize "SPU.Sheet.empty"}}</li>
+    {{/each}}
+  </ol>
+
+  {{/if}}
+
+  <h3 class="spu-title">{{localize "SPU.Section.tricks"}}
+    <a class="add" data-action="itemCreate" data-type="trick" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <ol class="item-list">
+    {{#each items.trick as |item|}}
+    <li class="item" data-item-id="{{item.id}}">
+      <img src="{{item.img}}" alt="">
+      <a class="item-name" data-action="itemEdit">{{item.name}}</a>
+      {{#if item.system.cost}}<span class="tag">{{item.system.cost}}</span>{{/if}}
+      <span class="detail"></span>
+      <a data-action="itemDelete" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      {{> spuItemDesc (lookup @root.desc item.id)}}
+    </li>
+    {{else}}<li class="empty">{{localize "SPU.Sheet.empty"}}</li>
+    {{/each}}
+  </ol>
+
+  {{#if items.technique}}
+  <h3 class="spu-title">{{localize "SPU.Section.techniques"}}</h3>
+  <ol class="item-list">
+    {{#each items.technique as |item|}}
+    <li class="item" data-item-id="{{item.id}}">
+      <img src="{{item.img}}" alt="">
+      <a class="item-name" data-action="itemEdit">{{item.name}}</a>
+      {{#if item.system.cost}}<span class="tag">{{item.system.cost}}</span>{{/if}}
+      <span class="detail">{{item.system.art}}</span>
+      <a data-action="itemDelete" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      {{> spuItemDesc (lookup @root.desc item.id)}}
+    </li>
+    {{/each}}
+  </ol>
+  {{/if}}
+
+  {{#if items.spell}}
+  <h3 class="spu-title">{{localize "SPU.Section.spells"}}</h3>
+  <ol class="item-list">
+    {{#each items.spell as |item|}}
+    <li class="item" data-item-id="{{item.id}}">
+      <img src="{{item.img}}" alt="">
+      <a class="item-name" data-action="itemEdit">{{item.name}}</a>
+      {{#if item.system.cost}}<span class="tag">{{item.system.cost}}</span>{{else}}<span class="tag">{{item.system.level}}</span>{{/if}}
+      {{#if item.system.pool}}<span class="tag">{{item.system.pool}}</span>{{/if}}
+      <span class="detail">{{item.system.pillar}}{{#if item.system.block}} · {{item.system.block}}{{/if}}{{#if item.system.attunements}} · {{item.system.attunements}}{{/if}}</span>
+      {{#if item.system.cost}}
+      <a class="{{#unless item.system.active}}off{{/unless}}" data-action="itemToggle" data-path="system.active" data-tooltip="{{localize 'SPU.Item.spell.active'}}"><i class="ra ra-burning-eye"></i></a>
+      {{else}}
+      <a class="{{#if item.system.used}}off{{/if}}" data-action="itemToggle" data-path="system.used" data-tooltip="{{localize 'SPU.Item.spell.used'}}"><i class="ra ra-crystal-wand"></i></a>
+      {{/if}}
+      <a data-action="itemDelete" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      {{> spuItemDesc (lookup @root.desc item.id)}}
+    </li>
+    {{/each}}
+  </ol>
+  {{/if}}
+
+  {{#each equipment as |group|}}
+  <h3 class="spu-title">{{group.label}}
+    <a class="add" data-action="itemCreate" data-type="equipment" data-kind="{{group.kind}}" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <ol class="item-list">
+    {{#each group.items as |item|}}
+    <li class="item" data-item-id="{{item.id}}">
+      <img src="{{item.img}}" alt="">
+      <a class="item-name" data-action="itemEdit">{{item.name}}</a>
+      {{#if item.system.rank}}<span class="tag" data-tooltip="{{localize 'SPU.Item.equipment.rank'}}">{{item.system.rank}}</span>{{/if}}
+      {{#if item.system.enhancement}}<span class="tag">+{{item.system.enhancement}}</span>{{/if}}
+      <span class="detail">{{item.system.tags}}</span>
+      <a class="{{#unless item.system.equipped}}off{{/unless}}" data-action="itemToggle" data-path="system.equipped" data-tooltip="{{localize 'SPU.Item.equipment.equipped'}}"><i class="ra ra-hand"></i></a>
+      <a data-action="itemDelete" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      {{> spuItemDesc (lookup @root.desc item.id)}}
+    </li>
+    {{else}}<li class="empty">{{localize "SPU.Sheet.empty"}}</li>
+    {{/each}}
+  </ol>
+  {{/each}}
+</section>

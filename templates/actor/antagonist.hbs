@@ -1,0 +1,76 @@
+<section class="spu-antagonist">
+  <header class="spu-header">
+    <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" data-action="editImage" data-edit="img">
+    <div class="identity">
+      <input class="name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'SPU.Sheet.name'}}">
+      <input class="concept" type="text" name="system.role" value="{{system.role}}" placeholder="{{localize 'SPU.Sheet.role'}}">
+      <label class="antagonist-game">{{localize "SPU.Sheet.game"}} <select name="system.game">{{selectOptions games selected=system.game}}</select></label>
+    </div>
+    <div class="badges">
+      <label class="badge"><span>{{localize "SPU.Stat.defense"}}</span><input type="number" name="system.defense.value" value="{{system.defense.value}}" min="0" step="1"></label>
+      <label class="badge"><span>{{localize "SPU.Stat.integrity"}}</span><input type="number" name="system.integrity.value" value="{{system.integrity.value}}" min="0" step="1"></label>
+      <button type="button" class="badge rollable" data-action="roll" data-pool="{{system.initiative.value}}" data-label="{{localize 'SPU.Stat.initiative'}}">
+        <span>{{localize "SPU.Stat.initiative"}}</span><strong>{{system.initiative.value}}</strong>
+      </button>
+    </div>
+    <img class="spu-logo" src="{{gameLogo}}" alt="">
+  </header>
+
+  <h3 class="spu-title">{{localize "SPU.Section.pools"}}</h3>
+  <div class="pools">
+    {{#each pools as |pool|}}
+    <div class="pool">
+      <a class="rollable" data-action="roll" data-pool="{{pool.value}}" data-label="{{pool.label}}"><i class="spu-d10"></i> {{pool.label}}</a>
+      <input type="number" name="system.pools.{{pool.key}}.value" value="{{pool.value}}" min="0" step="1">
+      <input type="text" name="system.pools.{{pool.key}}.actions" value="{{pool.actions}}" placeholder="{{localize 'SPU.Pool.actions'}}">
+    </div>
+    {{/each}}
+  </div>
+  <div class="aspirations">
+    <label><span>{{localize "SPU.Antagonist.drive"}}</span><input type="text" name="system.drive" value="{{system.drive}}"></label>
+    <label><span>{{localize "SPU.Roll.enhancement"}}</span><input type="text" name="system.enhancement" value="{{system.enhancement}}"></label>
+    <label><span>{{localize "SPU.Stat.extras"}}</span><input type="text" name="system.extras" value="{{system.extras}}"></label>
+    {{#if (eq system.game "atg")}}<label data-tooltip="{{localize 'SPU.Antagonist.soulHint'}}"><span>{{localize "SPU.AtG.soul"}}</span><input type="text" name="system.soul" value="{{system.soul}}"></label>{{/if}}
+    <label data-tooltip="{{localize 'SPU.Stat.initiativePoolHint'}}"><span>{{localize "SPU.Stat.initiativePool"}}</span><input type="number" name="system.initiativePool" value="{{system.initiativePool}}" min="0" step="1" placeholder="{{system.pools.desperation.value}}"></label>
+    <label><span>{{localize "SPU.Item.source"}}</span><input type="text" name="system.source" value="{{system.source}}"></label>
+  </div>
+
+  <h3 class="spu-title">{{localize "SPU.Section.injuries"}}</h3>
+  <div class="injuries">
+    <div class="injury-level">
+      <h4>{{localize "SPU.Section.injuries"}} <input type="number" name="system.injuries.max" value="{{system.injuries.max}}" min="1" step="1"></h4>
+      <div class="boxes">
+        {{#each injuryBoxes}}<button type="button" class="box{{#if filled}} filled{{/if}}" data-action="setTrack" data-path="system.injuries.value" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
+      </div>
+    </div>
+    <div class="injury-level armor">
+      <h4>{{localize "SPU.Stat.armor"}} <input type="number" name="system.armor.max" value="{{system.armor.max}}" min="0" step="1"></h4>
+      <div class="boxes">
+        {{#each armorBoxes}}<button type="button" class="box{{#if filled}} filled{{/if}}" data-action="setTrack" data-path="system.armor.value" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
+      </div>
+    </div>
+  </div>
+
+  {{#each groups as |group|}}
+  <h3 class="spu-title">{{group.label}}
+    {{#if group.uses}}<a class="add" data-action="powerReset" data-tooltip="{{localize 'SPU.Item.power.resetHint'}}"><i class="ra ra-cycle"></i></a>{{/if}}
+    {{#unless (eq group.key "other")}}<a class="add" data-action="itemCreate" data-type="{{group.key}}" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>{{/unless}}
+  </h3>
+  <ol class="item-list">
+    {{#each group.items as |item|}}
+    <li class="item" data-item-id="{{item.id}}">
+      <img src="{{item.img}}" alt="">
+      <a class="item-name" data-action="itemEdit">{{item.name}}</a>
+      {{#if item.system.uses}}<a class="tag uses{{#if (gte item.system.used item.system.uses)}} spent{{/if}}" data-action="powerUse" data-tooltip="{{localize 'SPU.Item.power.useHint'}}">{{item.system.used}} / {{item.system.uses}}</a>{{/if}}
+      <span class="detail">{{#if item.system.cost}}{{item.system.cost}}{{else}}{{#if item.system.suite}}{{item.system.suite}}{{else}}{{localize (concat "TYPES.Item." item.type)}}{{/if}}{{/if}}</span>
+      <a data-action="itemDelete" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      {{> spuItemDesc (lookup @root.desc item.id)}}
+    </li>
+    {{else}}<li class="empty">{{localize "SPU.Sheet.empty"}}</li>
+    {{/each}}
+  </ol>
+  {{/each}}
+
+  <h3 class="spu-title">{{localize "SPU.Section.notes"}}</h3>
+  {{formInput fields.notes name="system.notes" value=system.notes enriched=enriched.notes toggled=true}}
+</section>

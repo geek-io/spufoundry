@@ -1,0 +1,137 @@
+# book: Tasty Bit 10: Fighting With Style
+
+[edge] Bartitsu | p.3 | rating=3; prerequisites=Close Combat •; no more dots than those spent between Athletics and Close Combat
+- **• Defensive Opportunist:** +2 Enhancement to defensive actions while holding an object at least as long as your forearm.
+- **•• Entangling Defense:** defensive actions gain the Grappling Parry Trick.
+- **••• Throwing Defense:** defensive actions gain the Defensive Throw Trick.
+
+[trick] Grappling Parry | p.3 | category=defense; cost=2; requires=Bartitsu ••
+When a Close Combat attack against you fails to beat your Defense this round, you may apply Grappled to the attacker and buy normal Close Combat Tricks on your attacks against them. You cannot grapple a second attacker this way while in a grapple.
+
+[trick] Defensive Throw | p.3 | category=defense; cost=2; requires=Bartitsu •••
+When a Close Combat attack against you fails to beat your Defense this round, you may throw the attacker one range band in any direction.
+
+[edge] Boxing | p.3 | rating=3; prerequisites=No more dots than Close Combat
+- **• Evasive Techniques:** +1 Enhancement on defensive actions.
+- **•• Endurance Training:** +1 Enhancement on Athletics rolls to endure hardship and resist fatigue.
+- **••• Slugger:** +2 Enhancement on Close Combat rolls when punching.
+
+[edge] Forceful Martial Arts | p.3 | rating=3; prerequisites=No more dots than Close Combat
+Rated •• to •••. Bought separately for unarmed combat and for melee weapons; both versions work the same.
+- **•• Merciless Strike:** gain the Merciless Blow Trick.
+- **••• Potent Strike:** +1 Power Advantage on an appropriate attack.
+
+[trick] Merciless Blow | p.3 | category=closeCombat; cost=2; requires=Forceful Martial Arts ••
+Deal one additional damage to your target.
+
+[edge] Gun Kata | p.3 | rating=3; prerequisites=Ranged Combat •; no more dots than those spent between Athletics and Ranged Combat
+- **• Strategic Awareness:** ignore Minor Complications from area effects.
+- **•• Crowd Control:** +2 Enhancement on Ranged Combat actions, which can be spent only on the Shockwave Trick.
+- **••• Redirect:** when a Ranged Combat attack misses you, the hits it fell short of your Defense by become hits on an attack against one of the attacker's allies within range of the first attack. Any Enhancement on the first attack applies again.
+
+[edge] Pankratiast | p.4 | rating=3; prerequisites=Close Combat •; no more dots than those spent between Athletics and Close Combat
+- **• Straight Kick:** gain the Stunning Stomach Kick Trick.
+- **•• Chokehold:** gain the Tracheal Grip Trick.
+- **••• Dislocate:** gain the Shoulder Snap Trick.
+
+[trick] Stunning Stomach Kick | p.4 | category=closeCombat; cost=2; requires=Pankratiast •
+The target gains Stunned.
+
+[trick] Tracheal Grip | p.4 | category=closeCombat; cost=2; requires=Pankratiast ••, and a target you have Grappled or a grapple you control through the Overwhelm Trick
+The target gains Denied Breath.
+
+[trick] Shoulder Snap | p.4 | category=closeCombat; cost=2; requires=Pankratiast •••, and a target you have Grappled or a grapple you control through the Overwhelm Trick
+The target gains Traumatic Wound.
+
+[edge] Precise Martial Arts | p.4 | rating=3; prerequisites=No more dots than Close Combat
+Bought separately for unarmed combat and for melee weapons; both versions work the same.
+- **• Penetrating Strike:** +2 Enhancement to Close Combat against a target wearing armor. Concealable armor must first be noticed with Close Combat + Cunning at difficulty 2.
+- **•• Combination Blows:** gain the Multi-hit Combo Trick.
+- **••• Deadly Accuracy:** gain the Deadly Blow Trick.
+
+[trick] Multi-hit Combo | p.4 | category=closeCombat; cost=1-2; requires=Precise Martial Arts ••
+Each hit spent gives 1 hit before the roll on your next attack against the same target. They are wasted if your next action is not an attack on that target.
+
+[trick] Deadly Blow | p.4 | category=closeCombat; cost=2; requires=Precise Martial Arts •••
+The target gains Aggravated Wound.
+
+[edge] Sniper | p.4 | rating=3; prerequisites=No more dots than Ranged Combat
+- **• Breath Control:** +1 Enhancement on shooting attacks.
+- **•• Tactical Focus:** ignore Minor Complications on Ranged Combat rolls.
+- **••• Dead Calm:** ignore Moderate and Major Complications on a shooting attack if you spend one round aiming first, without moving.
+
+[edge] Thrown Weapon Master | p.5 | rating=3; prerequisites=No more dots than Ranged Combat
+- **• Hand-Eye Coordinated:** +1 Enhancement on thrown attacks.
+- **•• Eyes on the Prize:** ignore Minor Complications on Ranged Combat rolls.
+- **••• Bullseye:** ignore Moderate and Major Complications on a thrown attack if you spend one round aiming first, without moving.
+
+[trick] Aquatic Combat | p.5 | category=maneuver; cost=3; requires=Situational maneuver: you and the target are in an Area with the Underwater area effect
+The target gains Denied Breath.
+
+[trick] Insult to Injury | p.5 | category=maneuver; cost=2; requires=Situational maneuver: the target has the Agony status effect
+As well as any damage from the attack, the duration of Agony is reset and the target gains Confused.
+
+[trick] Cover Fire | p.5 | category=maneuver; cost=1-3; requires=Team maneuver: a positive bond of 1 or more with a character moving through an Area, and a ranged weapon
+Works as a Complicate Trick of the hits spent; an enemy shooter who does not resolve it takes damage. The moving teammate gains Enhancement to defensive actions equal to the highest bond rating among those covering them, until they arrive or every shooter declares another action.
+
+[trick] Team Takedown | p.5 | category=maneuver; cost=2-3; requires=Team maneuver: a positive bond of 1 or more with every other character distracting the same target
+Characters who share bonds each buy the Distraction universal Trick against the same target, and all of those instances stack.
+
+[trick] One Against an Ocean | p.6 | category=maneuver; cost=1-3 hits and 1 Momentum; requires=High-octane maneuver: you have just rendered an opponent Taken Out
+For 1 hit each, up to 3 other opponents within range of that attack are Taken Out, if their current injuries are no more than the first target had before the attack. One with more injuries gains Aggravated Wound instead.
+
+[trick] Ranged Disarm | p.6 | category=maneuver; cost=2 hits and 1 Momentum; requires=High-octane maneuver
+Use the Disarm Trick with Ranged Combat. As with Disarm, 1 more hit knocks the item one range band away.
+
+[rule] Breath | p.6 | category=Power trait
+An example power trait, rated 1 to 10, for specialized maneuvers and martial powers; rename it to suit the setting. Each dot gives one Breath point. Regaining a spent point takes one minute of meditation with no other action.
+Empowered characters start with four points and gain one more each time Stamina, Resolve or Composure reaches 3, and again when one reaches 5.
+
+[trick] Deflect Projectiles | p.6 | category=maneuver; cost=2-3 hits and 1 Breath; requires=Specialized maneuver, on a defensive action
+For 2 hits, until the end of the scene you knock aside any thrown weapon, arrow, bolt or other projectile slower than a bullet that misses you. For 3 hits you may catch it and use it as a weapon.
+
+[trick] Never Outnumbered | p.6 | category=maneuver; cost=1-2 Breath; requires=Specialized maneuver: you face more opponents than you have allies present
+Spend 1 Breath for +2 Enhancement on your Defense roll. Until the end of your next turn, opponents attacking you suffer the Crowded area effect, and you choose the new target of an attack whose Complication goes unresolved. 1 more Breath raises that Complication to Major.
+
+[trick] Serpentine Counterstrikes | p.6 | category=maneuver; cost=1-3 hits and 1-2 Breath; requires=Specialized maneuver, on a defensive action
+Spend 1 Breath. Until the end of your next turn, a melee attack that fails to meet your Defense lets you deal 1 damage to the attacker and spend the hits it fell short by on combat Tricks against them. 1 more Breath gives these counterattacks +1 Power Advantage.
+
+[power] The Glow | p.7 | suite=Breath; rating=5; cost=1 Breath per dot known
+Your Breath becomes a visible, glowing force field until the end of the scene. You gain the level you activate and every level below it, and must activate at your full rating unless you lack the Breath.
+- **• Luminous Defense:** double 9s on defensive actions.
+- **•• Glimmering Defense:** +1 Durability Advantage.
+- **••• Shimmering Defense:** 1 hit before the roll on defensive actions.
+- **•••• Burning Defense:** a character who damages you in melee suffers 1 damage.
+- **••••• Brilliant Defense:** another +1 Durability Advantage, another hit before the roll on defensive actions, and the Retaliatory Flare Trick.
+
+[trick] Retaliatory Flare | p.7 | category=defense; cost=3; requires=The Glow •••••
+An enemy who damages you in melee before the end of your next turn takes one more damage from Burning Defense.
+
+[power] The Surge | p.7 | suite=Breath; rating=5; cost=1 Breath per dot known
+Your Breath becomes a visible force on whatever you strike with, until the end of the scene. You gain the level you activate and every level below it, and must activate at your full rating unless you lack the Breath; you may hold back some or all of the effects on an attack.
+- **• Dragon Strike:** Close Combat attacks gain double 9s and the Brutal tag (+1 Enhancement that stacks if the weapon is already Brutal).
+- **•• Champion's Might:** +1 Power Advantage on Close Combat attacks.
+- **••• Hurricane Strike:** buy Shockwave for 0 hits on Close Combat attacks, as many times as your dots in the Surge.
+- **•••• Agonizing Strike:** Close Combat attacks gain 1 hit before the roll and the Painful tag (+1 Enhancement that stacks if the weapon is already Painful).
+- **••••• Destroyer's Strike:** another +1 Power Advantage and another hit before the roll on Close Combat attacks, and the Fatal Strike Trick.
+
+[trick] Fatal Strike | p.7 | category=closeCombat; cost=3; requires=The Surge •••••
+The opponent gains Aggravated Wound. With enough hits left you may also buy the Critical Trick on the same blow.
+
+[power] Breathshaping | p.7 | suite=Breath; rating=5; cost=1 Breath per dot of the level activated
+You shape Breath into armor, weapons and attacks made of one energy type chosen when you take the power, with a matching damage tag if the game uses them. Each level is activated on its own, once per scene, and lasts until the end of the scene; a higher level does not switch on the lower ones. The first roll after activating a level has the Reclaim Breath Trick.
+- **• Endurance:** 1 dot of armor.
+- **•• Spear and Shield:** Close Combat attacks have the Reach and Shield tags.
+- **••• Channeled Breath:** +2 Enhancement and double 9s on Close Combat attacks.
+- **•••• Wave Motion Strike:** Close Combat attacks gain the Versatile and Stunning tags, and the Stun Trick costs 0 hits.
+- **••••• Champion Combo:** for every 2 damage you deal to an opponent, +1 Enhancement that stacks on all actions against them until the end of the scene.
+
+[trick] Reclaim Breath | p.8 | category=other; cost=2; requires=The first roll after activating a Breathshaping level
+Regain 1 Breath. Can be bought more than once.
+
+[statusEffect] Denied Breath | p.8 | category=general
+Reprinted here. The character cannot breathe. They suffer 1 injury per turn and +2 difficulty on all actions. All actions also carry a Complication: Minor while Bloodied, Moderate while Wounded, Major while Maimed or worse. A character who cannot resolve that Complication is Taken Out at once.
+
+[statusEffect] Traumatic Wound | p.8 | category=combat
+Reprinted here. The character can move only one range band with a simple action. Other physical actions carry a Moderate Complication; if unresolved, the player chooses: 1 injury, a scream of pain and Agony, or stopping the attempt until their next turn.
+**Resolution:** first aid, or the character is Taken Out.

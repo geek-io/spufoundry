@@ -1,0 +1,52 @@
+<section class="tab {{tab.cssClass}} spu-tab" data-group="primary" data-tab="social">
+
+  {{#each contactGroups as |group|}}
+  <h3 class="spu-title">{{group.label}}
+    <a class="add" data-action="twbContactAdd" data-path="{{group.path}}" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <div class="rows contacts">
+    {{#if group.rows.length}}
+    <div class="row head">
+      <span>{{localize "SPU.Contact.name"}}</span><span>{{localize "SPU.Contact.path"}}</span><span>{{localize "SPU.Contact.rating"}}</span>
+      <span>{{localize "SPU.Contact.tags"}}</span><span>{{localize "SPU.Contact.bond"}}</span><span></span>
+    </div>
+    {{/if}}
+    {{#each group.rows as |c|}}
+    <div class="row">
+      <input type="text" name="system.contacts.{{c.index}}.name" value="{{c.name}}">
+      <input type="text" name="system.contacts.{{c.index}}.path" value="{{c.path}}">
+      <input type="number" name="system.contacts.{{c.index}}.rating" value="{{c.rating}}" min="1" max="3" step="1">
+      <input type="text" name="system.contacts.{{c.index}}.tags" value="{{c.tags}}">
+      <input type="number" name="system.contacts.{{c.index}}.bond" value="{{c.bond}}" min="0" max="5" step="1">
+      <span class="controls">
+        <a data-action="roll" data-pool="8" data-enhancement="{{c.rating}}" data-label="{{c.name}}" data-tooltip="{{localize 'SPU.Contact.rollHint'}}"><i class="spu-d10"></i></a>
+        <a data-action="rowDelete" data-array="contacts" data-index="{{c.index}}" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      </span>
+    </div>
+    {{else}}<p class="empty">{{localize "SPU.Sheet.empty"}}</p>
+    {{/each}}
+  </div>
+  {{/each}}
+
+  <h3 class="spu-title">{{localize "SPU.Section.bonds"}}
+    <a class="add" data-action="rowAdd" data-array="bonds" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <div class="rows bonds">
+    <div class="row head">
+      <span>{{localize "SPU.Bond.name"}}</span><span>{{localize "SPU.Bond.rating"}}</span><span>{{localize "SPU.Bond.positive"}}</span>
+      <span>{{localize "SPU.Bond.notes"}}</span><span></span>
+    </div>
+    {{#each bonds as |b|}}
+    <div class="row">
+      <input type="text" name="system.bonds.{{b.index}}.name" value="{{b.name}}">
+      <input type="number" name="system.bonds.{{b.index}}.rating" value="{{b.rating}}" min="1" max="5" step="1">
+      <input type="checkbox" name="system.bonds.{{b.index}}.positive" {{checked b.positive}}>
+      <input type="text" name="system.bonds.{{b.index}}.notes" value="{{b.notes}}">
+      <span class="controls">
+        <a data-action="rowDelete" data-array="bonds" data-index="{{b.index}}" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      </span>
+    </div>
+    {{else}}<p class="empty">{{localize "SPU.Sheet.empty"}}</p>
+    {{/each}}
+  </div>
+</section>

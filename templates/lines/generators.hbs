@@ -1,0 +1,15 @@
+<h3 class="spu-title">{{localize "SPU.Line.generators"}} <small>{{localize "SPU.Momentum.label"}} {{line.momentum.value}}{{#if line.momentum.max}} / {{line.momentum.max}}{{/if}}</small>
+  <a class="add" data-action="rowAdd" data-array="generators" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+</h3>
+<div class="rows line-generators">
+  {{#each generators as |g|}}
+  <div class="row">
+    <input type="text" name="system.generators.{{g.index}}.text" value="{{g.text}}" placeholder="{{localize 'SPU.Line.generatorPlaceholder'}}">
+    <span class="controls">
+      <a data-action="lineGenerate" data-index="{{g.index}}" data-tooltip="{{localize 'SPU.Line.generateHint'}}"><i class="ra ra-lightning-bolt"></i></a>
+      <a data-action="rowDelete" data-array="generators" data-index="{{g.index}}" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+    </span>
+  </div>
+  {{else}}<p class="empty">{{localize "SPU.Sheet.empty"}}</p>
+  {{/each}}
+</div>

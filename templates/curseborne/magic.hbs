@@ -1,0 +1,40 @@
+<section class="tab {{tab.cssClass}} spu-tab" data-group="primary" data-tab="magic">
+
+  <p class="atg-pool{{#if cb.damned}} desperate{{/if}}">
+    {{localize "SPU.Curse.dice"}} <strong>{{system.curse.dice}}</strong> / {{system.curse.max}}
+    <span class="boxes cb-dice">
+      {{#each cb.diceBoxes}}<button type="button" class="box{{#if filled}} filled{{/if}}" data-action="setTrack" data-path="system.curse.dice" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
+    </span>
+    {{#if cb.damned}}<span class="tag">{{localize "SPU.Curse.damned"}}</span>{{/if}}
+  </p>
+
+  <h3 class="spu-title">{{localize "SPU.Section.spells"}} <small>{{localize "SPU.Curse.spellsHint"}}</small>
+    <a class="add" data-action="curseSpellCreate" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <ol class="item-list atg-spells">
+    {{#each spells}}
+    <li class="item atg-entry{{#if item.system.active}} cb-held{{/if}}{{#if short}} locked{{/if}}" data-item-id="{{item.id}}">
+      <div class="atg-line">
+        <img src="{{item.img}}" alt="">
+        <a class="item-name" data-action="itemEdit">{{item.name}}</a>
+        {{#if item.system.cost}}<span class="tag">{{item.system.cost}}</span>{{/if}}
+        {{#if secret}}<span class="tag" data-tooltip="{{localize 'SPU.Item.path.secretSpellHint'}}">{{localize "SPU.Curse.secret"}}</span>{{/if}}
+        {{#if item.system.active}}<span class="tag keystone">{{localize "SPU.Curse.active"}}</span>{{/if}}
+        <span class="detail">{{item.system.attunements}}</span>
+        {{#if item.system.active}}
+        <a data-action="curseEnd" data-tooltip="{{localize 'SPU.Curse.endHint'}}"><i class="ra ra-cycle"></i></a>
+        {{else}}
+        <a data-action="curseCast" data-tooltip="{{localize 'SPU.Curse.castHint'}}"><i class="ra ra-burning-eye"></i></a>
+        {{/if}}
+        <a data-action="itemDelete" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      </div>
+      {{> spuItemDesc (lookup @root.desc item.id)}}
+      {{#if advances}}<details class="cb-advances"><summary>{{localize "SPU.Item.spell.advances"}}</summary>{{{advances}}}</details>{{/if}}
+    </li>
+    {{else}}<li class="empty">{{localize "SPU.Sheet.empty"}}</li>
+    {{/each}}
+  </ol>
+
+  <h3 class="spu-title">{{localize "SPU.Curse.motifs"}} <small>{{localize "SPU.Curse.motifsHint"}}</small></h3>
+  <textarea class="cb-motifs" name="system.motifs" rows="4">{{system.motifs}}</textarea>
+</section>

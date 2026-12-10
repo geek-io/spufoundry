@@ -1,0 +1,32 @@
+/* The games read from draft manuscripts: Steam Wars, Jadestorm, Monster Kingdoms. */
+.spu.line .atg-paths { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.85rem; }
+.spu.line .atg-paths em { font-style: normal; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--spu-muted); margin-right: 0.3rem; }
+.spu.line .spu-header .xp select { height: 1.5rem; }
+.spu.line .line-title { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; max-width: 150px; text-align: right; line-height: 1.15; }
+.spu.line .line-title strong { font-family: var(--font-h1, serif); font-size: 1.05rem; letter-spacing: 0.04em; color: var(--spu-accent); }
+.spu.line .line-title small { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--spu-muted); }
+.spu.line .line-note { margin: 0 0 0.4rem; font-size: 0.75rem; font-style: italic; color: var(--spu-muted); }
+.spu.line .line-pool { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 0.5rem; font-size: 0.82rem; color: var(--spu-muted); }
+.spu.line .line-pool strong { color: var(--spu-accent); }
+.spu.line .line-pool label { display: flex; align-items: center; gap: 0.35rem; }
+.spu.line .line-pool input[type="number"] { width: 3rem; height: 1.5rem; text-align: center; }
+.spu.line .line-pool .dots .dot { width: 1.05rem; height: 1.05rem; }
+.spu.line .line-pool .dots.small .dot { width: 0.7rem; height: 0.7rem; }
+.spu.line .line-pool .dots .dot.locked { opacity: 0.3; }
+.spu.line .line-button { width: auto; height: 1.7rem; padding: 0 0.6rem; font-size: 0.8rem; line-height: 1.6rem; }
+.spu.line .line-button small { color: var(--spu-muted); }
+.spu.line .rows.line-generators .row { grid-template-columns: 1fr 3.4rem; }
+.spu.rig .rig-bonus { display: flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; color: var(--spu-muted); }
+.spu.rig .rig-bonus input { width: 2.6rem; height: 1.4rem; text-align: center; }
+
+/* Each game's colour. */
+.application.spu.sw { --spu-accent: #d08a3c; }
+.application.spu.jadestorm { --spu-accent: #4fc38f; }
+.application.spu.mk { --spu-accent: #b65bd6; }
+
+/* Steam dice and Jade dice on a roll's card. */
+.spu-roll .die.steam::before { background-color: #b9763a; }
+.spu-roll .die.steam.hit, .spu-roll .die.steam.double { filter: drop-shadow(0 0 3px #f0a352) drop-shadow(0 0 2px #f0a352); }
+.spu-roll .die.jade::before { background-color: #2f8f66; }
+.spu-roll .die.jade.hit, .spu-roll .die.jade.double { filter: drop-shadow(0 0 3px #5fe0a8) drop-shadow(0 0 2px #5fe0a8); }
+.spu-roll .dice-legend { margin: 0 0 0.3rem; font-size: 0.78rem; color: var(--spu-muted, #999); }

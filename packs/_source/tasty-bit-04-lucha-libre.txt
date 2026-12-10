@@ -1,0 +1,66 @@
+# book: Tasty Bit 04: Lucha Libre
+
+[path] Lucha Libre | p.3 | category=Wrestling Style; skills=athletics, closeCombat, survival; arenas=Minor Path: Mental 1, Physical 2, Social 1; contacts=Demon hunter, private detective, secret revolutionary
+A Wrestling Style Path for Pinfall from Grace, Body Slams from Hell.
+**Wrestling bonus:** +1 Enhancement on Lucha Libre Moves.
+**Special rules:** the character can gain the Unmasked status effect, can wear an angelic mask, and when using the Summon Ring miracle can choose the Mexico City Rules.
+
+[trick] Dynamic Moves | p.4 | category=move; cost=2; requires=Lucha Libre Style Move
+Your opponent gains the Confused status effect.
+
+[trick] Part of the Ring | p.4 | category=move; cost=2; requires=Lucha Libre Style Move
+The next time you gain the Foreign Object Complication, you buy it off for 0 hits.
+
+[trick] Yank the Mask | p.4 | category=move; cost=2; requires=Lucha Libre Style Move
+Your opponent gains the Stunned status effect until the end of their next turn.
+
+[rule] Mexico City Rules | p.4 | category=Wrestling match
+A luchador or luchadora who summons a ring chooses the default wrestling rules or all of these together.
+- Climbing the ropes cannot be penalized, and count outs take about twice as long.
+- A character who spends a whole turn at ringside gains no Complication; Count Out (Minor) starts only after at least two turns there.
+- In tag team matches, partners waiting at ringside can buy Moves without the partner keyword for 1 extra hit.
+- A wrestler with a negative Audience bond cannot buy face Moves, and one with a positive Audience bond cannot buy heel Moves.
+
+[rule] Angelic Masks | p.5 | category=Mask
+Only a masked character with the Lucha Libre Path can choose an angelic mask, at character creation.
+**Permanent:** the mask cannot be removed or destroyed except by the death of its angel, the Angelic bond falling below 1, or losing a lucha de apuesta. The wearer is immune to status effects that involve removing it, such as Unmasked.
+**Effects by Grace, cumulative:**
+- **Grace 2:** the mask glows. +1 difficulty to hide in darkness with it uncovered.
+- **Grace 3:** Close Combat can be chosen as the Skill for the signature Move.
+- **Grace 4:** the type of Audience bond can no longer change, but either a positive or a negative rating can be used for Graceful Moves.
+- **Grace 5:** when the host spends Grace outside the ring, onlookers gain Awed (positive Audience bond) or Terrified (negative).
+
+[rule] Relic Masks | p.6 | category=Mask
+A relic that is worn instead of held.
+- It does not cause the Foreign Object Complication.
+- A Move cannot take it during a match, though the wearer can be unmasked.
+- Its miracles cost 1 more Grace to activate.
+- A demonic host can use one: each mask gives one or two uses of an antagonist power, added to any uses the antagonist already has.
+
+[equipment] Gemini Mask | p.8 | kind=gear; tags=Relic mask
+**Activation:** 2 Grace. One ally who can perceive the mask makes their next attack against an enemy with +1 Power Advantage.
+**Antagonist benefit:** one use of the Slippery power.
+
+[equipment] Steel Mask | p.8 | kind=gear; tags=Relic mask
+**Activation:** 2 Grace. The wearer gains two points of armor for the rest of the scene, which do not stack with other armor.
+**Antagonist benefit:** one use of the Demonic Defense power.
+
+[equipment] Silver Legend Mask | p.8 | kind=gear; tags=Relic mask
+**Activation:** 3 Grace. Resolve all the wearer's social status effects at once; the wearer is immune to social status effects for the rest of the scene or match. The wearer can also move through physical objects and barriers, but not characters, dealing each obstacle injuries equal to Might + Grace (or the matching antagonist pool) without harming living creatures.
+**Antagonist benefit:** a demonic host gains Slow-Acting Toxin while wearing it, and one use each of Devastating Blow and Dreadful Gaze. Demons with a Weakness to silver cannot touch it.
+
+[statusEffect] Unmasked | p.8 | category=social
+A masked luchador or luchadora has lost the mask. Any powers it granted are unavailable, and influence actions against the character gain 1 Social Advantage.
+**Resolution:** regaining the mask or crafting a new one. Effects that remove social status effects only suspend it: without a mask by the end of the session, the character is Unmasked again.
+
+[rule] Unmasking | p.8 | category=Mask
+The target must first be Grappled.
+- **Mundane mask:** an opposed Athletics + Dexterity or Might action, as for Grappled.
+- **Relic mask:** that action, and also an influence action against the wearer's Integrity.
+- **Angelic mask:** cannot be removed by force.
+An unmasked character with the Lucha Libre Path gains Unmasked.
+
+[rule] Lucha de Apuesta | p.9 | category=Wrestling match
+A gimmick match with a wager, most often a mask. Nobody can be forced into one, though they can be tricked, manipulated or hard-bargained into it.
+The loser gains Destroyed Reputation. A loser who wagered a mask does not also gain Unmasked: they are unmasked for good and must build a new identity. The winner keeps a wagered relic mask and may wear it.
+Losing is one of the few ways to lose an angelic mask, with the same effects as the Angelic bond falling below 1.

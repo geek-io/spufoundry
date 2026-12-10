@@ -1,0 +1,108 @@
+<div class="spu-roll-form">
+  {{#if usesTraits}}
+  <div class="form-group">
+    <label>{{localize "SPU.Roll.skill"}}</label>
+    <select name="skill">
+      <option value="">—</option>
+      {{#each skills}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    </select>
+  </div>
+  <div class="form-group">
+    <label>{{localize "SPU.Roll.attribute"}}</label>
+    <select name="attribute">
+      <option value="">—</option>
+      {{#each attributes}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    </select>
+  </div>
+  {{#if injuryDice}}
+  <div class="form-group">
+    <label>{{localize "SPU.Roll.injuryBonus"}} (+{{injuryDice}}{{#if injuryEnhancement}}, {{localize "SPU.Roll.enhancement"}} +{{injuryEnhancement}}{{/if}})</label>
+    <input type="checkbox" name="injuryBonus" checked>
+    <p class="hint">{{localize "SPU.Roll.injuryBonusHint"}}</p>
+  </div>
+  {{/if}}
+  {{else}}
+  <div class="form-group">
+    <label>{{localize "SPU.Roll.pool"}}</label>
+    <input type="number" name="pool" value="{{input.pool}}" min="0" step="1">
+  </div>
+  {{/if}}
+  <div class="form-group">
+    <label>{{localize "SPU.Roll.bonusDice"}}</label>
+    <input type="number" name="bonusDice" value="{{input.bonusDice}}" step="1">
+  </div>
+  <div class="spu-picker enhancements">
+    <label>{{localize "SPU.Roll.enhancements"}} <span class="total"></span></label>
+    <div class="tags"></div>
+    <div class="entry">
+      <input type="text" class="search" placeholder="{{localize 'SPU.Roll.searchEnhancement'}}" autocomplete="off">
+      <input type="number" class="amount" value="1" min="1" max="5" step="1" data-tooltip="{{localize 'SPU.Roll.writeInValue'}}" aria-label="{{localize 'SPU.Roll.writeInValue'}}">
+      <label class="stack" data-tooltip="{{localize 'SPU.Roll.writeInStacks'}}"><input type="checkbox" class="stacks"><i class="fa-solid fa-layer-group"></i></label>
+      <button type="button" class="add" data-tooltip="{{localize 'SPU.Roll.writeIn'}}" aria-label="{{localize 'SPU.Roll.writeIn'}}"><i class="fa-solid fa-plus"></i></button>
+    </div>
+    <ul class="menu" hidden></ul>
+    <input type="hidden" name="enhancementsPicked" value="">
+    <p class="hint">{{localize "SPU.Roll.enhancementHint"}}</p>
+  </div>
+  {{#if sorcery}}
+  <div class="form-group">
+    <label>{{localize "SPU.TWB.kaosLevel"}}</label>
+    <input type="number" name="kaos" value="{{kaosLevel}}" min="0" max="3" step="1">
+    <p class="hint">{{localize "SPU.TWB.kaosHint"}}</p>
+  </div>
+  {{/if}}
+  {{#if steam}}
+  <div class="form-group">
+    <label>{{localize "SPU.Steam.inPool"}}</label>
+    <input type="number" name="steam" value="{{steamHeld}}" min="0" max="10" step="1">
+    <p class="hint">{{localize "SPU.Steam.inPoolHint"}}</p>
+  </div>
+  {{/if}}
+  {{#if jadeDice}}
+  <p class="hint">{{localize "SPU.Jade.inPool"}} <strong>{{jadeDice}}</strong></p>
+  {{/if}}
+  {{#if jadeOffer}}
+  <div class="form-group">
+    <label>{{localize "SPU.Jade.use"}} ({{jadeOffer}})</label>
+    <input type="checkbox" name="useJade">
+    <p class="hint">{{localize "SPU.Jade.useHint"}}</p>
+  </div>
+  {{/if}}
+  {{#if curseDice}}
+  <div class="form-group">
+    <label>{{localize "SPU.Curse.checkAltered"}} ({{curseDice}})</label>
+    <input type="checkbox" name="altered">
+    <p class="hint">{{localize "SPU.Curse.checkAlteredHint"}}</p>
+  </div>
+  {{/if}}
+  {{#if momentumMax}}
+  <div class="form-group">
+    <label>{{localize "SPU.Momentum.spendLabel"}} ({{momentumPool}})</label>
+    <input type="number" name="momentum" value="0" min="0" max="{{momentumMax}}" step="1">
+    <p class="hint">{{localize "SPU.Momentum.spendHint"}}</p>
+  </div>
+  {{/if}}
+  <div class="form-group">
+    <label>{{localize "SPU.Roll.difficulty"}}</label>
+    <select name="difficulty">
+      {{#each difficulties}}<option value="{{n}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    </select>
+  </div>
+  <div class="spu-picker complications">
+    <label>{{localize "SPU.Roll.complications"}}</label>
+    <div class="tags"></div>
+    <div class="entry">
+      <input type="text" class="search" placeholder="{{localize 'SPU.Roll.complicationName'}}" autocomplete="off">
+      <select class="level" aria-label="{{localize 'SPU.Roll.complication'}}">
+        {{#each complicationLevels}}<option value="{{n}}">{{label}}</option>{{/each}}
+      </select>
+      <button type="button" class="add" data-tooltip="{{localize 'SPU.Card.addComplication'}}" aria-label="{{localize 'SPU.Card.addComplication'}}"><i class="fa-solid fa-plus"></i></button>
+    </div>
+    <input type="hidden" name="complicationsPicked" value="">
+    <p class="hint">{{complicationRule}}</p>
+  </div>
+  <div class="form-group">
+    <label>{{localize "SPU.Roll.double9"}}</label>
+    <input type="checkbox" name="double9">
+  </div>
+</div>

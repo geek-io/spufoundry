@@ -1,0 +1,15 @@
+<li class="item atg-entry" data-item-id="{{item.id}}">
+  <div class="atg-line">
+    <img src="{{item.img}}" alt="">
+    <a class="item-name" data-action="itemEdit">{{item.name}}</a>
+    {{#if tag}}<span class="tag">{{tag}}</span>{{/if}}
+    <span class="detail">{{item.system.pool}}</span>
+    {{#if action}}<a data-action="{{action}}" data-tooltip="{{actionHint}}"><i class="ra ra-fire-symbol"></i></a>{{/if}}
+    <a data-action="lineShow" data-tooltip="{{localize 'SPU.AtG.toChat'}}"><i class="ra ra-speech-bubble"></i></a>
+    <a data-action="itemDelete" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+  </div>
+  {{#if item.system.prerequisites}}<p class="atg-note"><em>{{localize "SPU.Item.prerequisites"}}</em> {{item.system.prerequisites}}</p>{{/if}}
+  {{#if item.system.difficulty}}<p class="atg-note"><em>{{localize "SPU.Item.spell.difficulty"}}</em> {{item.system.difficulty}}{{#if item.system.duration}} · <em>{{localize "SPU.Item.spell.duration"}}</em> {{item.system.duration}}{{/if}}</p>{{/if}}
+  {{#if item.system.tricks}}<p class="atg-note"><em>{{localize "SPU.Item.spell.tricks"}}</em> {{item.system.tricks}}</p>{{/if}}
+  {{> spuItemDesc desc}}
+</li>

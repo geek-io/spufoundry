@@ -1,0 +1,148 @@
+# book: Tasty Bit 05: Dangerous Environs
+
+[rule] Adjusting Area Effects | p.3 | category=Area effect
+Any area effect can be tuned by changing its Complication level, its consequence, or both.
+- Raise or lower the Complication to fit the danger.
+- Swap the consequence for an injury or a fitting status effect.
+- Let the Complication rise each round as conditions worsen, or fall as they ease or as the characters deal with the cause.
+The entries marked "expanded" in this book give ready-made ranges and consequences for area effects from the Core Manual.
+
+[areaEffect] Aflame (expanded) | p.4 | level=Minor to Major
+- **Alternate consequence:** Denied Breath, which cannot be resolved until the character leaves the Area or uses breathing equipment.
+- **Alternate consequence:** Aggravated Wound or Traumatic Wound.
+
+[areaEffect] Crowded (expanded) | p.4 | level=Minor, or Moderate to Major
+**Additional range:** Moderate to Major for a dense or aggressive crowd.
+- **Alternate consequence:** an injury.
+- **Alternate consequence:** Denied Breath.
+
+[areaEffect] Darkness (expanded) | p.4 | level=Minor, or Moderate to Major
+**Additional range:** Moderate to Major where the depth of darkness or strength of light matters.
+- **Alternate consequence:** 1 injury.
+- **Alternate consequence:** Dulled Sense (sight).
+- **Alternate consequence:** Terrified.
+
+[areaEffect] Decompression (expanded) | p.4 | level=Moderate, or Minor to Major
+**Additional range:** Major for a stronger pull or an Area without handholds; Minor to Major for a force that fades as the Area empties.
+- **Alternate consequence:** one or more of Agony, Exposure or Stunned.
+- **Alternate consequence:** Aggravated Wound, Petrified or Traumatic Wound.
+
+[areaEffect] Dread (expanded) | p.4 | level=Minor, or Moderate to Major
+**Additional range:** Moderate to Major for growing terror.
+- **Alternate consequence:** Terrified.
+
+[areaEffect] Electrified (expanded) | p.4 | level=Major
+- **Alternate consequence:** 1 injury.
+- **Alternate consequence:** Aggravated Wound or Traumatic Wound.
+- **Alternate consequence:** Burning.
+
+[areaEffect] Extreme Light (expanded) | p.4 | level=Minor, or Moderate to Major
+**Additional range:** Moderate to Major where the strength of light matters.
+- **Alternate consequence:** 1 injury.
+- **Alternate consequence:** Dulled Sense (sight).
+
+[areaEffect] Extreme Temperature (expanded) | p.4 | level=Major, or Minor to Major
+**Additional range:** Minor to Major for a slow rise or fall in temperature.
+- **Alternate consequence:** 1 injury.
+- **Alternate consequence:** Aggravated Wound or Traumatic Wound.
+- **Alternate consequence (extreme cold only):** Petrified.
+
+[areaEffect] Extreme Weather (expanded) | p.4 | level=Major, or Minor to Major
+**Additional range:** Minor to Major for a weather system arriving or leaving.
+- **Alternate consequence:** 1 injury.
+- **Alternate consequence:** Aggravated Wound, Impaled or Traumatic Wound from flying or falling objects.
+- **Alternate influence consequence:** the target misreads important parts of the message, or cannot hear it and the Storyguide picks another character in the scene as the target.
+- **Alternate investigation consequence:** Investigation Tricks cost 1 more hit at Minor or Moderate and 2 more at Major, for the rest of the scene in this Area even if the effect ends. If the Complication rises while investigating, roll again.
+
+[areaEffect] Flooding (expanded) | p.5 | level=Major, or Minor to Major
+**Additional range:** Minor to Major for an Area slowly filling with liquid.
+- **Alternate consequence:** Denied Breath.
+
+[areaEffect] Haunted | p.5 | level=Minor to Major
+A malevolent presence fills the Area: a ghost, a spirit or a magical effect. Depending on the setting the Complication applies to Social rolls only or to every roll.
+**Consequence:** a ghostly antagonist with the Incorporeal quality arrives: a professional at Minor, a villain at Moderate, a nemesis at Major, or equivalents. It has no more ways to attack than the hits needed to buy off the Complication, which is also the most antagonists this can summon in one scene.
+- **Alternate consequence:** Terrified.
+- **Alternate consequence:** a psychic assault inflicting a status effect of the Storyguide's choice, such as Awed, Fading, Liar or Traumatic Wound.
+
+[areaEffect] High Gravity (expanded) | p.5 | level=Moderate, or Minor to Major
+**Additional range:** Minor to Major for different strengths of gravity.
+**Alternate consequence, by level:**
+- **Minor:** +1 difficulty on the next action.
+- **Moderate:** that, and the character may also choose to fall prone or gain Slowed.
+- **Major:** the character's choice of Denied Breath or Traumatic Wound.
+
+[areaEffect] Lack of Oxygen (expanded) | p.5 | level=Major
+- **Alternate consequence:** Denied Breath.
+
+[areaEffect] Low Gravity (expanded) | p.5 | level=Minor
+- **Alternate consequence:** the character moves one more range band in a direction the Storyguide chooses, and suffers an injury on hitting an object after moving 3 or more range bands in the action.
+- **Alternate consequence:** Slowed.
+
+[areaEffect] Magical Corruption | p.5 | level=Minor to Major
+Malignant magic fills the Area. The Complication applies to magical actions at Minor, to all actions using the Mental or Social Arena at Moderate, and to every action at Major.
+**Consequence, by level:**
+- **Minor:** Confused.
+- **Moderate:** the character's choice of Awed or Stunned.
+- **Major:** the character's choice of Crestfallen, Fading, Numb, Traumatic Wound or Weakened.
+- **Alternate consequence:** Dazed.
+
+[areaEffect] Overgrowth (expanded) | p.6 | level=Minor
+- **Alternate consequence:** Impaled on vines, thorns or other growth.
+
+[areaEffect] Overstimulating (expanded) | p.6 | level=Moderate
+- **Alternate consequence:** Dulled Sense.
+
+[areaEffect] Quaking (expanded) | p.6 | level=Moderate, or Minor to Major
+**Additional range:** Minor to Major for different strengths of tremor.
+
+[areaEffect] Ruined (expanded) | p.7 | level=Moderate, or Major
+**Additional range:** Major for a heavily damaged Area full of debris.
+**Additional effects:** in action-adventure the Complication applies to all actions to move or to attack at range.
+- **Alternate consequence (movement):** the character risks taking damage or falling prone.
+- **Alternate consequence (attack):** the debris acts as heavy cover. Once it has absorbed 4 damage at Moderate or 10 at Major, the effect stops applying to action-adventure rolls; investigation rolls are not affected.
+
+[areaEffect] Sinking (expanded) | p.7 | level=Major, or Minor to Major
+**Additional range:** Minor to Major for different severities.
+- **Alternate consequence:** the character is pulled under and suffers Denied Breath.
+
+[areaEffect] Suffocating (expanded) | p.7 | level=Moderate
+- **Alternate consequence:** Denied Breath, which cannot be resolved until the character leaves the Area or uses breathing equipment.
+
+[areaEffect] Underwater (expanded) | p.7 | level=Major
+- **Alternate consequence:** Denied Breath, which cannot be resolved until the character leaves the Area or uses breathing equipment.
+
+[areaEffect] Vertiginous (expanded) | p.7 | level=Moderate
+- **Alternate consequence:** Dazed.
+
+[statusEffect] Denied Breath | p.7 | category=general
+The character cannot breathe: smoke, drowning, strangulation, vacuum. They suffer 1 injury per turn and +2 difficulty on all actions. All actions also carry a Complication: Minor while Bloodied, Moderate while Wounded, Major while Maimed or worse. A character who cannot resolve that Complication is Taken Out at once.
+
+[statusEffect] Dulled Sense | p.8 | category=combat
+One or more senses are dampened. Any action that needs the sense carries a Complication, set by whatever imposed the effect. If not bought off, the character risks an injury, a miscommunication, lost information, falling prone or attacking the wrong person, as fits.
+**Resolution:** it wears off after two rounds if it came from a Minor Complication, three for Moderate, four for Major.
+**Alternate resolution:** a simple Medicine action if it came from combat or a drug; Survival for an environmental cause, Esoterica for a magical one.
+
+[statusEffect] Fading | p.8 | category=general
+The character's life force is being drained. Every action carries a Moderate Complication; if unresolved, Stamina drops by 1 (the Desperation Pool for an SGC).
+**Resolution:** at 0 the character is Taken Out; if still Taken Out when the scene ends, they die if the game allows it. Another character can end the effect with Esoterica + Intellect at difficulty 2, or with a Medicine + Intellect first-aid action at difficulty 2 + the Stamina lost (maximum 5). Afterwards 1 lost point returns at the start of each round.
+
+[statusEffect] Impaled | p.8 | category=combat
+An object pierces the character, who is treated as Grappled by it. Attempts to end the effect, by anyone, are against a difficulty equal to the object's weapon Enhancement (minimum 1). An opponent holding the object opposes with Athletics + Might or Dexterity plus that Enhancement; for an SGC the Storyguide may use a static difficulty of Defense + the Enhancement.
+Dislodging the object carries a Moderate Complication; if not bought off it inflicts 1 injury and the player's choice of Aggravated Wound or Bleeding, never the same one twice.
+**Resolution:** the character is freed from the grapple.
+
+[statusEffect] Liar | p.8 | category=social
+The audience thinks the character is dishonest. Choose one: every SGC present holds it against the character, forming a 1-step bond of animosity; or they accept the lie but have a negative attitude toward the character for the rest of the scene.
+**Resolution:** only time or the truth.
+
+[statusEffect] Numb | p.8 | category=combat
+The character cannot feel pain. Damage is unchanged, but they may not notice it and gain no Path Skill dice from filled Injury Levels. All physical actions carry a Moderate Complication. The character cannot gain Agony and loses it if they had it.
+**Resolution:** first aid, or the scene ends.
+
+[statusEffect] Petrified | p.9 | category=general
+The character is freezing solid. All actions carry a Major Complication; if not bought off, the Physical Attributes each drop by 2 every round. If all reach 0 the character is Taken Out as an inanimate object.
+**Resolution:** a simple action at difficulty 2 with Esoterica (magical), Medicine (chemical) or Survival (environmental). The effect can be imposed again in the same scene. Restoring lost Attributes takes a Medicine or Esoterica action at difficulty 2; if natural healing is allowed they return at the end of the session.
+
+[statusEffect] Traumatic Wound | p.9 | category=combat
+A fracture, bad sprain, torn muscle or similar. The character can move only one range band with a simple action. Other physical actions carry a Moderate Complication; if unresolved, the player chooses: 1 injury, a scream of pain and Agony, or stopping the attempt until their next turn.
+**Resolution:** first aid, or the character is Taken Out.

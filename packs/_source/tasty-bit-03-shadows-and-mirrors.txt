@@ -1,0 +1,62 @@
+# book: Tasty Bit 03: Shadows and Mirrors
+
+[rule] Doppelgänger Anatomy | p.3 | category=Doppelgänger
+The forms a lookalike can take.
+- **Main forms:** Identical Twin, Clone, Dimensional Variant, Imperfect Copy, Inversion, Spitting Image.
+- **Offshoots:** Alter Ego, Body Swap, Ego Shadow, Past or Future Version, Personality Double, Rebellious Child, Reincarnation, Surviving Twin.
+
+[rule] Doppelgänger Motives | p.4 | category=Doppelgänger
+What the lookalike is for.
+- **Usurp:** take the original's place.
+- **Emulate:** play a role the original cannot or will not.
+- **Counter:** negate or defeat the original.
+- **Family:** friendly, often kin; common between two player characters.
+- **Mundane:** no special interest in the original, though their lives can collide.
+
+[rule] Alternate Lives | p.6 | category=Doppelgänger
+Building a lookalike as a full character: start from the original's traits and change them by degree.
+- **Perfect Match:** the same sheet with almost no changes, though contacts often differ.
+- **Near-Match:** the same Paths, with different Attributes, Edges and powers, or with Major and Minor Paths swapped.
+- **Venn Diagram:** some shared Attributes and Edges but different Paths, or shared Paths and powers but a different look.
+- **Radical Departure:** traits with very little in common with the original's.
+For an antagonist, base the primary and secondary pools on the original's dominant traits and consider the qualities Anything You Can Do, Evil Twin and Imposter.
+
+[quality] Anything You Can Do | p.6
+The duplicate uses its primary pool for any action the original took in the current story, as long as the duplicate witnessed it.
+
+[quality] Evil Twin | p.6
+The duplicate's behavior is blamed on the original, who suffers Destroyed Reputation in the eyes of anyone the double has dealt with.
+
+[quality] Imposter | p.6
++1 Social Advantage when convincing others that he is the original, or when trading on the original's reputation or connections. The original gets the same benefit when posing as the duplicate.
+
+[edge] Ancestral Memory | p.6 | rating=2
+A shared Edge: if the doppelgänger is another player's character, one purchase benefits both.
+- **•** Once per session, +1 Enhancement to one Skill until the end of the scene. Describe the earlier incarnation that explains it.
+- **••** +2 Enhancement instead.
+
+[edge] Alter Ego | p.7 | rating=3
+A shared Edge. Define an action of at least a minute that brings out the alter ego; the swap lasts until the character changes back.
+- **•** You lose access to your contacts and gain three new ones.
+- **••** Also choose two Skills you have dots in and lose those dots; gain two dots to place in any other Skills, even outside your Paths.
+- **•••** Also gain two dots of Edges without an occult or other special source, and lose access to your own powers and Edges that have one.
+
+[edge] Identical Twin | p.7 | rating=1
+A shared Edge. Each twin has +1 Social Advantage when convincing others they are their twin or trading on the twin's reputation or connections. Momentum has two new uses:
+- **1 Momentum:** the twins talk in a private language until the end of the scene. It carries only concrete ideas.
+- **2 Momentum:** swap places with the twin after the fact; it was the twin in the scene all along. Not allowed if the character used abilities the twin lacks.
+
+[edge] Sympathy Pain | p.7 | rating=2
+A shared Edge. When either twin suffers damage, the other may take it instead, and the original victim suffers Agony.
+When either twin fills an Injury Level, both gain that level's benefit; if both are injured, only the better benefit applies.
+
+[edge] Twin Telepathy | p.7 | rating=3
+A shared Edge.
+- **•** Each twin knows the other's general physical and emotional state unless the twin closes herself off. Spend 1 Momentum to send words and emotions over any distance until the end of the scene.
+- **••** They sometimes share senses, dreams or memories; spend 1 Momentum to do so on purpose until the end of the scene.
+- **•••** They can trade places in each other's bodies. Spend 2 Momentum to jump to the twin's body or borrow the twin's Skills until the end of the scene; the twin must consent.
+
+[edge] Warnings from the Future | p.7 | rating=2
+A shared Edge.
+- **•** When you spend Momentum to add a story element to a scene, your actions that make use of it gain +1 Enhancement.
+- **••** +2 Enhancement instead. The element can be a preparation you made earlier: a small one for 1 Momentum, a dramatic but plausible one for 2, and sometimes an implausible one for 3 at the Storyguide's discretion.

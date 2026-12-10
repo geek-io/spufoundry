@@ -1,0 +1,37 @@
+# book: Tasty Bit 07: Dead Crops
+
+[rule] Dead Crops | p.2 | category=Adventure
+A Guardians of the Dying World adventure. Fifty-two revenant farmers have driven Sindonian laborers off Red Sun Farm, which the revenants rightfully own but whose harvest Sindonia needs to avoid famine.
+**Ways in:** Intro A, a briefing from Ranger-Sergeant Hilda; Intro B, the fleeing farmers reach the troupe's outpost and Bosh Greentip asks for help; Intro C, the troupe sees the chase while on patrol.
+**Ways out:** influence actions on the four head farmers, or violence. The book's epilogues cover revenants relocated, revenants in control, living and undead farming together, and a massacre.
+
+[rule] Negotiating with the Head Farmers | p.5 | category=Adventure
+Each head farmer must be convinced separately. Their Integrity is 1, with +1 difficulty for a negative attitude and +1 for the followers watching.
+An Empathy + Presence action improves all four attitudes at once: the first success makes them neutral (1 less difficulty), the second positive (+1 Social Advantage for the troupe). Reading a head farmer is Empathy + Cunning at difficulty 2.
+**Approaches:** Emotional Argument (Empathy + Presence), Logical Argument (Persuasion + Presence), Physical Intimidation (Persuasion + Might), Social Intimidation (Leadership + Manipulation).
+**Initial difficulty** (emotional / logical / physical / social):
+- **Arina:** 2 / 3 / 3 / 4
+- **Koro:** 2 / 3 / 4 / 2
+- **Tamez:** 4 / 2 / 2 / 3
+- **Topa:** 4 / 2 / 3 / 3
+If the troupe botches an intimidation action or fails to intimidate the same head farmer twice, the farmers who have not been run off attack.
+
+[rule] Fighting the Farmers | p.6 | category=Adventure
+**Large-scale combat:** the revenants are four Revenant Farmers LSUs. Individuals must overcome their Durability Advantage of 2, so the troupe should form an LSU.
+**Conventional combat:** the troupe fights the four head farmers. At the end of each round the other revenants make one attack with a pool of 8 against each guardian who has not made themselves an unappealing target. Those attacks stop and the farmhands flee once half of the revenants are dead; the head farmers fight to the end.
+Farmhands use the Bloodless Minion stat block from the Core Manual.
+
+[antagonist] Head Farmer (Koro, Tamez) | p.7 | role=Professional; pri=8: farming, cutting things; sec=6: coordinating farmhands, building structures; des=4; def=1; int=1; inj=5; arm=2; init=4; enh=1; extras=Integrity +1 if subordinates are present
+Koro is the toughest revenant present and wants a purpose and a home for her farmhands. Tamez is boastful but lost without a plan.
++ [quality] Stable :: See the Storypath Ultra Core Manual.
++ [quality] Weakness (Water) :: See the Storypath Ultra Core Manual.
++ [power] Create Hazard (Fire) | suite=Antagonist Power :: See the Storypath Ultra Core Manual.
+
+[antagonist] Head Farmer (Arina, Topa) | p.7 | role=Professional; pri=8: farming, cutting things; sec=6: coordinating farmhands, building structures; des=4; def=1; int=1; inj=5; arm=2; init=4; enh=1; extras=Integrity +1 if subordinates are present
+Arina is a proper leader who hates letting her people down. Topa is a brilliant, straightforward thinker with trust issues.
++ [quality] Stable :: See the Storypath Ultra Core Manual.
++ [quality] Weakness (Metal) :: See the Storypath Ultra Core Manual.
++ [power] Create Hazard (Void) | suite=Antagonist Power :: See the Storypath Ultra Core Manual.
+
+[antagonist] Revenant Farmers | p.8 | role=Large-scale unit; pri=6: Attack; sec=4: Assess, Maneuver; des=3; def=1; int=1; inj=1; enh=0; extras=Advantages: 2 Durability, 2 Intellect, 2 Power, 2 Social, 2 Speed. Vulnerabilities: Abrasive, Fragile, Wild
+One of the four groups of revenant farmhands, for large-scale combat. With 1 injury, any damage that gets past its Defense takes the unit out.

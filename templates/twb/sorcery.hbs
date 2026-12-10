@@ -1,0 +1,31 @@
+<section class="tab {{tab.cssClass}} spu-tab" data-group="primary" data-tab="sorcery">
+  <p class="atg-pool">
+    {{localize "SPU.TWB.kaosLevel"}} <strong>{{twb.kaos}}</strong>
+    <span>{{localize "SPU.TWB.kaosNote"}}</span>
+  </p>
+
+  <h3 class="spu-title">{{localize "SPU.TWB.sorceries"}} <small>{{localize "SPU.TWB.sorceriesHint"}}</small>
+    <a class="add" data-action="twbSorceryCreate" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <ol class="item-list atg-spells">
+    {{#each sorceries}}
+    <li class="item atg-entry" data-item-id="{{item.id}}">
+      <div class="atg-line">
+        <img src="{{item.img}}" alt="">
+        <a class="item-name" data-action="itemEdit">{{item.name}}</a>
+        {{#if item.system.pillar}}<span class="tag">{{item.system.pillar}}</span>{{/if}}
+        <span class="tag">{{style}}</span>
+        <span class="detail">{{item.system.pool}}</span>
+        <div class="dots">{{#each dots}}<span class="dot filled"></span>{{/each}}</div>
+        {{#if rolls}}<a data-action="twbCast" data-tooltip="{{localize 'SPU.TWB.castHint'}}"><i class="ra ra-fire-symbol"></i></a>{{/if}}
+        <a data-action="twbShow" data-tooltip="{{localize 'SPU.AtG.toChat'}}"><i class="ra ra-speech-bubble"></i></a>
+        <a data-action="itemDelete" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      </div>
+      {{#if item.system.prerequisites}}<p class="atg-note"><em>{{localize "SPU.Item.prerequisites"}}</em> {{item.system.prerequisites}}</p>{{/if}}
+      {{#if item.system.tricks}}<p class="atg-note"><em>{{localize "SPU.Item.spell.tricks"}}</em> {{item.system.tricks}}</p>{{/if}}
+      {{> spuItemDesc (lookup @root.desc item.id)}}
+    </li>
+    {{else}}<li class="empty">{{localize "SPU.Sheet.empty"}}</li>
+    {{/each}}
+  </ol>
+</section>

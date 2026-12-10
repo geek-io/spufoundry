@@ -1,0 +1,174 @@
+# book: Tasty Bit 06: Alien Civilizations Codex
+
+[tag] Gravitational Web | p.2 | kind=armor
+When exposed to the High Gravity, Low Gravity or Zero G area effect, spend 1 Momentum or 1 awareness as a reflexive action to ignore those effects for the rest of the turn. In the void of space you can then move as if on solid ground.
+
+[tag] Kinetic Backlash | p.3 | kind=armor
+Defense actions gain the Absorb Impact Trick.
+
+[trick] Absorb Impact | p.3 | category=defense; cost=1; requires=Armor with the Kinetic Backlash tag
+Add 1 charge to the armor, up to 3. As a reflexive action, spend any number of charges for the same Enhancement on your next Close Combat action, or spend 3 for 1 Power or Durability Advantage until the end of the turn. Unspent charges are lost at the end of the scene.
+
+[tag] Vacuum Shielded | p.3 | kind=armor
+In the void of space the wearer ignores the Extreme Temperature and Lack of Oxygen area effects. Elsewhere their Complications are one step lower.
+
+[tag] Explosive Ammunition | p.3 | kind=weapon
+Spend 1 Momentum on a Ranged Combat action to gain the Ticking Bomb Trick.
+
+[trick] Ticking Bomb | p.3 | category=ranged; cost=1; requires=A weapon with the Explosive Ammunition tag, and 1 Momentum
+The shot does no base injuries but sticks to the target. It explodes when you have passed the spotlight four times, inflicting injuries equal to the times you hit the target with the weapon in that time, +1. The blast reaches short range, and you gain one free Shockwave Trick for each attack that hit since placing it. The target can remove the bomb with Larceny + Dexterity at difficulty 4.
+
+[tag] Nova Engine | p.3 | kind=vehicle
+The Engineering action station gains the Nova Trick.
+
+[trick] Nova | p.3 | category=other; cost=3; requires=Engineering action station of a ship with the Nova Engine tag
+A Major Complication on all actions by the Communications and Pilot action stations of spaceships within medium range. A ship that does not buy it off takes 1 injury.
+
+[tag] Xergol Armaments | p.3 | kind=vehicle
+Each round the ship does not move, its attacks gain a cumulative Power Advantage, up to the ship's size. It resets to 0 when the ship fires, whatever the result. Attacks against a stationary ship that is charging its shots gain +2 Enhancement.
+
+[rule] Abrex Expedition | p.3 | category=Civilization
+Skills the culture values: Athletics, Science, Technology.
+**Signature spaceship trait:** every Abrex spaceship has the Advanced Sensors tag free.
+
+[equipment] Aster Armor System | p.3 | kind=armor; armor=1; tags=Exquisite Material, Fitted
+A fitted suit made for Abrex biology.
+**Special:** an Abrex wearer gains the Radiate Trick on combat and influence actions.
+
+[trick] Radiate | p.3 | category=other; cost=2; requires=An Abrex wearing the Aster Armor System, on combat and influence actions
+Inflict the Dazed status effect on a target within close range.
+
+[equipment] Azure Cepheid | p.3 | kind=vehicle; tags=Advanced Sensors, Cargo, Computer Mainframe, Hover, Nova Engine, Shield
+Abrex research vessel built around a contained miniature star; defensive rather than armed.
+**Size** 4 · **Handling** 1 · **Injuries** 5 · **Speed** 1
+**Flaws:** Complex, Crew Required
+
+[rule] Aravatta Ark | p.4 | category=Civilization
+Skills the culture values: Larceny, Ranged Combat, Technology.
+**Signature spaceship trait:** every Aravatta spaceship has one instance of the Fast tag free.
+
+[equipment] Bombardier Cannon | p.4 | kind=weapon; enhancement=1; tags=Ranged, Brutal, Piercing, Explosive Ammunition
+An Aravatta cannon roughly as big as its gunner.
+**Special:** spend 1 Momentum to make a Ranged Combat + Dexterity action with a Minor Complication. On a success you launch yourself up to short range. The action has the Incoming! Trick.
+
+[trick] Incoming! | p.4 | category=ranged; cost=2; requires=The Bombardier Cannon's launch action
+The action also counts as an attack on a target within close range of where you land.
+
+[equipment] Bix Axial Jet | p.4 | kind=vehicle; tags=Fast ×1, Hover, Maneuverable, Weaponry ×2
+Aravatta fighter jet.
+**Size** 2 · **Handling** 0 · **Injuries** 3 · **Speed** 3
+**Flaws:** Complex
+**Weapons:** Laser cannons (Ranged, Piercing), Torpedoes (Ranged, Brutal)
+**Special:** ignores the Crew Required flaw for a spaceship its size. Carries two average humanoids, or up to four creatures with the Small Edge.
+
+[rule] Auctoritas Republic | p.4 | category=Civilization
+Skills the culture values: Close Combat, Leadership, Technology.
+**Signature spaceship trait:** every Auctoritas spaceship has the Computer Mainframe and Integrated AI tags free.
+
+[equipment] Hoplomachus Battlefield Vestis | p.5 | kind=vehicle; tags=Armored ×1, Reinforced ×1, Weaponry ×1
+A sixteen-foot, single-pilot mechanized fighting suit.
+**Size** 2 · **Handling** 1 · **Injuries** 4 · **Speed** 0
+**Flaws:** Complex
+**Weapons:** Reinforced Fist (Brutal), Gatling Gun (Ranged, Piercing)
+
+[equipment] Gladius Class Mark VII Vessel | p.5 | kind=vehicle; tags=Armor ×1, Cargo ×1, Computer Mainframe, Hover, Integrated AI, Reinforced, Weaponry ×1
+Auctoritas warship built for ramming, boarding and troop transport.
+**Size** 4 · **Handling** 0 · **Injuries** 6 · **Speed** 2
+**Flaws:** Complex
+**Weapons:** Laser cannons (Ranged, Brutal, Piercing, Wrecking), Torpedoes (Ranged, Brutal, Wrecking), Front Ram (Brutal, Heavy Weapon)
+
+[rule] Deinala Church | p.5 | category=Civilization
+Skills the culture values: Empathy, Enigmas, Esoterica.
+**Signature spaceship trait:** every Deinala spaceship has one instance of the Armor tag free.
+
+[equipment] Crystalline Register | p.5 | kind=gear; enhancement=2; tags=Exceptional ×1, Multiuse (Find hexocrystals), Rugged
+A book-sized Deinala analysis tool.
+**Enhancement:** +2 to geological analysis, +2 to find hexocrystals.
+**Special:** once per scene, spend 1 awareness to plant a crystal from the register and pick a Skill. For the rest of the scene, you and allies within short range of the crystal gain +1 Enhancement that stacks on actions with that Skill.
+
+[equipment] Errant Chapel | p.5 | kind=vehicle; tags=Armor ×1, Cargo, Hover, Shield
+Deinala missionary ship and clinic; not a battleship.
+**Size** 3 · **Handling** 1 · **Injuries** 5 · **Speed** 2
+**Flaws:** Complex, Crew Required
+**Special:** the Command Bridge action station gains the Gospel Trick.
+
+[trick] Gospel | p.6 | category=other; cost=2; requires=Command Bridge action station of an Errant Chapel
+Everyone aboard gains +2 Enhancement to integrity actions until your next turn.
+
+[rule] Keerok Houses | p.6 | category=Civilization
+Skills the culture values: Close Combat, Pilot, Ranged Combat.
+**Signature spaceship trait:** every Keerok spaceship has the Stealthy tag free.
+
+[equipment] Keerok Raider Suit | p.6 | kind=armor; armor=1; tags=Fitted, Gravitational Web, Vacuum Shielded
+Standard Keerok armor, sealed against vacuum.
+
+[equipment] Hiktek Voidfang | p.6 | kind=vehicle; tags=Fast, Hover, Stealthy, Weaponry
+Keerok flying jetbike launched from larger ships: fast and fragile.
+**Size** 1 · **Handling** 0 · **Injuries** 2 · **Speed** 3
+**Flaws:** Complex
+**Weapons:** Stinger rifles (Ranged, Piercing)
+**Special:** ignores the Size 2 prerequisite for spaceships.
+
+[rule] Nevkarin Nation | p.6 | category=Civilization
+Skills the culture values: Artistry, Culture, Esoterica.
+**Signature spaceship trait:** every Nevkarin spaceship has the Airborne-amphibian and Submergible tags free.
+
+[equipment] Telepathic Relay | p.6 | kind=gear; enhancement=2; tags=Exceptional ×1, Rugged
+A metal disk worn by the heart; a communicator that boosts telepathy.
+**Enhancement:** +2 to communication and coordination.
+**Special:** with the Telepathic Edge or the Mind esper core, spend 1 awareness as a simple action to link willing targets within close range, up to your esper awareness +1. For the rest of the scene they can communicate mentally while within extreme range of each other. Spend 1 awareness to keep the link for another scene.
+
+[equipment] Bio-Sanctuary | p.7 | kind=vehicle; tags=Advanced Sensors, Airborne-amphibian, Cargo ×1, Hover, Submergible, Self-Sustaining, Space-Time Engine, Weaponry ×1
+Massive Nevkarin ark that rescues endangered species and houses them in its biomes.
+**Size** 5 · **Handling** 2 · **Injuries** not printed · **Speed** 0
+**Flaws:** Complex, Crew Required
+**Weapons:** Demolition batteries (Brutal, Ranged)
+
+[rule] Tarkorak Worlds | p.7 | category=Civilization
+Skills the culture values: Athletics, Close Combat, Leadership.
+**Signature spaceship trait:** every Tarkorak spaceship has one instance of the Reinforced tag free.
+
+[equipment] Kinetic Armor | p.7 | kind=armor; armor=2; tags=Fitted, Kinetic Backlash, Padded ×1
+A personal shield system, invisible until struck.
+
+[equipment] Iron Hand Cruiser | p.7 | kind=vehicle; tags=Armor ×1, Cargo ×1, Hover, Shields, Weaponry ×1
+Tarkorak battle cruiser, now used mostly for defense and recovery.
+**Size** 3 · **Handling** 1 · **Injuries** 5 · **Speed** 2
+**Flaws:** Complex, Crew Required
+**Weapons:** Battle Torpedoes (Brutal, Heavy Weapon, Ranged)
+
+[rule] Vuzhuul Growth | p.8 | category=Civilization
+Skills the culture values: Athletics, Medicine, Survival.
+**Signature spaceship trait:** every Vuzhuul spaceship has the Anti-theft and Regenerating Hull tags free.
+
+[equipment] Mycotic Accelerator | p.8 | kind=gear; enhancement=1; tags=Multiuse, Rugged
+Vuzhuul bioengineered tool for spreading fungal fields.
+**Enhancement:** +1 to environmental analysis, +1 to plant and fungi care.
+**Special:** spend 2 awareness and pick a point within medium range. The area within short range of it gains Overgrowth (Moderate) until the end of the scene, which can also cause Fast-Acting Toxin.
+
+[equipment] Resurrected Relict | p.8 | kind=vehicle; tags=Anti-theft, Armor ×2, Cargo, Hover, Regenerating Hull
+A wrecked ship repaired and held together by Vuzhuul fungal growth.
+**Size** 3 · **Handling** 1 · **Injuries** 5 · **Speed** 1
+**Flaws:** Complex, Crew Required
+
+[rule] Xergol Empire | p.8 | category=Civilization
+Skills the culture values: Ranged Combat, Science, Technology.
+**Signature spaceship trait:** every Xergol spaceship has one instance of the Weaponry tag and the Xergol Armaments tag free.
+
+[equipment] Defiler Cannon | p.8 | kind=weapon; enhancement=1; tags=Brutal, Piercing, Painful, Ranged
+A Xergol weapon issued to every invasion unit.
+**Special:** reflexively add a Complication to your attack to gain that many points. Before rolling, spend them:
+- 1 for Enhancement that stacks on the attack, up to +3
+- 1 to extend the attack to long range
+- 1 to lower the cost of the Shockwave Trick by 1, down to 0
+Unspent points are lost when you pass initiative. If you do not buy off the Complication, you create a Contaminated area effect of the same level out to short range, centered on you, until the end of the scene.
+
+[equipment] Imperial Star Obliterator | p.9 | kind=vehicle; tags=Armor ×1, Cargo ×1, Hover, Xergol Armaments, Shields ×1, Weaponry ×2
+Xergol capital ship: an immense spherical fortress.
+**Size** 4 · **Handling** 1 · **Injuries** 6 · **Speed** 1
+**Flaws:** Complex, Crew Required
+**Weapons:** Molecular disintegrators (Brutal, Heavy Weapon, Piercing, Ranged), Havoc missiles (Brutal, Heavy Weapon, Long Ranged)
+
+[areaEffect] Contaminated | p.9 | level=Minor to Major
+Radiation, pollution or Xergol fallout. The Complication applies to every action; protective equipment can lower it at the Storyguide's discretion.
+**Consequence:** the character takes damage, gains Fast-Acting Toxin or Slow-Acting Toxin, or their equipment is damaged.
