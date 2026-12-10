@@ -1,0 +1,169 @@
+# book: Tasty Bit 02: Troublesome Traps
+
+[rule] Running the Gauntlet | p.2 | category=Trap system
+A trap is a Complication on other rolls. Buying it off means the character avoids its effects, by evading them or by never setting it off; leaving it unresolved sets it off.
+The Complication level measures how hard the trap is to avoid, not how deadly it is, and it can change as circumstances do. Traps used against player characters should always leave a way to overcome or survive them.
+
+[rule] The Trap Makers' Craft | p.3 | category=Trap system
+Building a trap is a crafting action with these milestones. Each rolls one of the listed Skills with Cunning, Dexterity or Intellect.
+- **Planning:** decide complexity and placement and gather materials. Enigmas, Larceny or Persuasion.
+- **Crafting:** assemble and arm the trap. Artistry, Science or Technology.
+- **Testing:** needed for Resettable and Perpetual traps, and for mass-produced One-Shot traps. Enigmas, Science or Survival.
+- **Concealment:** only for a hidden trap. Enigmas, Larceny or Survival at difficulty 1 (small) to 3 (largest), with a Minor Complication to avoid setting it off.
+- **Maintenance:** only for traps that need upkeep. Enigmas, Survival or Technology at difficulty 1.
+Every trap gets One-Shot, Resettable or Perpetual during planning. That tag does not count against the trap's maximum number of tags but does affect the crafting difficulty.
+
+[tag] Blaring | p.4 | kind=trap
+The trap is impossible to ignore when it goes off, at the trap or at a remote location. Cannot be combined with Silenced.
+
+[tag] Burden | p.4 | kind=trap
+The trap inflicts a named status effect, with or without an injury. Can be taken more than once for more status effects.
+
+[tag] Countdown | p.4 | kind=trap
+The trap does not go off at once when triggered. Its Complication rises by 1 and applies to every action in the Area; its effects happen whenever someone fails to buy it off or suffers a disaster.
+
+[tag] Environmental | p.4 | kind=trap
+Triggering the trap imposes a named area effect. Can be taken more than once if the area effects do not conflict.
+
+[tag] Hair Trigger | p.4 | kind=trap
+The trap goes off easily: +1 to its Complication level and to the difficulty to disarm it. Cannot be combined with Puzzle Lock. It can also be given as a flaw during crafting, counting against the maximum number of tags.
+
+[tag] Inescapable | p.4 | kind=trap
+The trap covers a large Area. Everyone in it suffers the effects unless they have found cover or moved out of range.
+
+[tag] Marking | p.4 | kind=trap
+The victim is marked, for example with ink, so the trap maker can identify them until they change or spend a scene removing the mark. Disarming the trap also carries a Minor Complication that marks the character if not bought off.
+
+[tag] Nested | p.4 | kind=trap
+The trap is connected to another; setting it off triggers every trap connected to it.
+
+[tag] One-Shot | p.4 | kind=trap
+The trap works once and cannot be reused.
+
+[tag] Perpetual | p.4 | kind=trap
+The trap resets itself and its concealment after it goes off, within a few turns or after the scene. +2 difficulty to the crafting milestone.
+
+[tag] Portable | p.4 | kind=trap
+The trap is attached to an item or vehicle and can be moved.
+
+[tag] Puzzle Lock | p.4 | kind=trap
+A puzzle must be solved to stop the trap: +1 difficulty to disarm it. Can be taken more than once.
+
+[tag] Resettable | p.4 | kind=trap
+The trap can be reset by hand with a basic repair action; resetting its concealment may take another action. +1 difficulty to the crafting milestone.
+
+[tag] Secure | p.5 | kind=trap
+The trap is guarded by another trap, whose Complication applies to attempts to bypass or disarm this one until that trap is disarmed.
+
+[tag] Silenced | p.5 | kind=trap
+The trap makes no sound, giving other victims no warning. Cannot be combined with Blaring.
+
+[tag] Torturous | p.5 | kind=trap
+The trap works slowly. The first injury from it also inflicts Agony, and later injuries may add other status effects at the Storyguide's discretion.
+
+[tag] Weaponized | p.5 | kind=trap
+The trap includes weapons, each with its own weapon tags.
+
+[rule] Bait | p.5 | category=Trap system
+Bait adds a second Complication to actions, from Minor (tempting) to Major (irresistible to this target). Failing to buy it off can mean the trap goes unnoticed until too late, or the bait is lost.
+
+[rule] Disarming Traps | p.5 | category=Trap system
+Once a trap is recognized, roll Enigmas, Larceny or Technology with Cunning, Dexterity or Intellect. The difficulty equals the Complication level the trap applies, raised by some tags, to a maximum of 5.
+Some traps cannot be fully disarmed without special equipment, but a success can still find a way past them or set them off harmlessly.
+
+[rule] Alarms | p.5 | category=Trap element
+Alert someone, loudly or silently, that the trap has been triggered.
+**Common tags:** Blaring, Hair Trigger, Marking, Nested, Silenced
+
+[rule] Beast Chambers | p.5 | category=Trap element
+Throw victims in with animals. A single beast can be fought or tamed; large numbers become the Swarming area effect.
+**Common tags:** Environmental, Torturous
+
+[rule] Cages | p.6 | category=Trap element
+Capture victims alive, or hold living bait. Many impose the Tight area effect or the Immobilized status effect.
+**Common tags:** Burden, Inescapable, Nested, Resettable
+
+[rule] Crushers | p.6 | category=Trap element
+Falling ceilings and closing walls, often causing Demolished or Falling Sky. Victims usually need help to get free after the first injury, and mechanical presses keep inflicting injuries over time.
+**Common tags:** Countdown, Environmental, Inescapable, Puzzle Lock, Torturous
+
+[rule] Deadly Rain | p.6 | category=Trap element
+Darts, acid or gas that are nearly impossible to avoid once triggered. They can add status effects such as Fast-Acting or Slow-Acting Toxin, or area effects such as Flooding. Getting past them means spotting the safe route, using cover or protective gear, or setting them off first.
+**Common tags:** Burden, Environmental, Inescapable, Puzzle Lock, Resettable
+
+[rule] Delayed Attacks | p.6 | category=Trap element
+A weapon set to attack when the trap is triggered. The trap's maker rolls the dice pool they used to set it, with the weapon's tags, and those in the Area defend normally.
+**Common tags:** One-Shot, Weaponized
+
+[rule] Elaborate Death Traps | p.6 | category=Trap element
+Many parts that set each other off in order; rarely hidden, and often used on captives. Each successful disarm attempt lowers the Complication level by 1, and the trap is disarmed only at 0.
+**Common tags:** Countdown, Environmental, Nested, Puzzle Lock, Secure, Torturous, Weaponized
+
+[rule] Esoteric Web | p.6 | category=Trap element
+Magic, or advanced technology, that can impose almost any status effect or area effect, including Fated and Unlucky. Setting and disarming one almost always uses Esoterica.
+**Common tags:** Burden, Environmental, Inescapable, One-Shot, Perpetual
+
+[rule] Pendulums | p.6 | category=Trap element
+Blades or weights that strike at regular intervals. A hit usually adds Bleeding to the injury, or Broken Bone if the pendulum is blunt.
+**Common tags:** Burden, Resettable, Torturous, Weaponized
+
+[rule] Pits | p.7 | category=Trap element
+Victims suffer a full fall, often onto spikes or into a beast chamber. A pit cannot be disarmed, only spotted and avoided. Vertiginous commonly applies, and Slick if the edges or walls are greased.
+**Common tags:** Environmental, Nested, Perpetual, Puzzle Lock, Resettable
+
+[rule] Snap Traps | p.7 | category=Trap element
+Jaws that close on the victim: an injury and Immobilized, and Broken Bone as well for the stronger ones.
+**Common tags:** Burden, Hair Trigger, Resettable, Weaponized
+
+[rule] Snares | p.7 | category=Trap element
+Nooses and nets that hold the victim for the trap maker. They always impose Immobilized; some also injure or drag the victim into another trap.
+**Common tags:** Burden, Hair Trigger, Nested, Resettable
+
+[rule] Spikes | p.7 | category=Trap element
+Always cause an injury. Other status effects depend on their shape and any toxin; long spikes can inflict Impaled. Some can be broken or dulled with heavy, blunt objects.
+**Common tags:** Burden, Nested, Perpetual, Weaponized
+
+[edge] Cat Burglar | p.7 | rating=3; prerequisites=Larceny 3
+- **•** Enhancement equal to your dots in this Edge on rolls to detect traps.
+- **••** The Enhancement also applies to rolls to disarm or avoid traps.
+- **•••** When you trigger a trap or alarm, you may reflexively try to avoid its effects and turn them into Enhancement equal to its Complication level on your next action. You also gain the Fall Guy Trick.
+
+[trick] Fall Guy | p.7 | category=other; cost=2; requires=Cat Burglar •••, acting around an untriggered trap
+You set off a trap or alarm, but someone else at close range to it becomes its target.
+
+[edge] Trap Master | p.8 | rating=3; prerequisites=Enigmas 2 or Survival 3
+- **•** Enhancement equal to your dots in this Edge on all rolls to set traps.
+- **••** An armed trap's Complication level is 1 lower for you.
+- **•••** Crafting Tricks cost 1 hit less (minimum 1), and you may buy the Multi-Purpose Trick twice when crafting a trap.
+
+[areaEffect] Demolished | p.8 | level=Moderate
+Reprinted here. Shattered, debris-strewn ground. The Complication applies to Ranged Combat and move actions; a move that would not need a roll uses Athletics + Cunning or Might at difficulty 0.
+**Consequence:** the character falls prone, cannot move on their next turn, hits the terrain instead of the target, or suffers an injury. The effect ends once the terrain has absorbed 10 injuries.
+
+[areaEffect] Falling Sky | p.8 | level=Minor to Major
+Hail, meteors or a crumbling roof: heavy matter falls unpredictably from above.
+**Consequence:** 1 injury and the Storyguide's choice of Broken Bone, Immobilized or Loss.
+
+[areaEffect] Slick | p.8 | level=Minor to Major
+Reprinted here. Ice, water, oil or mud makes footing hard; how slippery it is sets the Complication. It applies to all move actions, and a move that would not need a roll uses Athletics + Cunning or Might at difficulty 0.
+**Consequence:** the character falls prone and chooses between not moving on their next turn or suffering an injury.
+
+[areaEffect] Swarming | p.8 | level=Minor to Major
+Animals descend in vast numbers. When the swarm attacks, use the Grunt template for Minor, Professional for Moderate and Villain for Major, with suitable qualities and powers.
+**Consequence:** 1 injury, and possibly other status effects depending on the creatures.
+
+[statusEffect] Broken Bone | p.8 | category=combat
+The character can move only one range band with a simple action. Physical actions that need exertion carry a Moderate Complication; if unresolved, the player chooses: 1 injury, a scream of pain and Agony, or stopping the attempt until the round ends.
+**Resolution:** first aid, or taking no physical actions until the next scene.
+
+[statusEffect] Fated | p.8 | category=general
+Destiny pushes outcomes tied to one or more of the character's Skills. On mundane actions with those traits, the blessed gain one extra hit from any Enhancement; the cursed must spend one extra hit to buy off any Complication.
+**Resolution:** the fated outcome occurs. A difficulty 3 Esoterica action can end it early for someone else, with a Moderate Complication that moves the effect to the helper if not bought off.
+
+[statusEffect] Impaled | p.9 | category=combat
+The character is run through and treated as Grappled. Each attempt to get free carries a Moderate Complication; if not bought off it inflicts 1 injury and the player's choice of Aggravated Wound or Bleeding, never the same one twice.
+**Resolution:** the character is freed from the grapple.
+
+[statusEffect] Unlucky | p.9 | category=general
+A Minor Complication on every action. If not bought off, some small mishap happens: a trip, a spilled drink, a dropped weapon.
+**Resolution:** the character does something to undo the bad luck, such as a folk remedy, a spell or a good night's sleep.

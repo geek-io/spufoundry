@@ -1,0 +1,33 @@
+<section class="tab {{tab.cssClass}} spu-tab" data-group="primary" data-tab="crowns">
+  <p class="line-note">{{line.draft}}</p>
+
+  <h3 class="spu-title">{{localize "SPU.MK.infamy"}} <small>{{localize "SPU.MK.infamyHint"}}</small></h3>
+  <div class="line-pool">
+    <div class="dots" data-path="system.infamy.value" data-value="{{system.infamy.value}}" data-min="0">
+      {{#each infamyDots}}<button type="button" class="dot{{#if filled}} filled{{/if}}" data-action="setDots" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
+    </div>
+    <span>{{localize "SPU.MK.infamyEnhancement"}} <strong>+{{infamy.enhancement}}</strong>{{#if infamy.terrifying}} · {{localize "SPU.MK.terrifying"}} <strong>{{infamy.terrifying}}</strong>{{/if}} · {{localize "SPU.MK.crowns"}} <strong>{{infamy.crowns}}</strong></span>
+  </div>
+
+  {{> spuLineGenerators}}
+
+  <h3 class="spu-title">{{localize "SPU.MK.sceptres"}} <small>{{localize "SPU.MK.sceptresHint"}}</small>
+    <a class="add" data-action="lineSpellCreate" data-pillar="Sceptre" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <ol class="item-list atg-spells">
+    {{#each sceptres}}
+    {{> spuLineMagic item=item tag=item.system.block action=action actionHint=(localize "SPU.MK.wieldHint") desc=(lookup @root.desc item.id)}}
+    {{else}}<li class="empty">{{localize "SPU.Sheet.empty"}}</li>
+    {{/each}}
+  </ol>
+
+  <h3 class="spu-title">{{localize "SPU.MK.crownsTitle"}} <small>{{localize "SPU.MK.crownsHint"}}</small>
+    <a class="add" data-action="lineSpellCreate" data-pillar="Crown" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <ol class="item-list atg-spells">
+    {{#each crowns}}
+    {{> spuLineMagic item=item tag=item.system.block desc=(lookup @root.desc item.id)}}
+    {{else}}<li class="empty">{{localize "SPU.Sheet.empty"}}</li>
+    {{/each}}
+  </ol>
+</section>

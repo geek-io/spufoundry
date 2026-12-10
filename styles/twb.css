@@ -1,0 +1,36 @@
+/* The World Below — the deep green of the book's own sheet, on top of the shared Storypath Ultra styles. */
+
+.application.spu.twb {
+  --spu-bg: #0c120e;
+  --spu-panel: #131c16;
+  --spu-panel-2: #1b2a20;
+  --spu-line: #2f4a38;
+  --spu-muted: #94ad9b;
+  --spu-primary: #3fae5a;
+  --spu-accent: #9be38a;
+}
+
+.spu.twb .spu-header .twb-logo { height: 64px; }
+.spu.twb .atg-paths { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.85rem; }
+.spu.twb .atg-paths em { font-style: normal; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--spu-muted); margin-right: 0.3rem; }
+.spu.twb .spu-header .xp select { height: 1.5rem; }
+.spu.twb .atg-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; align-items: start; }
+.spu.twb .atg-column { min-width: 0; }
+.spu.twb .atg-columns .injury-level { min-width: 90px; }
+.spu.twb .rows.twb-generators .row { grid-template-columns: 1fr 3.4rem; }
+.spu.twb .item .dots .dot, .spu.twb .atg-entry .dots .dot { cursor: default; }
+.spu.twb .atg-pool span { font-size: 0.78rem; }
+.twb-card h4 { margin: 0 0 0.3rem; font-weight: 700; }
+.twb-card p { margin: 0.15rem 0; }
+
+/* Settlement */
+.spu.settlement .settlement-body { padding: 0.6rem 0.8rem; overflow-y: auto; height: 100%; }
+.spu.settlement .rows.settlement-list .row { grid-template-columns: 1fr 1.6rem; }
+.spu.settlement .rows.settlement-developments .row { grid-template-columns: 1fr 4rem 1.6rem; }
+.spu.settlement .rows.settlement-history .row { grid-template-columns: 0.8fr 1fr 1.6fr 1.6rem; }
+.spu.settlement input.settlement-max { width: 2.6rem; height: 1.4rem; text-align: center; }
+.spu.settlement .aspirations label.checkbox input { flex: none; }
+.spu.settlement .atg-resets select { flex: 1; min-width: 8rem; height: 1.6rem; }
+.spu .item .tag.uses { cursor: pointer; }
+.twb-card h4 small { font-weight: 400; opacity: 0.8; }
+.twb-card hr { margin: 0.4rem 0; }

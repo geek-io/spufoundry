@@ -1,0 +1,28 @@
+<section class="tab {{tab.cssClass}} spu-tab" data-group="primary" data-tab="steam">
+  <p class="line-note">{{line.draft}}</p>
+
+  <h3 class="spu-title">{{localize "SPU.Steam.dice"}} <small>{{localize "SPU.Steam.diceHint"}}</small></h3>
+  <div class="line-pool">
+    <div class="dots" data-path="system.steam.dice" data-value="{{system.steam.dice}}" data-min="0">
+      {{#each steamDots}}<button type="button" class="dot{{#if filled}} filled{{/if}}" data-action="setDots" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
+    </div>
+    <span>{{localize "SPU.Steam.rules"}}</span>
+  </div>
+
+  <h3 class="spu-title">{{localize "SPU.Rig.title"}} <small>{{localize "SPU.Rig.listHint"}}</small></h3>
+  <ol class="item-list">
+    {{#each rigs}}
+    <li class="item">
+      <i class="ra ra-cog"></i>
+      <a class="item-name" data-action="swOpenRig" data-actor-id="{{id}}">{{name}}</a>
+      <span class="tag">{{localize "SPU.Rig.steamDice"}} {{dice}}</span>
+      <span class="tag">{{localize "SPU.Rig.ruin"}} {{ruin}}</span>
+      {{#if pathDice}}<span class="detail">{{localize "SPU.Rig.crewDie"}}</span>{{/if}}
+    </li>
+    {{else}}<li class="empty">{{localize "SPU.Rig.none"}}</li>
+    {{/each}}
+  </ol>
+
+  <h3 class="spu-title">{{localize "SPU.Line.crewAspiration"}}</h3>
+  <div class="rows"><div class="row"><input type="text" name="system.aspirations.party" value="{{system.aspirations.party}}"></div></div>
+</section>

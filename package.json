@@ -1,0 +1,13 @@
+{
+  "name": "spufoundry",
+  "private": true,
+  "description": "Storypath Ultra for Foundry VTT: build tools",
+  "type": "module",
+  "scripts": {
+    "build:packs": "node tools/build-packs.mjs",
+    "check:packs": "node tools/build-packs.mjs --check"
+  },
+  "devDependencies": {
+    "classic-level": "^1.4.1"
+  }
+}

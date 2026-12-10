@@ -1,0 +1,104 @@
+<section class="spu-tab active settlement-body">
+  <header class="spu-header">
+    <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" data-action="editImage" data-edit="img">
+    <div class="identity">
+      <input class="name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'SPU.Sheet.name'}}">
+      <input class="concept" type="text" name="system.drive" value="{{system.drive}}" placeholder="{{localize 'SPU.Settlement.drive'}}">
+    </div>
+    <div class="badges">
+      <label class="badge"><span>{{localize "SPU.Stat.defense"}}</span><input type="number" name="system.defense.value" value="{{system.defense.value}}" min="0" step="1"></label>
+      <label class="badge"><span>{{localize "SPU.Stat.initiative"}}</span><input type="number" name="system.initiative.value" value="{{system.initiative.value}}" min="0" step="1"></label>
+    </div>
+    <img class="spu-logo twb-logo" src="{{logo}}" alt="The World Below">
+  </header>
+
+  <h3 class="spu-title">{{localize "SPU.Section.pools"}} <small>{{localize "SPU.Settlement.poolsHint"}}</small></h3>
+  <div class="pools">
+    {{#each pools as |pool|}}
+    <div class="pool">
+      <a class="rollable" data-action="roll" data-pool="{{pool.value}}" data-label="{{pool.label}}"><i class="spu-d10"></i> {{pool.label}}</a>
+      <input type="number" name="system.pools.{{pool.key}}.value" value="{{pool.value}}" min="0" step="1">
+      <input type="text" name="system.pools.{{pool.key}}.actions" value="{{pool.actions}}" placeholder="{{localize 'SPU.Settlement.specializations'}}">
+    </div>
+    {{/each}}
+  </div>
+
+  <h3 class="spu-title">{{localize "SPU.Section.injuries"}} <small>{{localize "SPU.Settlement.injuriesHint"}}</small></h3>
+  <div class="injuries">
+    <div class="injury-level">
+      <h4>{{system.injuries.value}} / <input type="number" class="settlement-max" name="system.injuries.max" value="{{system.injuries.max}}" min="1" step="1"></h4>
+      <div class="boxes">
+        {{#each injuryBoxes}}<button type="button" class="box{{#if filled}} filled{{/if}}" data-action="setTrack" data-path="system.injuries.value" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
+      </div>
+    </div>
+  </div>
+
+  <div class="atg-columns">
+    {{#each lists as |group|}}
+    <div class="atg-column">
+      <h3 class="spu-title" data-tooltip="{{group.hint}}">{{group.label}}
+        <a class="add" data-action="rowAdd" data-array="{{group.key}}" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+      </h3>
+      <div class="rows settlement-list">
+        {{#each group.rows as |r|}}
+        <div class="row">
+          <input type="text" name="system.{{group.key}}.{{r.index}}.text" value="{{r.text}}">
+          <span class="controls"><a data-action="rowDelete" data-array="{{group.key}}" data-index="{{r.index}}" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a></span>
+        </div>
+        {{else}}<p class="empty">{{localize "SPU.Sheet.empty"}}</p>
+        {{/each}}
+      </div>
+    </div>
+    {{/each}}
+  </div>
+
+  <h3 class="spu-title">{{localize "SPU.Settlement.special"}}</h3>
+  {{formInput fields.special name="system.special" value=system.special enriched=enriched.special toggled=true}}
+
+  <h3 class="spu-title">{{localize "SPU.Kalm.title"}} <small>{{localize "SPU.Kalm.order"}}</small></h3>
+  <div class="aspirations">
+    <label><span>{{localize "SPU.Kalm.aspiration"}}</span><input type="text" name="system.kalm.aspiration" value="{{system.kalm.aspiration}}"></label>
+    <label class="checkbox"><span>{{localize "SPU.Kalm.achieved"}}</span><input type="checkbox" name="system.kalm.achieved" {{checked system.kalm.achieved}}></label>
+  </div>
+  <div class="atg-resets">
+    <button type="button" data-action="kalmEvent" data-tooltip="{{localize 'SPU.Kalm.rollHint'}}"><i class="spu-d10"></i> {{localize "SPU.Kalm.roll"}}</button>
+    <span>{{localize "SPU.Kalm.orPick"}}</span>
+    <select class="kalm-pick"><option value=""></option>{{#each events}}<option value="{{name}}">{{name}}</option>{{/each}}</select>
+    <button type="button" data-action="kalmRecord">{{localize "SPU.Kalm.record"}}</button>
+  </div>
+
+  <h3 class="spu-title">{{localize "SPU.Kalm.developments"}} <small>{{localize "SPU.Kalm.developmentsHint"}}</small>
+    <a class="add" data-action="rowAdd" data-array="developments" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <div class="rows settlement-developments">
+    {{#each developments as |r|}}
+    <div class="row">
+      <input type="text" name="system.developments.{{r.index}}.text" value="{{r.text}}">
+      <input type="number" name="system.developments.{{r.index}}.breakthroughs" value="{{r.breakthroughs}}" min="0" step="1" data-tooltip="{{localize 'SPU.Kalm.breakthroughs'}}">
+      <span class="controls"><a data-action="rowDelete" data-array="developments" data-index="{{r.index}}" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a></span>
+    </div>
+    {{else}}<p class="empty">{{localize "SPU.Sheet.empty"}}</p>
+    {{/each}}
+  </div>
+
+  <h3 class="spu-title">{{localize "SPU.Kalm.history"}}
+    <a class="add" data-action="rowAdd" data-array="history" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <div class="rows settlement-history">
+    {{#if history.length}}
+    <div class="row head"><span>{{localize "SPU.Kalm.season"}}</span><span>{{localize "SPU.Kalm.event"}}</span><span>{{localize "SPU.Kalm.outcome"}}</span><span></span></div>
+    {{/if}}
+    {{#each history as |r|}}
+    <div class="row">
+      <input type="text" name="system.history.{{r.index}}.season" value="{{r.season}}">
+      <input type="text" name="system.history.{{r.index}}.event" value="{{r.event}}">
+      <input type="text" name="system.history.{{r.index}}.outcome" value="{{r.outcome}}">
+      <span class="controls"><a data-action="rowDelete" data-array="history" data-index="{{r.index}}" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a></span>
+    </div>
+    {{else}}<p class="empty">{{localize "SPU.Sheet.empty"}}</p>
+    {{/each}}
+  </div>
+
+  <h3 class="spu-title">{{localize "SPU.Section.notes"}}</h3>
+  {{formInput fields.notes name="system.notes" value=system.notes enriched=enriched.notes toggled=true}}
+</section>

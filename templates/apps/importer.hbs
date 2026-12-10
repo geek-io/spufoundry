@@ -1,0 +1,109 @@
+<section class="importer-body">
+  <p class="hint">{{localize "SPU.Importer.intro"}}</p>
+
+  <fieldset>
+    <legend>{{localize "SPU.Importer.sourceLegend"}}</legend>
+    <div class="importer-grid">
+      <label class="wide">{{localize "SPU.Importer.book"}}
+        <input type="text" data-field="book" value="{{book}}" placeholder="{{localize "SPU.Importer.bookPlaceholder"}}" {{disabled busy}}>
+      </label>
+      <label>{{localize "SPU.Importer.layoutLabel"}}
+        <select data-field="layout" {{disabled busy}}>{{#each layouts}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </label>
+      <label>{{localize "SPU.Importer.kindLabel"}}
+        <select data-field="kind" {{disabled busy}}>{{#each kinds}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </label>
+      <label>{{localize "SPU.Importer.headingsLabel"}}
+        <select data-field="headings" {{disabled busy}}>{{#each headingModes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </label>
+    </div>
+    <label class="checkbox"><input type="checkbox" data-field="tricks" {{checked tricks}} {{disabled busy}}> {{localize "SPU.Importer.tricks"}}</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "SPU.Importer.destLegend"}}</legend>
+    <div class="importer-grid">
+      <label>{{localize "SPU.Importer.itemDest"}}
+        <select data-field="Item" {{disabled busy}}>
+          {{#each itemDestinations.plain}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          {{#each itemDestinations.groups}}<optgroup label="{{label}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}
+        </select>
+      </label>
+      <label>{{localize "SPU.Importer.actorDest"}}
+        <select data-field="Actor" {{disabled busy}}>
+          {{#each actorDestinations.plain}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          {{#each actorDestinations.groups}}<optgroup label="{{label}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}
+        </select>
+      </label>
+    </div>
+    <label class="checkbox"><input type="checkbox" data-field="byType" {{checked byType}} {{disabled busy}}> {{localize "SPU.Importer.byType"}}</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "SPU.Importer.fileLegend"}}</legend>
+    <div class="importer-grid">
+      <label>{{localize "SPU.Importer.pages"}}
+        <input type="text" data-field="pages" value="{{pages}}" placeholder="{{localize "SPU.Importer.pagesPlaceholder"}}" {{disabled busy}}>
+      </label>
+      <label>{{localize "SPU.Importer.offset"}}
+        <input type="text" data-field="offset" value="{{offset}}" placeholder="auto" {{disabled busy}}>
+      </label>
+      <label>{{localize "SPU.Importer.columnsLabel"}}
+        <select data-field="columns" {{disabled busy}}>{{#each columnModes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </label>
+    </div>
+    <p class="hint">{{localize "SPU.Importer.offsetHint"}}</p>
+    {{#if pdfName}}<p class="importer-notice"><i class="fa-solid fa-file-pdf" inert></i> {{localize "SPU.Importer.pdfOpen" name=pdfName pages=pdfPages}}</p>{{/if}}
+    <input type="file" accept=".pdf,.txt,.md,.json,application/pdf,application/json,text/plain" {{disabled busy}}>
+  </fieldset>
+
+  <label class="importer-text">{{localize "SPU.Importer.text"}}
+    <textarea data-field="text" spellcheck="false" placeholder="{{localize "SPU.Importer.textPlaceholder"}}" {{disabled busy}}>{{text}}</textarea>
+  </label>
+
+  <div class="importer-actions">
+    <button type="button" data-action="preview" {{disabled busy}}><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SPU.Importer.preview"}}</button>
+    <button type="button" data-action="create" {{#unless canCreate}}disabled{{/unless}}><i class="fa-solid fa-file-import" inert></i> {{createLabel}}</button>
+    <button type="button" data-action="json" {{#unless count}}disabled{{/unless}}><i class="fa-solid fa-code" inert></i> {{localize "SPU.Importer.json"}}</button>
+    <button type="button" data-action="clear" {{disabled busy}}><i class="fa-solid fa-eraser" inert></i> {{localize "SPU.Importer.clear"}}</button>
+    {{#if busy}}<button type="button" data-action="cancel"><i class="fa-solid fa-ban" inert></i> {{localize "SPU.Importer.cancel"}}</button>{{/if}}
+  </div>
+
+  <p class="importer-progress" role="status">{{progress}}</p>
+  {{#if error}}<p class="importer-error" role="alert">{{error}}</p>{{/if}}
+  {{#if notice}}<p class="importer-notice" role="status">{{notice}}</p>{{/if}}
+  {{#if notes.length}}
+  <details class="importer-notes"><summary>{{localize "SPU.Importer.notes"}} ({{notes.length}})</summary>
+    <ul>{{#each notes}}<li>{{this}}</li>{{/each}}</ul>
+  </details>
+  {{/if}}
+
+  {{#if rows}}
+  <div class="importer-preview-head">
+    <h3>{{localize "SPU.Importer.previewHead"}} — {{count}}</h3>
+    <a data-action="all" data-value="on">{{localize "SPU.Importer.all"}}</a>
+    <a data-action="all" data-value="off">{{localize "SPU.Importer.none"}}</a>
+  </div>
+  <ol class="importer-rows">
+    {{#each rows}}
+    <li class="importer-row {{statusClass}}">
+      <div class="row-head">
+        <input type="checkbox" data-row="{{index}}" data-prop="include" {{checked include}} {{#if errors.length}}disabled{{/if}} aria-label="{{localize "SPU.Importer.include"}}">
+        <input type="text" class="row-name" data-row="{{index}}" data-prop="name" value="{{name}}" aria-label="{{localize "SPU.Importer.name"}}">
+        {{#if actor}}<span class="row-type">{{typeLabel}}</span>
+        {{else}}<select data-row="{{index}}" data-prop="type" aria-label="{{localize "SPU.Importer.type"}}">{{#each types}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}
+        <label class="row-page">p. <input type="text" data-row="{{index}}" data-prop="page" value="{{page}}"></label>
+        <span class="row-status">{{statusLabel}}</span>
+      </div>
+      {{#if summary}}<p class="row-summary">{{summary}}</p>{{/if}}
+      {{#each errors}}<p class="importer-error">{{this}}</p>{{/each}}
+      {{#each warnings}}<p class="importer-warning">{{text}}</p>{{/each}}
+      {{#if itemNames.length}}
+      <p class="row-items">{{#each itemNames}}<span class="{{#unless filled}}empty{{/unless}}" title="{{type}}">{{name}}</span>{{/each}}</p>
+      {{/if}}
+      {{#if description}}<details><summary>{{localize "SPU.Importer.textHead"}}</summary><div class="row-text">{{{description}}}</div></details>{{/if}}
+    </li>
+    {{/each}}
+  </ol>
+  {{/if}}
+</section>

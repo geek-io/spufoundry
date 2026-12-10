@@ -1,0 +1,76 @@
+<section class="tab {{tab.cssClass}} spu-tab" data-group="primary" data-tab="stats">
+
+  <h3 class="spu-title">{{localize "SPU.Section.attributes"}}</h3>
+  <div class="arenas">
+    {{#each arenas as |arena|}}
+    <div class="arena arena-{{arena.id}}">
+      <h4>{{arena.label}}</h4>
+      {{#each arena.attributes as |attr|}}
+      <div class="trait">
+        <a class="trait-name rollable" data-action="roll" data-attribute="{{attr.key}}" data-label="{{attr.label}}">{{attr.label}}</a>
+        <div class="dots" data-path="system.attributes.{{attr.key}}.value" data-value="{{attr.value}}" data-min="1">
+          {{#each attr.dots}}<button type="button" class="dot{{#if filled}} filled{{/if}}" data-action="setDots" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    {{/each}}
+  </div>
+
+  <h3 class="spu-title">{{localize "SPU.Section.skills"}} <small>{{localize "SPU.Section.skillsHint"}}</small></h3>
+  <div class="skills">
+    {{#each skills as |skill|}}
+    <div class="trait{{#if skill.path}} path-skill{{/if}}">
+      <a class="trait-name rollable" data-action="roll" data-skill="{{skill.key}}" data-label="{{skill.label}}">
+        {{#if skill.path}}<i class="ra ra-trail" data-tooltip="{{localize 'SPU.Sheet.pathSkill'}}"></i>{{/if}}{{skill.label}}
+      </a>
+      <div class="dots" data-path="system.skills.{{skill.key}}.value" data-value="{{skill.value}}" data-min="0">
+        {{#each skill.dots}}<button type="button" class="dot{{#if filled}} filled{{/if}}" data-action="setDots" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
+      </div>
+    </div>
+    {{/each}}
+  </div>
+
+  <h3 class="spu-title">{{localize "SPU.Section.injuries"}}
+    {{#if system.injuries.pathDice}}<small>{{localize "SPU.Sheet.injuryBonus"}} +{{system.injuries.pathDice}}{{#if system.injuries.pathEnhancement}}, {{localize "SPU.Roll.enhancement"}} +{{system.injuries.pathEnhancement}}{{/if}}</small>{{/if}}
+  </h3>
+  <div class="injuries">
+    {{#if armorBoxes.length}}
+    <div class="injury-level armor">
+      <h4>{{localize "SPU.Stat.armor"}}</h4>
+      <div class="boxes">
+        {{#each armorBoxes}}<button type="button" class="box{{#if filled}} filled{{/if}}" data-action="setTrack" data-path="system.armor.value" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
+      </div>
+    </div>
+    {{/if}}
+    {{#each injuryLevels as |level|}}
+    <div class="injury-level{{#if level.filled}} complete{{/if}}" data-tooltip="{{level.hint}}">
+      <h4>{{level.label}}</h4>
+      <div class="boxes">
+        {{#each level.boxes}}<button type="button" class="box{{#if filled}} filled{{/if}}" data-action="setTrack" data-path="system.injuries.value" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
+      </div>
+    </div>
+    {{/each}}
+  </div>
+
+  <h3 class="spu-title">{{localize "SPU.Section.statusEffects"}} <small>{{localize "SPU.Section.statusEffectsHint"}}</small></h3>
+  <ol class="item-list">
+    {{#each items.statusEffect as |item|}}
+    <li class="item" data-item-id="{{item.id}}">
+      <img src="{{item.img}}" alt="">
+      <a class="item-name" data-action="itemEdit">{{item.name}}</a>
+      <span class="detail">{{item.system.source}}</span>
+      <a data-action="itemDelete" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      {{> spuItemDesc (lookup @root.desc item.id)}}
+    </li>
+    {{else}}<li class="empty">{{localize "SPU.Sheet.empty"}}</li>
+    {{/each}}
+  </ol>
+
+  <h3 class="spu-title">{{localize "SPU.Section.aspirations"}}</h3>
+  <div class="aspirations">
+    <label><span>{{localize "SPU.Aspiration.short"}}</span><input type="text" name="system.aspirations.short1" value="{{system.aspirations.short1}}"></label>
+    <label><span>{{localize "SPU.Aspiration.short"}}</span><input type="text" name="system.aspirations.short2" value="{{system.aspirations.short2}}"></label>
+    <label><span>{{localize "SPU.Aspiration.long"}}</span><input type="text" name="system.aspirations.long" value="{{system.aspirations.long}}"></label>
+  </div>
+</section>

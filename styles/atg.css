@@ -1,0 +1,45 @@
+/* At the Gates — the violet of the book's own sheet, on top of the shared Storypath Ultra styles. */
+
+.application.spu.atg {
+  --spu-bg: #120d1d;
+  --spu-panel: #1c1530;
+  --spu-panel-2: #271d42;
+  --spu-line: #43336b;
+  --spu-muted: #a99fc6;
+  --spu-primary: #a987e8;
+  --spu-accent: #d4b8ff;
+}
+
+.spu.atg .atg-wordmark { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 0.6rem; line-height: 1; font-family: var(--spu-title-font); text-transform: uppercase; color: var(--spu-accent); }
+.spu.atg .atg-wordmark span { font-size: 0.95rem; letter-spacing: 0.3em; color: var(--spu-muted); }
+.spu.atg .atg-wordmark strong { font-size: 2.3rem; letter-spacing: 0.08em; text-shadow: 0 0 14px rgb(169 135 232 / 70%); }
+.spu.atg .atg-paths { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.85rem; }
+.spu.atg .atg-paths em { font-style: normal; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--spu-muted); margin-right: 0.3rem; }
+.spu.atg .spu-header .xp select { height: 1.5rem; }
+
+.spu.atg .atg-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; align-items: start; }
+.spu.atg .atg-column { min-width: 0; }
+.spu.atg .atg-columns .skills { grid-template-columns: 1fr; }
+.spu.atg .atg-columns .arenas { grid-template-columns: 1fr; }
+.spu.atg .atg-columns .injury-level { min-width: 90px; }
+.spu.atg .atg-soul { background: var(--spu-panel); border: 1px solid var(--spu-line); border-radius: 6px; padding: 0.4rem 0.6rem; }
+.spu.atg .atg-soul input[type="text"] { flex: 1; max-width: 60%; height: 1.6rem; }
+.spu.atg .atg-energy { display: flex; align-items: center; gap: 0.3rem; color: var(--spu-muted); }
+.spu.atg .atg-energy input { width: 3.2rem; height: 1.6rem; text-align: center; }
+
+.spu ol.item-list li.item.atg-entry { display: block; }
+.spu ol.item-list li.item .atg-line > a { cursor: pointer; color: var(--spu-muted); }
+.spu .atg-entry .atg-line { display: flex; align-items: center; gap: 0.5rem; }
+.spu .atg-entry .atg-line .detail { flex: 1; min-width: 0; }
+.spu .atg-entry .atg-line img { width: 24px; height: 24px; border: none; flex: none; }
+.spu .atg-entry .atg-note { margin: 0.15rem 0 0 2rem; font-size: 0.82rem; color: var(--spu-muted); }
+.spu .atg-entry .atg-note em { font-style: normal; font-weight: 600; color: var(--spu-accent); margin-right: 0.3rem; }
+.spu .atg-entry .atg-note.unknown { opacity: 0.45; }
+.spu .atg-entry.used .item-name { text-decoration: line-through; opacity: 0.6; }
+.spu .atg-entry.locked { opacity: 0.6; }
+.spu .atg-entry .tag.keystone { border-color: var(--spu-accent); color: var(--spu-accent); }
+.spu .atg-entry .dots .dot { cursor: default; }
+.spu .atg-resets { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.4rem; font-size: 0.8rem; color: var(--spu-muted); }
+.spu .atg-resets button { flex: none; width: auto; height: 1.6rem; line-height: 1; padding: 0 0.7rem; }
+.atg-card h4 { margin: 0 0 0.3rem; font-weight: 700; }
+.atg-card p { margin: 0.15rem 0; }

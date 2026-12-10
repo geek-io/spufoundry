@@ -1,0 +1,143 @@
+# book: Tasty Bit 01: Massive Monsters
+
+[rule] Giant Templates | p.3 | category=Giant antagonist
+A giant is an antagonist built from one of five size templates, Immense (1) to Towering (5). The number is the giant's category.
+The trait ranges are recommendations and can be adjusted, but the Advantages come from size and should not be lowered; use a smaller template.
+The primary pool usually covers close combat and tracking prey, the secondary pool movement.
+A giant may take any antagonist quality, any vehicle special rule, the giant qualities, or Antagonist Powers in place of qualities one for one.
+
+[rule] Immense (1) | p.3 | category=Giant template
+Two to three times the size of a human.
+- Primary 5-7, Secondary 3-4, Desperation 2
+- Defense 1, Integrity 1, Injuries 3-4, Armor 0-1, Initiative 2
+- Qualities: Giant Weapon and up to three more
+- Advantages: 1 Power, 1 Durability
+
+[rule] Enormous (2) | p.3 | category=Giant template
+Three to five stories tall.
+- Primary 6-8, Secondary 4-6, Desperation 3
+- Defense 1-2, Integrity 1-2, Injuries 4-7, Armor 0-1, Initiative 3
+- Qualities: Giant Weapon and up to three more
+- Advantages: 1 Power, 1 Durability
+
+[rule] Colossal (3) | p.3 | category=Giant template
+Twenty to twenty-five stories tall.
+- Primary 8-10, Secondary 6-8, Desperation 4
+- Defense 1-3, Integrity 1-2, Injuries 6-9, Armor 1-2, Initiative 4
+- Qualities: Giant Weapon and up to four more
+- Advantages: 2 Power, 2 Durability
+
+[rule] Monumental (4) | p.4 | category=Giant template
+Fifty to sixty stories tall.
+- Primary 10-12, Secondary 8-10, Desperation 5
+- Defense 1-3, Integrity 2-3, Injuries 8-11, Armor 1-3, Initiative 5
+- Qualities: Giant Weapon and up to four more
+- Advantages: 2 Power, 2 Durability
+
+[rule] Towering (5) | p.4 | category=Giant template
+As tall as the tallest skyscrapers.
+- Primary 12-14, Secondary 10-12, Desperation 6
+- Defense 2-3, Integrity 2-3, Injuries 10-12, Armor 2-3, Initiative 6
+- Qualities: Giant Weapon and up to five more
+- Advantages: 3 Power, 3 Durability
+
+[rule] Climbing and Grappling | p.4 | category=Giant system
+**Grappling:** a human-sized character pays extra hits equal to the giant's Durability Advantage to buy Establish Grapple against it.
+**Climbing:** after buying Establish Climbing Grip, roll Athletics + Might at difficulty 1 each round, with a Resisting Giant Complication set by the giant's Durability Advantage (1 Minor, 2 Moderate, 3 Major). Leaving the Complication unresolved means no progress that round. On a failure the climber falls and takes injuries equal to the rounds spent climbing, as one source of injury.
+**Vulnerable area:** reached after successful climbing rounds equal to the giant's Durability Advantage. There the Critical Trick costs 1 hit less (minimum 1, stacking with Brutal, Edges and Powers), the giant's Power and Durability Advantage count as 1 lower against the climber, and no more climbing rolls are needed while one hand keeps its grip. The climber's first successful attack there also inflicts Agony, Bleeding or Stunned.
+**Limits:** no two-handed weapons or tools, and no Heavy Weapon unless the climber has at least 1 Power Advantage without it.
+
+[trick] Establish Climbing Grip | p.4 | category=closeCombat; cost=2; requires=A Close Combat attack against a giant
+You get a stable handhold on the giant and can start climbing it.
+
+[quality] Earth-Shattering Gait | p.5
+The giant stomps or slams the ground, creating the Quaking (Moderate) area effect around it for rounds equal to its category. It ignores Quaking it started.
+A second use in the same encounter leaves the area Demolished (Moderate).
+
+[quality] Elemental Strike | p.5
+Pick one of the giant's weapons and either extreme heat or cold. A hit with that weapon inflicts the Exposure status effect: a Minor Complication on the first hit, rising one step with each further hit up to Major. The target counts as having left the area when the combat ends.
+The weapon also gains the Combust Trick (heat) or the Freeze Trick (cold).
+
+[trick] Combust | p.5 | category=other; cost=2; requires=Elemental Strike with a fire or heat weapon
+The area within close range of the target gains Aflame (Minor). Each time the Complication rises, the fire spreads one range band.
+
+[trick] Freeze | p.5 | category=other; cost=2; requires=Elemental Strike with a cold or ice weapon
+The area within short range of the target gains Slick (Minor).
+
+[quality] Giant Weapons | p.5
+Every giant has one of these weapons free. Take the quality again for another weapon or to add tags as for Natural Weapons; a giant weapon holds up to five tags.
+- **Area:** Blast and Worn, plus up to one of Brutal, Painful, Reach or Wrecking.
+- **Melee:** Worn and Stunning, plus up to one of Brutal, Piercing, Poisoned or Shield.
+- **Ranged:** Worn, plus up to two of Deadly, Long Range, Painful or Wounding.
+A giant of Monumental size or smaller can add Heavy Weapon with one purchase of Natural Weapons.
+
+[tag] Blast | p.5 | kind=weapon
+The attack targets every opponent within short range.
+
+[rule] Rampage Threshold | p.5 | category=Giant system
+The first time a giant is down to half its maximum injuries (rounded down), it reacts in the way the Storyguide chose when it was made:
+- **Lash Out:** at once it makes attacks equal to its category, which do not use up its turn.
+- **Regeneration:** its Defense rises by its category until the end of its next turn, it cannot move or act on that turn, and at the end of it regains injuries equal to its template number.
+- **Unstable Biology:** as a reflexive action it imposes an area effect of the Storyguide's choice for the rest of the encounter, with a Complication equal to its Power Advantage.
+
+[rule] Segments (optional) | p.5 | category=Giant system
+A giant can be split into segments up to its template rating: the main body (head and torso) plus limbs, tentacles or body sections.
+Each extra segment uses Immense traits, attacks on its own and is targeted and injured separately. A segment that is Taken Out stops fighting; the giant is defeated only when the main body is Taken Out.
+
+[power] Put Your Lips Together and Blow | p.6 | suite=Antagonist Power; cost=Once per scene
+The antagonist uses its action to make a deafening noise and rolls its secondary pool. Every character in the area whose Integrity is equal to or lower than the hits gains Stunned.
+
+[antagonist] 50-Foot Beachgoer | p.6 | role=Giant, Enormous (2); pri=8: breaking things, terrifying people; sec=6: hurting people, athletic feats; des=3; def=2; int=2; inj=6; arm=1; init=3; extras=Advantages: 1 Power, 1 Durability. Rampage Threshold: Regeneration
+A test subject grown to giant size by an experimental sunscreen, now rampaging toward a beach town.
++ [quality] Giant Weapon ×2 (Arms) :: Bludgeoning melee weapon. Tags: Brutal, Stunning, Wrecking, Worn.
++ [quality] Earth-Shattering Gait :: Creates Quaking (Moderate) around the giant for 2 rounds; a second use in an encounter leaves the area Demolished (Moderate).
++ [power] Put Your Lips Together and Blow | suite=Antagonist Power; cost=Once per scene :: Roll the secondary pool; every character in the area with Integrity equal to or below the hits gains Stunned.
+
+[antagonist] Mountain Giant | p.6 | role=Giant, Towering (5); pri=14: mining, breaking things; sec=12: hurting people, spotting thieves; des=6; def=3; int=3; inj=12; arm=3; init=2; extras=Advantages: 3 Power, 3 Durability. Rampage Threshold: Unstable Biology (Demolished)
+A stone-eating giant that hoards the ore and gems it spits out. Friendly to visitors and willing to trade, especially for trinkets and stories.
++ [quality] Giant Weapon ×2 (Arms) :: Bludgeoning melee weapon. Tags: Brutal, Stunning, Wrecking, Worn.
++ [quality] Giant Weapon ×2 (Thrown rocks) :: Bludgeoning ranged weapon. Tags: Deadly, Long Range, Wrecking, Worn.
++ [quality] Earth-Shattering Gait :: Creates Quaking (Moderate) around the giant for 5 rounds; a second use in an encounter leaves the area Demolished (Moderate).
+
+[antagonist] Scutopod | p.6 | role=Giant, Immense (1); pri=7: locating prey, attacking prey; sec=4: stealthy movement, escaping; des=2; def=1; int=1; inj=3; arm=1; init=2; extras=Advantages: 1 Power, 1 Durability. Rampage Threshold: Lash Out
+A fifteen-foot armored centipede of the World Below with pincer arms and a venomous bite. Scutopods are carnivores, communicate by pheromones and infest settlements while hunting.
++ [quality] Giant Weapon ×2 (Arms) :: Bludgeoning melee weapon. Tags: Heavy Weapon, Brutal, Worn, Stunning.
++ [quality] Giant Weapon (Mandibles) :: Stabbing melee weapon. Tags: Poisoned, Worn, Stunning.
++ [quality] Stable :: See the Storypath Ultra Core Manual.
+
+[rule] Titanic-Scale Creatures | p.7 | category=Titanic-scale creature
+A titanic-scale creature (TSC) is too large for human-sized characters to affect directly and fights with the large-scale combat rules. It is made of segments, up to its threat level in number: the primary segment uses its highest threat level and the others use lower ones.
+Vulnerabilities come from the primary segment's desperation pool. Segments are taken out separately, but effects that depend on injuries count all segments together.
+- **Grunt:** pools 6 / 4 / 3, Enhancements 0, Defense 1, Integrity 1, Injuries 1, Advantages 5
+- **Professional:** pools 8 / 6 / 4, Enhancements 1, Defense 1, Integrity 1, Injuries 5, Advantages 10
+- **Villain:** pools 10 / 8 / 5, Enhancements 3, Defense 2, Integrity 2, Injuries 8, Advantages 15
+- **Colossal:** pools 12 / 10 / 6, Enhancements 5, Defense 3, Integrity 3, Injuries 12, Advantages 20
+- **Titan:** pools 15 / 12 / 7, Enhancements 5, Defense 5, Integrity 5, Injuries 15, Advantages 23
+A TSC dies when every segment is out of injuries. The Core Manual's Battling the Clock rules let heroes win by turning it aside or wearing it out.
+
+[rule] Rampage Threshold (Titanic-Scale) | p.8 | category=Titanic-scale creature
+Triggers once per session, when the TSC is down to half the total injuries of all segments or its primary segment would be Taken Out.
+- The primary segment regains injuries equal to its desperation pool; each secondary segment regains half that (rounded down), up to its starting injuries.
+- The TSC may gain new combat Tricks. Secondary segments gain Power Advantage equal to the primary segment's desperation pool, but each takes 1 injury every turn that cannot be avoided or healed this session.
+- A TSC gains Demoralized only when it falls to half its total injuries a second time, after rampaging. A segment can take 2 injuries to ignore Demoralized for a round.
+- If the primary segment then loses all its injuries it is Taken Out and the other segments gain Dying Titan.
+
+[statusEffect] Dying Titan | p.8 | category=general
+For the secondary segments of a TSC whose primary segment is Taken Out. They may roll only their desperation pool, though Enhancement still applies as for their primary pool's type. They keep taking 1 injury each turn and lose the Power Advantage gained from the rampage threshold.
+**Resolution:** the TSC loses all injuries on every segment, its primary segment is brought back above half its maximum injuries, or the scene ends.
+
+[antagonist] Tyrranicus, Conqueror of Stars | p.8 | role=Titanic-scale creature, Colossal; pri=12: Assess; sec=10: Attack, Reinforce; des=6; def=3; int=3; inj=12; enh=+3 on attacks, +2 on intimidating enemies; extras=Advantages: Durability 5, Intellect 5, Power 5, Social 5, Speed 5. Rampage Threshold: 14 injuries
+A celestial-scale humanoid tyrant bent on ruling the galaxy, served out of fear by a fleet that is a Professional LSU of its own.
+**Segments** (primary / secondary / desperation pool, injuries): Head, primary, Colossal 12 / 10 / 6, 12 injuries; Right Arm, Villain 10 / 8 / 5, 8; Left Arm, Villain 10 / 8 / 5, 8; Legs, Grunt 6 / 4 / 3, 1. Total injuries 29. The sheet shows the Head.
++ [trick] Life Thief | category=largeScale; cost=4; requires=Tyrranicus in its rampage threshold :: Every opposing LSU's next action carries a Major Complication; if unresolved, that LSU suffers an injury. If any does, the TSC may raise its Defense or Integrity by 1 until the end of its next turn.
+
+[trick] Life Thief | p.9 | category=largeScale; cost=4; requires=Tyrranicus in its rampage threshold
+Every opposing LSU's next action carries a Major Complication; if unresolved, that LSU suffers an injury. If any LSU is injured this way, the TSC may raise its Defense or Integrity by 1 until the end of its next turn.
+
+[areaEffect] Demolished | p.9 | level=Moderate
+Shattered, debris-strewn ground. The Complication applies to Ranged Combat and move actions; a move that would not need a roll uses Athletics + Cunning or Might at difficulty 0.
+**Consequence:** the character falls prone, cannot move on their next turn, hits the terrain instead of the target, or suffers an injury. The effect ends once the terrain has absorbed 10 injuries.
+
+[areaEffect] Slick | p.9 | level=Minor to Major
+Ice, water, oil or mud makes footing hard; how slippery it is sets the Complication. It applies to all move actions, and a move that would not need a roll uses Athletics + Cunning or Might at difficulty 0. Often comes with Extreme Weather.
+**Consequence:** the character falls prone and chooses between not moving on their next turn or suffering an injury.

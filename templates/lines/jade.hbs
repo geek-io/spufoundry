@@ -1,0 +1,42 @@
+<section class="tab {{tab.cssClass}} spu-tab" data-group="primary" data-tab="jade">
+  <p class="line-note">{{line.draft}}</p>
+
+  <h3 class="spu-title">{{localize "SPU.Jade.pool"}} <small>{{localize "SPU.Jade.poolHint"}}</small>
+    <a class="add" data-action="jadeStory" data-tooltip="{{localize 'SPU.Jade.storyHint'}}"><i class="ra ra-cycle"></i></a>
+  </h3>
+  <div class="line-pool">
+    <div class="dots" data-path="system.jade.value" data-value="{{system.jade.value}}" data-min="0">
+      {{#each jadeDots}}<button type="button" class="dot{{#if filled}} filled{{/if}}{{#if locked}} locked{{/if}}" data-action="setDots" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
+    </div>
+    <label>{{localize "SPU.Jade.max"}}
+      <span class="dots small" data-path="system.jade.max" data-value="{{system.jade.max}}" data-min="0">
+        {{#each jadeMaxDots}}<button type="button" class="dot{{#if filled}} filled{{/if}}" data-action="setDots" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
+      </span>
+    </label>
+    <button type="button" class="line-button" data-action="jadeGamble" data-tooltip="{{localize 'SPU.Jade.gambleHint'}}">
+      <i class="ra ra-perspective-dice-random"></i> {{localize "SPU.Jade.gamble"}} {{gamble.n}} <small>({{localize "SPU.Jade.doubles"}} {{gamble.double}}+ · {{gamble.left}} {{localize "SPU.Jade.left"}})</small>
+    </button>
+  </div>
+
+  {{> spuLineGenerators}}
+
+  <h3 class="spu-title">{{localize "SPU.Jade.sorceries"}} <small>{{localize "SPU.Jade.sorceriesHint"}}</small>
+    <a class="add" data-action="lineSpellCreate" data-pillar="Gateway" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <ol class="item-list atg-spells">
+    {{#each sorceries}}
+    {{> spuLineMagic item=item tag=tierLabel action="jadeCast" actionHint=(localize "SPU.Jade.castHint") desc=(lookup @root.desc item.id)}}
+    {{else}}<li class="empty">{{localize "SPU.Sheet.empty"}}</li>
+    {{/each}}
+  </ol>
+
+  <h3 class="spu-title">{{localize "SPU.Jade.chains"}} <small>{{localize "SPU.Jade.chainsHint"}}</small>
+    <a class="add" data-action="lineSpellCreate" data-pillar="Chain" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <ol class="item-list atg-spells">
+    {{#each chains}}
+    {{> spuLineMagic item=item action="jadeCast" actionHint=(localize "SPU.Jade.chainHint") desc=(lookup @root.desc item.id)}}
+    {{else}}<li class="empty">{{localize "SPU.Sheet.empty"}}</li>
+    {{/each}}
+  </ol>
+</section>

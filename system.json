@@ -1,0 +1,180 @@
+{
+  "id": "spufoundry",
+  "title": "Storypath Ultra",
+  "description": "A united Foundry VTT v14 game system for Storypath Ultra, with options and sheets for the various Storypath Ultra games.",
+  "version": "0.1.20",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.369",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "Dragos_kai"
+    }
+  ],
+  "url": "https://github.com/geek-io/spufoundry",
+  "manifest": "https://github.com/geek-io/spufoundry/releases/latest/download/system.json",
+  "download": "https://github.com/geek-io/spufoundry/releases/download/v0.1.20/spufoundry-0.1.20.zip",
+  "license": "LICENSE",
+  "readme": "README.md",
+  "esmodules": [
+    "scripts/entry.mjs"
+  ],
+  "styles": [
+    "assets/rpg-awesome/css/rpg-awesome.min.css",
+    "styles/spu.css",
+    "styles/atg.css",
+    "styles/curseborne.css",
+    "styles/twb.css",
+    "styles/lines.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {
+        "htmlFields": [
+          "biography",
+          "notes",
+          "advantages",
+          "damnation",
+          "inheritance"
+        ]
+      },
+      "antagonist": {
+        "htmlFields": [
+          "notes"
+        ]
+      },
+      "settlement": {
+        "htmlFields": [
+          "special",
+          "notes"
+        ]
+      },
+      "rig": {
+        "htmlFields": [
+          "benefits",
+          "notes"
+        ]
+      }
+    },
+    "Item": {
+      "path": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "edge": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "power": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "trick": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "equipment": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "quality": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "statusEffect": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "areaEffect": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "tag": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "rule": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "technique": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "spell": {
+        "htmlFields": [
+          "description",
+          "advances"
+        ]
+      }
+    }
+  },
+  "primaryTokenAttribute": "injuries",
+  "socket": true,
+  "packs": [
+    {
+      "name": "spu-items",
+      "label": "Storypath Ultra · Items",
+      "path": "packs/spu-items",
+      "type": "Item",
+      "system": "spufoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "spu-antagonists",
+      "label": "Storypath Ultra · Antagonists",
+      "path": "packs/spu-antagonists",
+      "type": "Actor",
+      "system": "spufoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "spu-tables",
+      "label": "Storypath Ultra · Tables",
+      "path": "packs/spu-tables",
+      "type": "RollTable",
+      "system": "spufoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Storypath Ultra",
+      "sorting": "m",
+      "packs": [
+        "spu-items",
+        "spu-antagonists",
+        "spu-tables"
+      ]
+    }
+  ]
+}

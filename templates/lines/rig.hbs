@@ -1,0 +1,87 @@
+<section class="spu-antagonist spu-rig">
+  <header class="spu-header">
+    <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" data-action="editImage" data-edit="img">
+    <div class="identity">
+      <input class="name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'SPU.Sheet.name'}}">
+      <input class="concept" type="text" name="system.rigClass" value="{{system.rigClass}}" placeholder="{{localize 'SPU.Rig.class'}}">
+    </div>
+    <div class="badges">
+      <label class="badge"><span>{{localize "SPU.Stat.defense"}}</span><input type="number" name="system.defense.value" value="{{system.defense.value}}" min="0" step="1"></label>
+      <label class="badge"><span>{{localize "SPU.Rig.speed"}}</span><input type="number" name="system.speed" value="{{system.speed}}" min="0" step="1"></label>
+      <button type="button" class="badge rollable" data-action="roll" data-pool="{{system.initiative.value}}" data-label="{{localize 'SPU.Stat.initiative'}}" data-tooltip="{{localize 'SPU.Rig.initiativeHint'}}">
+        <span>{{localize "SPU.Stat.initiative"}}</span>
+        <strong>{{system.initiative.value}}</strong>
+      </button>
+    </div>
+  </header>
+  <p class="line-note">{{localize "SPU.Line.draft"}}</p>
+
+  <div class="antagonist-fields">
+    <label><span>{{localize "SPU.Line.sw.alliance"}}</span><input type="text" name="system.alliance" value="{{system.alliance}}"></label>
+    <label><span>{{localize "SPU.Rig.headcab"}}</span><input type="text" name="system.headcab" value="{{system.headcab}}"></label>
+    <label><span>{{localize "SPU.Rig.booms"}}</span><input type="text" name="system.booms" value="{{system.booms}}"></label>
+    <label><span>{{localize "SPU.Rig.legs"}}</span><input type="text" name="system.legs" value="{{system.legs}}"></label>
+    <label><span>{{localize "SPU.Rig.crew"}}</span><input type="text" name="system.crew" value="{{system.crew}}"></label>
+    <label><span>{{localize "SPU.Rig.armamentsLine"}}</span><input type="text" name="system.armaments" value="{{system.armaments}}"></label>
+    <label><span>{{localize "SPU.Rig.size"}}</span><input type="number" name="system.size" value="{{system.size}}" min="0" step="1"></label>
+    <label><span>{{localize "SPU.Rig.handling"}}</span><input type="number" name="system.handling" value="{{system.handling}}" min="0" step="1"></label>
+    <label data-tooltip="{{localize 'SPU.Rig.initiativeHint'}}"><span>{{localize "SPU.Stat.initiativePool"}}</span><input type="number" name="system.initiativePool" value="{{system.initiativePool}}" min="0" step="1"></label>
+  </div>
+
+  <h3 class="spu-title">{{localize "SPU.Rig.steamDice"}} <small>{{localize "SPU.Rig.steamHint"}}</small>
+    <a class="add" data-action="rigShare" data-tooltip="{{localize 'SPU.Rig.shareHint'}}"><i class="ra ra-speech-bubble"></i></a>
+  </h3>
+  <div class="line-pool">
+    <div class="dots" data-path="system.steam.dice" data-value="{{system.steam.dice}}" data-min="0">
+      {{#each steamDots}}<button type="button" class="dot{{#if filled}} filled{{/if}}" data-action="setDots" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
+    </div>
+    <label>{{localize "SPU.Rig.steamMax"}} <input type="number" name="system.steam.max" value="{{system.steam.max}}" min="0" step="1"></label>
+    <button type="button" class="line-button" data-action="rigSteam" data-change="1" data-tooltip="{{localize 'SPU.Rig.firedHint'}}"><i class="ra ra-cannon-shot"></i> {{localize "SPU.Rig.fired"}}</button>
+    <button type="button" class="line-button" data-action="rigSteam" data-change="-1" data-tooltip="{{localize 'SPU.Rig.ventHint'}}"><i class="ra ra-fire"></i> {{localize "SPU.Rig.vent"}}</button>
+  </div>
+  {{#if crew.length}}<p class="atg-note"><em>{{localize "SPU.Rig.crewHolds"}}</em> {{#each crew}}{{name}} {{dice}}{{#unless @last}}, {{/unless}}{{/each}} ({{heldByCrew}} / {{system.steam.dice}})</p>{{/if}}
+
+  <h3 class="spu-title">{{localize "SPU.Rig.ruin"}}
+    {{#if system.ruin.pathDice}}<small>{{localize "SPU.Rig.crewDie"}}{{#if system.ruin.transfer}} · {{localize "SPU.Rig.transfer"}} {{system.ruin.transfer}}{{/if}}</small>{{/if}}
+  </h3>
+  <div class="injuries">
+    <div class="injury-level armor">
+      <h4>{{localize "SPU.Stat.armor"}} <input type="number" name="system.armor.max" value="{{system.armor.max}}" min="0" step="1"></h4>
+      <div class="boxes">
+        {{#each armorBoxes}}<button type="button" class="box{{#if filled}} filled{{/if}}" data-action="setTrack" data-path="system.armor.value" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
+      </div>
+    </div>
+    {{#each ruinLevels as |level|}}
+    <div class="injury-level{{#if level.filled}} filled{{/if}}" data-tooltip="{{level.hint}}">
+      <h4>{{level.label}}</h4>
+      <div class="boxes">
+        {{#each level.boxes}}<button type="button" class="box{{#if filled}} filled{{/if}}" data-action="setTrack" data-path="system.ruin.value" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
+      </div>
+    </div>
+    {{/each}}
+    <label class="rig-bonus" data-tooltip="{{localize 'SPU.Rig.bonusHint'}}">{{localize "SPU.Rig.bonus"}} <input type="number" name="system.ruin.bonus" value="{{system.ruin.bonus}}" min="0" max="3" step="1"></label>
+  </div>
+
+  {{#each groups as |group|}}
+  <h3 class="spu-title">{{group.label}}
+    <a class="add" data-action="itemCreate" data-type="{{group.type}}" data-tooltip="{{localize 'SPU.Sheet.add'}}"><i class="ra ra-health"></i></a>
+  </h3>
+  <ol class="item-list">
+    {{#each group.items as |item|}}
+    <li class="item" data-item-id="{{item.id}}">
+      <img src="{{item.img}}" alt="">
+      <a class="item-name" data-action="itemEdit">{{item.name}}</a>
+      <span class="detail">{{#if item.system.cost}}{{item.system.cost}}{{else}}{{item.system.tags}}{{/if}}</span>
+      <a data-action="itemDelete" data-tooltip="{{localize 'SPU.Sheet.delete'}}"><i class="ra ra-cancel"></i></a>
+      {{> spuItemDesc (lookup @root.desc item.id)}}
+    </li>
+    {{else}}<li class="empty">{{localize "SPU.Sheet.empty"}}</li>
+    {{/each}}
+  </ol>
+  {{/each}}
+
+  <h3 class="spu-title">{{localize "SPU.Rig.benefits"}}</h3>
+  {{formInput fields.benefits name="system.benefits" value=system.benefits enriched=enriched.benefits toggled=true}}
+  <h3 class="spu-title">{{localize "SPU.Section.notes"}}</h3>
+  {{formInput fields.notes name="system.notes" value=system.notes enriched=enriched.notes toggled=true}}
+</section>

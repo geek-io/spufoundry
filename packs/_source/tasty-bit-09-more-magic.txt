@@ -1,0 +1,279 @@
+# book: Tasty Bit 09: More Magic
+
+[rule] The Cost of Power | p.3 | category=Magic system
+Ways to pay for magic. A game can use one for everyone, let each character use their own, or have no cost at all.
+- **Sacrifice:** pay once and cast freely for the scene (Momentum or Blood Sacrifice).
+- **Complication:** every casting risks a consequence.
+- **Limiter:** a Skill rating or the Magic Edge caps castings per scene.
+
+[rule] Sacrifice: Momentum | p.2 | category=Magic system
+Spend 1 Momentum and every player character may cast one spell at any point in the scene.
+**Optional:** a character can give up their spotlight action to give a teammate a second magic action.
+
+[rule] Sacrifice: Blood | p.3 | category=Magic system
+To use magic for the scene, roll one die on the Blood Sacrifice table and take the result.
+
+[table] Blood Sacrifice | p.3 | formula=1d10
+Roll once to power your magic for the scene.
+1: Gain the Bleeding status effect.
+2-3: Lose 1 injury.
+4-5: Gain the Exposure status effect.
+6-10: Only a superficial wound; no further effect.
+
+[rule] Complications | p.3 | category=Magic system
+Every magic action carries a Minor Complication. Each time the character fails a magical action or leaves the Complication unresolved, it rises one level, up to Major. It returns to Minor at the start of the next session.
+Choose the result from the matching table or roll for it; decide before the hits are spent.
+
+[table] Minor Complication Results | p.3 | formula=1d10
+For an unresolved Minor Complication on a magic action.
+1: The magic works, but you cannot use magic on your next action.
+2: The magic marks your skin or eyes for a scene.
+3: The spell works but has a strong odd smell. Minor Complication on social actions for the scene; if unresolved, gain Untrustworthy.
+4: Gain the Dazed status effect.
+5: The magic also affects a second target at random.
+6: You cannot speak for the rest of the scene.
+7: A glowing residue clings to you for a scene: +1 difficulty on stealth actions and a Minor Complication on social actions, which makes you stand out if unresolved.
+8: Flashing lights distract you: +1 difficulty on your next action.
+9: The spell works, but you cannot cast it again this scene.
+10: Suffer 1 injury.
+
+[table] Moderate Complication Results | p.4 | formula=1d10
+For an unresolved Moderate Complication on a magic action.
+1: Lose one positive status effect, or one negative status effect's Complication level rises by 1.
+2: The spell works at reduced effect if possible; otherwise it fails.
+3: Gain the Stunned status effect.
+4: The spell hits whoever would benefit you least.
+5: Every character in short range has +1 difficulty on their next action.
+6: Your next magical action has a Major Complication, returning to Moderate if you resolve it.
+7: The spell is delayed and fires at the start of your next turn as a reflexive action, wanted or not.
+8: Suffer 2 injuries.
+9: All spells are at +1 difficulty for the rest of the session.
+10: Everything in medium range is knocked prone, you included.
+
+[table] Major Complication Results | p.4 | formula=1d10
+For an unresolved Major Complication on a magic action.
+1: Gain the Slow-Acting Toxin status effect.
+2: Gain the Immobilized status effect until your consciousness returns to your body.
+3: Something hostile slips through a rift: an entity with the Professional template, chosen by the Storyguide.
+4: Gain the Exhausted status effect and lose the use of magic for the rest of the scene.
+5: This spell and every persistent effect of your other spells end at once.
+6: The spell works, and the surge inflicts the Aflame area effect.
+7: The spell works, then you and the target swap places.
+8: Nobody can buy magic Tricks for the rest of the scene.
+9: Gain the Aggravated Wound status effect.
+10: The spell works and calls up Extreme Weather, Overstimulating or Quaking.
+
+[rule] Skill Limiters | p.3 | category=Magic system
+A Skill's rating sets how many spells of that Skill the character can cast each scene.
+- **• to ••:** none
+- **•••:** one
+- **••••:** two
+- **•••••:** three
+
+[edge] Magic | p.4 | rating=3
+The Edge limiter: for every dot in this Edge you can take one magical action per scene.
+
+[rule] Casting | p.5 | category=Magic system
+Casting a spell is a simple action at difficulty 1, built on the Skill for the effect you want. The cost is paid whether or not the spell succeeds.
+Spend the hits on spell Tricks from that Skill or from the Universal Magic list to shape the spell.
+
+[trick] Cross Discipline Focus | p.5 | category=spell; cost=1; requires=Universal Magic
+Your remaining hits can buy Tricks from a different Skill.
+
+[trick] Extend | p.5 | category=spell; cost=2; requires=Universal Magic
+Increase the spell's range by one. Can be bought more than once.
+
+[trick] Subtle Casting | p.5 | category=spell; cost=1; requires=Universal Magic
+The casting leaves no visible, audible or detectable trace.
+
+[trick] Cacophony | p.5 | category=spell; cost=2; requires=Artistry spell
+Inflict the Overstimulating area effect on all targets in short range.
+
+[trick] Living Canvas | p.5 | category=spell; cost=1; requires=Artistry spell
+Create a static illusion on one object or surface for the scene. It fools senses and recording devices but cannot cause harm.
+
+[trick] Muse | p.5 | category=spell; cost=1; requires=Artistry spell
+One witness of your enchanted performance or creation gains Inspired.
+
+[trick] Violent Imagery | p.5 | category=spell; cost=2; requires=Artistry spell
+Create a weapon or tool with 2 tags of your choice that lasts for the scene.
+
+[trick] Earthshaker | p.5 | category=spell; cost=2; requires=Athletics spell
+A shockwave knocks down all targets within short range.
+
+[trick] Law Breaker | p.5 | category=spell; cost=1 or 3; requires=Athletics spell
+For 1 hit, make a single leap up to medium range. For 3 hits, ignore gravity for the scene: walk on water, climb sheer surfaces or fly.
+
+[trick] Phantom Step | p.5 | category=spell; cost=1; requires=Athletics spell
+For the scene you ignore environmental movement penalties, falling cannot harm you, and pressure sensors do not detect you.
+
+[trick] Surge | p.5 | category=spell; cost=1; requires=Athletics spell
+For the scene, move one extra range band as part of any movement action.
+
+[trick] Arcane Strike | p.5 | category=spell; cost=1; requires=Close Combat spell
+Your weapon has the Arcane tag for the scene.
+
+[trick] Dancing Blade | p.5 | category=spell; cost=2; requires=Close Combat spell
+Your attacks gain the Versatile tag for the scene, striking at range as well as up close.
+
+[trick] Elemental Blow | p.5 | category=spell; cost=2; requires=Close Combat spell
+For the scene your attacks inflict Burning on anyone they hit, and you are immune to fire damage.
+
+[trick] Wrecking Ball | p.5 | category=spell; cost=2; requires=Close Combat spell
+For the scene your attacks gain the Wrecking tag, and you have 1 Power Advantage against inanimate objects.
+
+[trick] False Tongue | p.6 | category=spell; cost=2; requires=Culture spell
+One target does not question any lie you tell for a scene.
+
+[trick] Invoke Tradition | p.6 | category=spell; cost=2; requires=Culture spell
+You or an ally gain 1 Social Advantage for the scene while keeping within the bounds of a chosen tradition.
+
+[trick] Shared Tongue | p.6 | category=spell; cost=1; requires=Culture spell
+For the scene, you and one target communicate perfectly across any language barrier.
+
+[trick] Stone's Memory | p.6 | category=spell; cost=1; requires=Culture spell
+Ask one question about the history or culture of a place or object; the Storyguide answers honestly.
+
+[trick] Calm the Room | p.6 | category=spell; cost=2; requires=Empathy spell
+Remove Terrified from allies within medium range and impose a Social Code area effect for the scene.
+
+[trick] Mirror | p.6 | category=spell; cost=1; requires=Empathy spell
++2 Enhancement on social actions against the target for the scene.
+
+[trick] Read the Scar | p.6 | category=spell; cost=1; requires=Empathy spell
+Learn one vulnerability, fear or weakness of the target.
+
+[trick] Sever | p.6 | category=spell; cost=2; requires=Empathy spell
+Inflict Crestfallen and lower one of the target's bond ratings by 1 for the rest of the story.
+
+[trick] Counterspell | p.6 | category=spell; cost=2; requires=Enigmas spell
+If a magical action targets you, it is cancelled before it resolves.
+
+[trick] Follow the Thread | p.6 | category=spell; cost=1-2; requires=Enigmas spell
+Identify an ongoing magical effect in the scene. For 1 more hit, see an image of who cast it.
+
+[trick] Fool's Luck | p.6 | category=spell; cost=2; requires=Enigmas spell
+A target rerolls their next action and takes the worse result.
+
+[trick] Rewrite Reality | p.6 | category=spell; cost=3; requires=Enigmas spell
+Change one element of the scene, however implausible. Reality returns at the end of the scene.
+
+[trick] Name the Thing | p.6 | category=spell; cost=2; requires=Esoterica spell
+Invoke a creature's true nature, inflicting Confused or Stunned.
+
+[trick] Portal | p.6 | category=spell; cost=3; requires=Esoterica spell
+Open a gateway to somewhere you have been. It lasts long enough for you and your group to pass, then collapses.
+
+[trick] Ritual Mark | p.6 | category=spell; cost=1; requires=Esoterica spell
+Mark a target or surface; you know its location until the end of the session.
+
+[trick] Unname | p.6 | category=spell; cost=2; requires=Esoterica spell
+Each purchase removes one Quality or Power from the target for the scene. Against a player character, lower one Skill by 2 instead.
+
+[trick] CCTV | p.6 | category=spell; cost=1; requires=Larceny spell
+See everything that happens in the area as if you were there, for one scene. Sight only, and it takes your full action.
+
+[trick] Pocket Portal | p.6 | category=spell; cost=1; requires=Larceny spell
+For the scene, an enchanted pocket, bag or box holds anything that fits through its opening.
+
+[trick] Thieving Mimic | p.6 | category=spell; cost=1-2; requires=Larceny spell
+For one scene you mimic perfectly the voice of someone you have heard speak. For 2 hits the target is also struck mute.
+
+[trick] Vanish | p.6 | category=spell; cost=2; requires=Larceny spell
+For one scene, people not looking for you fail to notice you, and you have +2 Enhancement that stacks against anyone searching for intruders.
+
+[trick] Break Ranks | p.6 | category=spell; cost=2; requires=Leadership spell
+For the scene, anyone acting against you faces a Moderate Complication; if unresolved they gain Terrified.
+
+[trick] Crowd's Favor | p.7 | category=spell; cost=2; requires=Leadership spell
+Every witness shifts their Attitude on your chosen subject by one level, in either direction.
+
+[trick] Follow the Trail | p.7 | category=spell; cost=1; requires=Leadership spell
+A target within medium range follows a path to a destination you can see, at normal pace and without risking their life. Resisting puts a Moderate Complication on their actions; if unresolved they keep to the path.
+
+[trick] Rally | p.7 | category=spell; cost=1; requires=Leadership spell
+Remove Crestfallen, Stunned or Terrified from an ally.
+
+[trick] Mend | p.7 | category=spell; cost=1; requires=Medicine spell
+Restore 1 injury to yourself or an ally.
+
+[trick] Purge | p.7 | category=spell; cost=2; requires=Medicine spell
+Remove one status effect caused by poison, disease or hostile magic.
+
+[trick] Soulbind | p.7 | category=spell; cost=2; requires=Medicine spell
+Tie a target within medium range to your life force for the scene. For every 2 injuries you receive, they suffer 1; for every 2 they receive, you heal 1.
+
+[trick] Symbiotic Transfer | p.7 | category=spell; cost=2; requires=Medicine spell
+Move one negative status effect to any target within close range.
+
+[trick] Absolute Command | p.7 | category=spell; cost=3; requires=Persuasion spell
+The target stops whatever they are doing and gains Immobilized.
+
+[trick] Glamor | p.7 | category=spell; cost=2; requires=Persuasion spell
+1 Social Advantage over one target for the scene.
+
+[trick] Honeytrap | p.7 | category=spell; cost=1; requires=Persuasion spell
++2 Enhancement on your next social action against the target.
+
+[trick] Oblige | p.7 | category=spell; cost=2; requires=Persuasion spell
+The target spends their next action on a simple command that would not directly harm them. Resisting puts a Moderate Complication on that action; if unresolved, the action cannot go against the command, or fails.
+
+[trick] Dead Reckoning | p.7 | category=spell; cost=1; requires=Pilot spell
+For the scene you cannot get lost and always know exactly where you are.
+
+[trick] Ghost Passage | p.7 | category=spell; cost=2; requires=Pilot spell
+Your vehicle or mount passes through one solid barrier or obstacle.
+
+[trick] Lose the Tail | p.7 | category=spell; cost=2; requires=Pilot spell
+Pursuers not actively engaged with you lose your trail and cannot find it again.
+
+[trick] Phantom Mount | p.7 | category=spell; cost=1; requires=Pilot spell
+Conjure or animate a transport for the scene, as fast as an average car.
+
+[trick] Elemental Shot | p.7 | category=spell; cost=1; requires=Ranged Combat spell
+Your next action's projectiles carry fire, ice or lightning, inflicting Burning, Immobilized or Stunned.
+
+[trick] Kill Shot | p.7 | category=spell; cost=2; requires=Ranged Combat spell
+Your next Ranged Combat action gains the Deadly and Piercing tags.
+
+[trick] Return Fire | p.7 | category=spell; cost=3; requires=Ranged Combat spell
+For the scene, a ranged attack that fails to beat your Defense is reflected at its source, and does damage as normal if its hits beat the attacker's Defense.
+
+[trick] Trick Shot | p.7 | category=spell; cost=1; requires=Ranged Combat spell
++2 Enhancement that stacks on any action against inanimate objects, or where damage is not the aim.
+
+[trick] Controlled Detonation | p.7 | category=spell; cost=3; requires=Science spell
+Every target in medium range suffers 2 injuries, except you and the allies you name.
+
+[trick] Field Analysis | p.7 | category=spell; cost=2; requires=Science spell
+Learn one structural weakness of a target, then choose: negate its armor, gain the Wrecking tag against it, or remove 1 level of its Durability Advantage.
+
+[trick] Transmute | p.8 | category=spell; cost=2; requires=Science spell
+Change a non-living object's material or form for the scene: 1 level of Durability or Speed Advantage, armor with 2 tags of your choice, or a change in apparent value worth 1 Social Advantage when negotiating a sale.
+
+[trick] Unmaking | p.8 | category=spell; cost=2; requires=Science spell
+Reduce an object of up to about 1 square meter to dust. Magical or reinforced items may cost more hits.
+
+[trick] Camouflage | p.8 | category=spell; cost=1; requires=Survival spell
+For the scene, you and your allies gain +2 Enhancement to stealth while in natural terrain and not acting aggressively.
+
+[trick] Earthbond | p.8 | category=spell; cost=1; requires=Survival spell
+While touching natural ground, gain 1 Durability, Power or Speed Advantage on your next action.
+
+[trick] Nature's Wrath | p.8 | category=spell; cost=3; requires=Survival spell
+Apply Extreme Weather, Flooding, Fortified, Overgrowth, Quaking or Sinking for one scene.
+
+[trick] Wild Shape | p.8 | category=spell; cost=1-2; requires=Survival spell
+Gain one animal trait until the end of the scene: for 1 hit a weapon or armor tag, for 2 hits a way of moving such as flight or breathing underwater. Can be bought more than once; bought at least twice, you become the animal.
+
+[trick] Critical Failure | p.8 | category=spell; cost=3; requires=Technology spell
+A device or enchanted object explodes: 2 injuries to all targets in short range, and the object is destroyed for good.
+
+[trick] Dead Hand | p.8 | category=spell; cost=1; requires=Technology spell
+Set a condition on a device or construct; when it is met, the device switches on or off by itself.
+
+[trick] Disassemble | p.8 | category=spell; cost=2; requires=Technology spell
+A mechanical device takes itself apart and does not work until repaired.
+
+[trick] Remote Operator | p.8 | category=spell; cost=1; requires=Technology spell
+For the scene, operate any mechanical object you can see as if you were at its controls. Pilot and Technology actions are still needed to control it.

@@ -1,0 +1,5 @@
+# Preserve compiled LevelDB files byte-for-byte on every platform.
+packs/** -text
+# Preserve third-party distributions and their original formatting.
+vendor/** -text -whitespace
+assets/rpg-awesome/** -text -whitespace
