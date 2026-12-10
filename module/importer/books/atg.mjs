@@ -79,6 +79,12 @@ export function parseAtG(text) {
   }
   // Tricks stand all over the book: in the rules, in boxes, and inside what grants them.
   entries.push(...bookTricks(lines, entries));
+  // A Sovereign's Tricks are for those who summoned it, as a lesser daemon's magic is.
+  const sovereigns = new Map(entries.filter(e => e.system?.role === "Sovereign").map(e => [e.name, e.name.split(",")[0].trim()]));
+  for ( const e of entries ) {
+    const owner = (e.type === "trick") && e.system.requires.match(/^Has:\s*(.+)$/)?.[1];
+    if ( owner && sovereigns.has(owner) ) { e.system.requires = `Summoned: ${sovereigns.get(owner)}`; e.system.category = "spell"; }
+  }
   return { entries, warnings };
 }
 
@@ -96,7 +102,8 @@ const READERS = {
   spell: lines => readSpells(lines),
   quality: lines => readCapsEntries(lines, "quality"),
   art: lines => readCapsEntries(lines, "art"),
-  antagonist: (lines, warnings) => readAntagonists(lines, warnings),
+  // The Sovereigns close the chapter (p.264 on) without stat blocks of their own.
+  antagonist: (lines, warnings) => [...readAntagonists(lines, warnings), ...readSovereigns(lines.filter(l => l.page >= 264))],
   guess: (lines, warnings) => {
     const text = lines.map(l => l.text).join("\n");
     const out = [];
@@ -478,3 +485,45 @@ function readSpells(lines) {
 
 const SKIP = /^(creatures|of gaia|daemons|lesser daemons|adepts|elites|archons|sovereigns)$/i;
 const readAntagonists = (lines, warnings) => readStatBlocks(lines, warnings, { game: "atg", skip: SKIP });
+
+/**
+ * Sovereigns (p.264–267) have no stat block: each is a name ("Angitia, the Venomous Salvation"), a description,
+ * the Effects it lays on the Area and the tags of its Outburst. All of them share the Sovereign Outburst, an
+ * attack of 14 dice with +5 Enhancement, which each one is given as a power.
+ */
+function readSovereigns(lines) {
+  const out = [];
+  const outburst = [];
+  let reading = null;
+  let current = null;
+  for ( const l of lines ) {
+    const name = l.heading ? headingName(l.text) : "";
+    if ( name && /^sovereign outburst$/i.test(name) ) { reading = "outburst"; current = null; continue; }
+    if ( name && /^[A-Z][\w’'-]+, the [A-Z][\w’' -]+$/.test(name) ) {
+      reading = "sovereign";
+      current = { name, page: l.page, lines: [] };
+      out.push(current);
+      continue;
+    }
+    if ( l.heading && !l.blank ) { if ( reading === "outburst" ) reading = null; continue; }
+    if ( reading === "outburst" ) outburst.push(l);
+    else if ( (reading === "sovereign") && current ) current.lines.push(l);
+  }
+  const power = outburst.some(l => !l.blank)
+    ? [{ type: "power", name: "Sovereign Outburst", system: { suite: "Sovereign", rating: 0, cost: "", description: html(outburst.filter(l => !/^Type:/i.test(plain(l.text)))) } }]
+    : [];
+  return out.map(e => {
+    const body = e.lines.filter(l => !/^Outburst Tags:/i.test(plain(l.text)));
+    const tags = plain(e.lines.find(l => /^Outburst Tags:/i.test(plain(l.text)))?.text ?? "").replace(/^Outburst Tags:\s*/i, "");
+    return {
+      kind: "antagonist", name: e.name, page: e.page,
+      system: {
+        game: "atg", role: "Sovereign", drive: "", soul: "",
+        pools: { primary: { value: 14, actions: "Sovereign Outburst" }, secondary: { value: 0, actions: "" }, desperation: { value: 0, actions: "" } },
+        enhancement: "+5 to the Sovereign Outburst", extras: tags ? `Outburst Tags: ${tags}` : "",
+        notes: html(body)
+      },
+      items: structuredClone(power)
+    };
+  }).filter(e => e.system.notes.length > 40);
+}

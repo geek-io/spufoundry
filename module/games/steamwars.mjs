@@ -89,6 +89,7 @@ export class RigSheet extends SPUActorSheet {
     const enrich = html => foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", { secrets: this.document.isOwner, relativeTo: this.document });
     context.enriched = { benefits: await enrich(system.benefits), notes: await enrich(system.notes) };
     context.fields = system.schema.fields;
+    context.logo = SPU.games.sw.logo;
     // The crew: the Steam Wars characters of the world, with the steam dice each holds this round.
     context.crew = game.actors.filter(a => (a.type === "character") && (a.system.game === "sw")).map(a => ({ id: a.id, name: a.name, dice: a.system.steam.dice }));
     context.heldByCrew = context.crew.reduce((n, c) => n + c.dice, 0);

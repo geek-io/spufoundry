@@ -25,9 +25,9 @@ export const SPU = {
     // The World Below holds at most three times the number of players in the Momentum pool (p.116).
     twb: { label: "SPU.Game.twb", sheet: "TWBCharacterSheet", momentumCap: 3, logo: `systems/${SYSTEM_ID}/assets/book/the-world-below-logo.webp` },
     // Read from draft manuscripts: these three can change before their books are printed.
-    sw: { label: "SPU.Game.sw", sheet: "SteamWarsCharacterSheet", draft: true },
-    jadestorm: { label: "SPU.Game.jadestorm", sheet: "JadestormCharacterSheet", draft: true },
-    mk: { label: "SPU.Game.mk", sheet: "MonsterKingdomsCharacterSheet", draft: true }
+    sw: { label: "SPU.Game.sw", sheet: "SteamWarsCharacterSheet", draft: true, logo: `systems/${SYSTEM_ID}/assets/book/steam-wars-logo.webp` },
+    jadestorm: { label: "SPU.Game.jadestorm", sheet: "JadestormCharacterSheet", draft: true, logo: `systems/${SYSTEM_ID}/assets/book/jadestorm-logo.webp` },
+    mk: { label: "SPU.Game.mk", sheet: "MonsterKingdomsCharacterSheet", draft: true, logo: `systems/${SYSTEM_ID}/assets/book/monster-kingdoms-logo.webp` }
   },
 
   /**

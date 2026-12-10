@@ -1,4 +1,5 @@
 import { SPU, SYSTEM_ID } from "../config.mjs";
+import { skillTooltip } from "../skill-notes.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -284,6 +285,8 @@ export class CharacterSheet extends SPUActorSheet {
       label: loc(`SPU.Skill.${key}`),
       value: system.skills[key].value,
       path: system.skills[key].path,
+      // What the Skill covers in this character's game, with that book's examples.
+      tooltip: skillTooltip(key, system.game),
       dots: dots(system.skills[key].value, 5)
     })).sort((a, b) => a.label.localeCompare(b.label));
 

@@ -914,7 +914,9 @@ export function trickCategory(title) {
  */
 export function bookTricks(lines, known = [], { skip = new Set() } = {}) {
   const bare = n => plain(n).toLowerCase().replace(/\s*\([^()]*\)\s*$/, "");
-  const owners = new Map(known.filter(e => (e.type !== "trick") && (e.type !== "rule")).map(e => [bare(e.name), e.name.replace(/\s*\((Grunt|Adept|Elite|Archon|Sovereign|Pest|Blight|Scourge|Horror)\)$/i, "")]));
+  // A rules title read as an entry ("Weapon Tags", "Defense") grants nothing: its Tricks are open to everyone.
+  const general = /^((weapon|armor|tool|mundane|magical) )?tags$|^(defense|investigation|integrity|influence|tricks|combat|step \d.*)$/i;
+  const owners = new Map(known.filter(e => (e.type !== "trick") && (e.type !== "rule") && !general.test(plain(e.name))).map(e => [bare(e.name), e.name.replace(/\s*\((Grunt|Adept|Elite|Archon|Sovereign|Pest|Blight|Scourge|Horror)\)$/i, "")]));
   const found = [];
   let parent = "";
   let current = null;
@@ -929,6 +931,9 @@ export function bookTricks(lines, known = [], { skip = new Set() } = {}) {
       found.push(current);
       continue;
     }
+    // A list's own title, however its small capitals came out: "geneRal tRiCKS", "CLOSE COMBAT TRICKS".
+    const list = (l.heading || (t === t.toUpperCase())) && (t.length <= 48) && t.replace(/^#+\s*/, "").match(/^([A-Za-z][A-Za-z ()/-]{0,40}\s)?(tricks|moves|maneuvers)$/i);
+    if ( list ) { parent = headingName(t); current = null; continue; }
     const title = (l.heading && titleLike(t) && !sidebarLike(l)) ? headingName(l.text) : (capsName(t) && (t.length <= 48) ? headingName(capsName(t)) : "");
     if ( title ) { parent = title.replace(/\s+\d+$/, ""); current = null; continue; }
     if ( current && (Boolean(l.heading) === current.boxed) ) current.text.push(plain(l.text));
@@ -965,6 +970,7 @@ export function bookTricks(lines, known = [], { skip = new Set() } = {}) {
     seen.set(name.toLowerCase(), made);
     out.push(made);
   }
-  for ( const e of out ) delete e.group;
+  // The list a Trick was printed in, so it can be filed with its kind ("General Tricks", "Melee Tricks").
+  for ( const e of out ) { if ( e.group ) e.section = e.group; delete e.group; }
   return out;
 }

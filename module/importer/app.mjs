@@ -12,7 +12,7 @@ import { looksLike as looksLikeJadestorm, BOOK as JADESTORM_BOOK } from "./books
 import { looksLike as looksLikeMonsterKingdoms, BOOK as MK_BOOK } from "./books/monsterkingdoms.mjs";
 const BOOKS = [["atg", looksLikeAtG, ATG_BOOK], ["curseborne", looksLikeCurseborne, CURSEBORNE_BOOK], ["twb", looksLikeTWB, TWB_BOOK], ["core", looksLikeCore, CORE_BOOK],
   ["sw", looksLikeSteamWars, SW_BOOK], ["jadestorm", looksLikeJadestorm, JADESTORM_BOOK], ["mk", looksLikeMonsterKingdoms, MK_BOOK]];
-import { makeRow, validateRow, resolveEmbedded, markExisting, runImport, rowsToJSON, destinationChoices } from "./service.mjs";
+import { makeRow, validateRow, resolveEmbedded, markExisting, runImport, rowsToJSON, destinationChoices, folderPath } from "./service.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -74,6 +74,7 @@ export class SPUImporter extends HandlebarsApplicationMixin(ApplicationV2) {
       statusLabel: game.i18n.localize(`SPU.Importer.status.${r.errors.length ? "invalid" : r.status}`),
       statusClass: r.errors.length ? "invalid" : r.status,
       summary: this.#summary(r),
+      folderLabel: s.byType ? folderPath(r).join(" › ") : "",
       description: SPUImporter.#safe(r.kind === "Actor" ? r.system.notes : r.system.description),
       itemNames: r.items.map(i => ({ name: i.name, type: game.i18n.localize(`TYPES.Item.${i.type}`), filled: Boolean(i.system?.description) }))
     }));
@@ -321,7 +322,8 @@ export class SPUImporter extends HandlebarsApplicationMixin(ApplicationV2) {
     await this.render();
     try {
       const result = await runImport(rows, this.state.book, this.destinations, message => this.#setProgress(message), { byType: this.state.byType });
-      this.notice = game.i18n.format("SPU.Importer.done", { created: result.created, skipped: result.skipped, failed: result.failed.length });
+      this.notice = game.i18n.format("SPU.Importer.done", { created: result.created, skipped: result.skipped, failed: result.failed.length })
+        + (result.moved ? ` ${game.i18n.format("SPU.Importer.moved", { n: result.moved })}` : "");
       this.notes = result.failed.map(f => `${f.name}: ${f.error}`);
       for ( const r of this.rows ) validateRow(r, this.state.book);
       await markExisting(this.rows, this.state.book, this.destinations);

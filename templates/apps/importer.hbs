@@ -95,6 +95,7 @@
         <label class="row-page">p. <input type="text" data-row="{{index}}" data-prop="page" value="{{page}}"></label>
         <span class="row-status">{{statusLabel}}</span>
       </div>
+      {{#if folderLabel}}<p class="row-folder"><i class="fa-regular fa-folder" inert></i> {{folderLabel}}</p>{{/if}}
       {{#if summary}}<p class="row-summary">{{summary}}</p>{{/if}}
       {{#each errors}}<p class="importer-error">{{this}}</p>{{/each}}
       {{#each warnings}}<p class="importer-warning">{{text}}</p>{{/each}}

@@ -1,0 +1,39 @@
+<section class="spu-cb-filters">
+  <div class="spu-cb-search">
+    <input type="search" data-filter="search" value="{{search}}" placeholder="{{localize 'SPU.Browser.search'}}" aria-label="{{localize 'SPU.Browser.search'}}" autocomplete="off">
+    <label class="checkbox"><input type="checkbox" data-filter="text" {{checked text}}> {{localize "SPU.Browser.searchText"}}</label>
+  </div>
+  <div class="spu-cb-row-filters">
+    <label>{{localize "SPU.Browser.kind"}}
+      <select data-filter="kind">{{#each kinds}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    {{#unless showRole}}
+    <label>{{localize "SPU.Browser.type"}}
+      <select data-filter="type"><option value="">{{localize "SPU.Browser.anyType"}}</option>{{#each types}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    {{/unless}}
+    <label>{{localize "SPU.Browser.pack"}}
+      <select data-filter="pack"><option value="">{{localize "SPU.Browser.anyPack"}}</option>{{#each packs}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    <label>{{localize "SPU.Browser.folder"}}
+      <select data-filter="folder"><option value="">{{localize "SPU.Browser.anyFolder"}}</option>{{#each folders}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    {{#if showTrick}}
+    <label>{{localize "SPU.Browser.trickType"}}
+      <select data-filter="trickType"><option value="">{{localize "SPU.Browser.anyTrick"}}</option>{{#each trickTypes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    {{/if}}
+    {{#if showRole}}
+    <label>{{localize "SPU.Browser.role"}}
+      <select data-filter="role"><option value="">{{localize "SPU.Browser.anyRole"}}</option>{{#each roles}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    {{/if}}
+    <label>{{localize "SPU.Browser.sortBy"}}
+      <select data-filter="sort">{{#each sorts}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+  </div>
+  <div class="spu-cb-tools">
+    <button type="button" data-action="reset"><i class="fa-solid fa-filter-circle-xmark" inert></i> {{localize "SPU.Browser.reset"}}</button>
+    <button type="button" data-action="reload" data-tooltip="{{localize 'SPU.Browser.reloadHint'}}"><i class="fa-solid fa-rotate" inert></i> {{localize "SPU.Browser.reload"}}</button>
+  </div>
+</section>

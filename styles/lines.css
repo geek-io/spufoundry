@@ -2,9 +2,13 @@
 .spu.line .atg-paths { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.85rem; }
 .spu.line .atg-paths em { font-style: normal; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--spu-muted); margin-right: 0.3rem; }
 .spu.line .spu-header .xp select { height: 1.5rem; }
-.spu.line .line-title { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; max-width: 150px; text-align: right; line-height: 1.15; }
-.spu.line .line-title strong { font-family: var(--font-h1, serif); font-size: 1.05rem; letter-spacing: 0.04em; color: var(--spu-accent); }
-.spu.line .line-title small { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--spu-muted); }
+.spu.line .line-title { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; gap: 0.15rem; line-height: 1.15; }
+.spu.line .line-title small { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--spu-muted); }
+/* Each game's own logo, sized to sit beside the badges like the other games' logos. */
+.spu .spu-header .line-logo { width: auto; max-width: 240px; object-fit: contain; }
+.spu.sw .spu-header .line-logo { height: 52px; }
+.spu.jadestorm .spu-header .line-logo { height: 40px; }
+.spu.mk .spu-header .line-logo { height: 84px; }
 .spu.line .line-note { margin: 0 0 0.4rem; font-size: 0.75rem; font-style: italic; color: var(--spu-muted); }
 .spu.line .line-pool { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 0.5rem; font-size: 0.82rem; color: var(--spu-muted); }
 .spu.line .line-pool strong { color: var(--spu-accent); }
@@ -30,3 +34,6 @@
 .spu-roll .die.jade::before { background-color: #2f8f66; }
 .spu-roll .die.jade.hit, .spu-roll .die.jade.double { filter: drop-shadow(0 0 3px #5fe0a8) drop-shadow(0 0 2px #5fe0a8); }
 .spu-roll .dice-legend { margin: 0 0 0.3rem; font-size: 0.78rem; color: var(--spu-muted, #999); }
+
+/* Wide game logos on an antagonist sheet stay inside the header. */
+.spu .spu-antagonist .spu-header .spu-logo { max-width: 200px; max-height: 96px; height: auto; }

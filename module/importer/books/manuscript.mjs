@@ -34,6 +34,9 @@ export function paragraphs(lines) {
     // A bullet or a "Label: value" line opens a paragraph even after a line that ran to the margin.
     const labelled = LABEL_START.test(l.text);
     if ( /^[•○▪]\s/.test(l.text) || labelled ) close();
+    // A creature's name on a line of its own, its italic habitat line below: "Draoidi Lich" / "*Rarely found…*".
+    const after = lines.slice(i + 1).find(x => !x.blank);
+    if ( current && (l.text.length <= 48) && /^[A-Z]/.test(l.text) && !/[.,;:!?]$/.test(l.text) && (l.text.split(" ").length <= 6) && /^\*[A-Z]/.test(after?.text ?? "") ) close();
     if ( !current ) current = { ...l };
     else current.text = /[A-Za-z]-$/.test(current.text) ? current.text + l.text : `${current.text} ${l.text}`;
     const next = lines.slice(i + 1).find(x => !x.blank);

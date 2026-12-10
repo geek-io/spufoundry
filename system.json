@@ -2,7 +2,7 @@
   "id": "spufoundry",
   "title": "Storypath Ultra",
   "description": "A united Foundry VTT v14 game system for Storypath Ultra, with options and sheets for the various Storypath Ultra games.",
-  "version": "0.1.20",
+  "version": "0.1.22",
   "compatibility": {
     "minimum": "14",
     "verified": "14.369",
@@ -15,7 +15,7 @@
   ],
   "url": "https://github.com/geek-io/spufoundry",
   "manifest": "https://github.com/geek-io/spufoundry/releases/latest/download/system.json",
-  "download": "https://github.com/geek-io/spufoundry/releases/download/v0.1.20/spufoundry-0.1.20.zip",
+  "download": "https://github.com/geek-io/spufoundry/releases/download/v0.1.22/spufoundry-0.1.22.zip",
   "license": "LICENSE",
   "readme": "README.md",
   "esmodules": [

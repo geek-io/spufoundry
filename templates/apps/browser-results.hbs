@@ -1,0 +1,18 @@
+<section class="spu-cb-results">
+  <p class="spu-cb-count">{{count}} <span class="hint">{{localize "SPU.Browser.dragHint"}}</span></p>
+  {{#if empty}}<p class="spu-cb-empty">{{localize "SPU.Browser.none"}}</p>{{/if}}
+  <ol class="spu-cb-list">
+    {{#each rows}}
+    <li class="spu-cb-row" draggable="true" data-uuid="{{uuid}}" data-kind="{{kind}}" data-action="open" data-tooltip="{{localize 'SPU.Browser.openHint'}}">
+      <img src="{{img}}" alt="" loading="lazy">
+      <div class="spu-cb-main">
+        <span class="spu-cb-name">{{name}}</span>
+        <span class="spu-cb-meta">{{typeLabel}}{{#if folderLabel}} · <i class="fa-regular fa-folder" inert></i> {{folderLabel}}{{/if}}</span>
+      </div>
+      {{#if extra}}<span class="spu-cb-extra">{{extra}}</span>{{/if}}
+      <span class="spu-cb-pack">{{packLabel}}</span>
+    </li>
+    {{/each}}
+  </ol>
+  {{#if more}}<button type="button" class="spu-cb-more" data-action="more">{{localize "SPU.Browser.more"}}</button>{{/if}}
+</section>

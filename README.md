@@ -12,10 +12,57 @@ All my work is always free, but a little bit of help is always appreciated!
 # Credits and licenses
 
 - **System code** is under the MIT License (`LICENSE`).
-- **Storypath Ultra**, **At the Gates**, **Curseborne**, **The World Below**, **Trinity Continuum: Steam Wars**, **Jadestorm**, **Monster Kingdoms** and the artwork in `assets/book` (the die symbol, the Storypath Ultra emblem and the three game logos) are © Onyx Path Publishing and are not covered by the MIT License.
+- **Storypath Ultra**, **At the Gates**, **Curseborne**, **The World Below**, **Trinity Continuum: Steam Wars**, **Jadestorm**, **Monster Kingdoms** and the artwork in `assets/book` (the die symbol, the Storypath Ultra emblem and the six game logos) are © Onyx Path Publishing and are not covered by the MIT License.
 - **[RPG-Awesome](https://github.com/nagoshiashumari/Rpg-Awesome)** by Daniela Howe and Ivan Montiel, under the BSD 2-Clause "Simplified" License (`LICENSES/BSD-2-Clause-RPG-Awesome.md`). Its README also offers the font under the SIL OFL 1.1 (`LICENSES/OFL-1.1.txt`) and the CSS under the MIT License.
 - **[Game-icons.net](https://game-icons.net/)** icons by Lorc and Delapouite, under the Creative Commons Attribution 3.0 license (`LICENSES/CC-BY-3.0.txt`). Each icon and its author is listed in [assets/icons/ATTRIBUTION.md](assets/icons/ATTRIBUTION.md).
 - **[PDF.js](https://mozilla.github.io/pdf.js/)** 6.4.299 by Mozilla, under the Apache License 2.0 (`LICENSES/Apache-2.0-PDFjs.txt`). It is the unchanged release build, in `vendor/pdfjs`, and reads PDFs for the importer.
+
+# v 0.1.22
+
+**A Compendium Browser, compendiums sorted the way each book sorts them, and Tricks grouped by kind.**
+
+- **Compendium Browser**
+  - A new *Compendium Browser* button at the top of the Compendium Packs sidebar, for every player. It lists every Item and antagonist in the compendiums you can see, in one place.
+  - Search by name, or by the text too. Filter by type, compendium, folder (a whole part such as *Daemons*, or one of its folders), kind of Trick, or an antagonist's tier. Sort by name, type, compendium or folder.
+  - Click an entry to open it. Drag it onto a sheet, the sidebar or the scene.
+- **The importer sorts each book the way the book does**
+  - Inside each type's folder, entries now go into folders for how their book groups them:
+    - At the Gates techniques by Art (Control, Command, Succor…) and spells by Pillar and block.
+    - Spells of the other games by Pillar, Wisdom or sorcery group.
+    - Paths by kind (Heritage, Family › Dead, Kingdom › Realm…), Edges by the group the book prints.
+    - Powers by suite, status effects as Combat, Social or General, area effects by level, tags as weapon, armor or tool tags.
+    - Tricks by kind (see below).
+  - Antagonists go into the parts of each bestiary, for every game:
+    - At the Gates: Dragons, Incarna, Jabunta, the People of Everend, and *Daemons* › *Lesser Daemons* and *Sovereigns*.
+    - Curseborne: Minions, Mundane People, Cursed Mortals, Strange Creatures and Shattered Spaces.
+    - The other games: the kingdoms of Monster Kingdoms, the kinds of foe in Jadestorm, and the settings of the Core Manual.
+    - The tiers of one creature (*Cops (Shiver)*, *Cops (Fright)*) share a folder of their own.
+  - The preview shows the folder each entry will go in. The *Sort into folders* option does it all, and is on by default.
+  - Importing a book again into the same place moves what was imported before into the new folders, so compendiums you already have can be sorted without starting over.
+  - At the Gates: the eight Sovereigns are now imported as antagonists, each with the Sovereign Outburst. Their Tricks need the Sovereign summoned, like a lesser daemon's magic.
+  - Fixed in Jadestorm: about forty rules headings early in Chapter Four were read as status effects. Some of them made general Tricks such as Dodge look as if they needed an item first.
+  - Fixed in Monster Kingdoms: a creature named on a line of its own above its italic habitat line (the Draoidi Lich, Doppelgangers, Royal Hydras, Lichens Inchoarite) was missed or took a kingdom's name.
+  - At the Gates: the titles of the Trick lists (General, Teamwork, Movement, Defense, Investigation…) are read, so more Tricks know which list they belong to.
+- **Buying a Trick**
+  - Tricks are grouped by kind: Universal (Assist, Bolster, Complicate, Shockwave, teamwork), Combat (universal combat, Defense, Close Combat, Ranged, weapon tags…), Social, Investigation, Crafting, Magic and Supernatural, and the rest. Each kind is split into the lists the books print. The actor's own Tricks come first.
+  - Search the list, and choose which source to show (the actor, the world, or one compendium). Each Trick says where it comes from.
+  - Picking a Trick fills in its cost. A fixed cost is set and locked. A cost chosen when bought (*1–3 hits*, *2+ hits*, *variable*) starts at the least it allows, usually 1, for you to raise, and stays within the Trick's range. *Pull Your Punch* costs 0, as printed.
+  - Tricks that cost more hits than you have left are greyed out.
+  - This works for Tricks already in your compendiums too: their kind is read from the list name the importer put at the top of each Trick.
+
+# v 0.1.21
+
+**Skill tooltips for every game, the new games' logos, and Kaos on the left.**
+
+- **Skills**
+  - Hover over a Skill on any character sheet to see what it covers in that character's game, with the kinds of action that game's book gives as examples and the Attribute each one goes with. Each game has its own: in At the Gates Esoterica can unleash a magical attack, in The World Below it is the lore of Kaos, and in Steam Wars Pilot drives steam rigs. Written in our own words from each book's Skill chapter.
+- **Logos**
+  - Trinity Continuum: Steam Wars, Jadestorm and Monster Kingdoms sheets now show each game's own logo, taken from its draft manuscript, in place of the plain title. The Steam Rig sheet carries the Steam Wars logo, and an antagonist of any of these games shows its game's logo.
+- **Kaos level (The World Below)**
+  - It has moved out of the system settings to a button in the Token controls on the far left, for the Storyguide only. The button shows the current level. Click it to pick 0 to 3, each named for its strata and its Complication, or to roll it with 6 dice as the book describes. The button only appears in a world that plays The World Below.
+- **Each game's own options are labelled**
+  - The system settings are grouped under headings: those for all Storypath Ultra games, and those for At the Gates.
+  - In the roll window, the options only one game uses (Kaos for The World Below, steam dice for Steam Wars, Jade for Jadestorm, curse dice for Curseborne) sit in a box named for that game.
 
 # v 0.1.20
 
