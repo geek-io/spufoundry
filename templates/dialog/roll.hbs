@@ -45,35 +45,50 @@
     <p class="hint">{{localize "SPU.Roll.enhancementHint"}}</p>
   </div>
   {{#if sorcery}}
-  <div class="form-group">
-    <label>{{localize "SPU.TWB.kaosLevel"}}</label>
-    <input type="number" name="kaos" value="{{kaosLevel}}" min="0" max="3" step="1">
-    <p class="hint">{{localize "SPU.TWB.kaosHint"}}</p>
-  </div>
+  <fieldset class="spu-game-block">
+    <legend>{{localize "SPU.Game.twb"}}</legend>
+    <div class="form-group">
+      <label>{{localize "SPU.TWB.kaosLevel"}}</label>
+      <input type="number" name="kaos" value="{{kaosLevel}}" min="0" max="3" step="1">
+      <p class="hint">{{localize "SPU.TWB.kaosHint"}}</p>
+    </div>
+  </fieldset>
   {{/if}}
   {{#if steam}}
-  <div class="form-group">
-    <label>{{localize "SPU.Steam.inPool"}}</label>
-    <input type="number" name="steam" value="{{steamHeld}}" min="0" max="10" step="1">
-    <p class="hint">{{localize "SPU.Steam.inPoolHint"}}</p>
-  </div>
+  <fieldset class="spu-game-block">
+    <legend>{{localize "SPU.Game.sw"}}</legend>
+    <div class="form-group">
+      <label>{{localize "SPU.Steam.inPool"}}</label>
+      <input type="number" name="steam" value="{{steamHeld}}" min="0" max="10" step="1">
+      <p class="hint">{{localize "SPU.Steam.inPoolHint"}}</p>
+    </div>
+  </fieldset>
   {{/if}}
   {{#if jadeDice}}
-  <p class="hint">{{localize "SPU.Jade.inPool"}} <strong>{{jadeDice}}</strong></p>
+  <fieldset class="spu-game-block">
+    <legend>{{localize "SPU.Game.jadestorm"}}</legend>
+    <p class="hint">{{localize "SPU.Jade.inPool"}} <strong>{{jadeDice}}</strong></p>
+  </fieldset>
   {{/if}}
   {{#if jadeOffer}}
-  <div class="form-group">
-    <label>{{localize "SPU.Jade.use"}} ({{jadeOffer}})</label>
-    <input type="checkbox" name="useJade">
-    <p class="hint">{{localize "SPU.Jade.useHint"}}</p>
-  </div>
+  <fieldset class="spu-game-block">
+    <legend>{{localize "SPU.Game.jadestorm"}}</legend>
+    <div class="form-group">
+      <label>{{localize "SPU.Jade.use"}} ({{jadeOffer}})</label>
+      <input type="checkbox" name="useJade">
+      <p class="hint">{{localize "SPU.Jade.useHint"}}</p>
+    </div>
+  </fieldset>
   {{/if}}
   {{#if curseDice}}
-  <div class="form-group">
-    <label>{{localize "SPU.Curse.checkAltered"}} ({{curseDice}})</label>
-    <input type="checkbox" name="altered">
-    <p class="hint">{{localize "SPU.Curse.checkAlteredHint"}}</p>
-  </div>
+  <fieldset class="spu-game-block">
+    <legend>{{localize "SPU.Game.curseborne"}}</legend>
+    <div class="form-group">
+      <label>{{localize "SPU.Curse.checkAltered"}} ({{curseDice}})</label>
+      <input type="checkbox" name="altered">
+      <p class="hint">{{localize "SPU.Curse.checkAlteredHint"}}</p>
+    </div>
+  </fieldset>
   {{/if}}
   {{#if momentumMax}}
   <div class="form-group">

@@ -1,6 +1,7 @@
 import { SPU, SYSTEM_ID } from "./config.mjs";
 import { setupRollPickers, tallyEnhancements } from "./roll-picker.mjs";
 import { Momentum } from "./momentum.mjs";
+import { TRICK_TYPES, classifyTrick, trickTypeLabel, trickSectionLabel, trickCostRange, trickStartCost } from "./tricks.mjs";
 
 const tpl = path => `systems/${SYSTEM_ID}/templates/${path}.hbs`;
 
@@ -402,9 +403,6 @@ async function renderCard(card, state) {
   });
 }
 
-/** The first number in a Trick's cost ("2 hits", "1+"); 1 when it names none. */
-const trickCost = text => Math.max(1, Number(String(text ?? "").match(/\d+/)?.[0] ?? 1));
-
 const strip = h => String(h ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
 /**
@@ -428,60 +426,172 @@ export function trickGate(actor, requires) {
   return has ? { ok: true, reason: "" } : { ok: false, reason: game.i18n.format("SPU.Card.needHas", { name: m[2] }) };
 }
 
-/** Every Trick that can be bought: the actor's own, the world's, and those in the compendiums. */
-async function trickChoices(actor) {
+/**
+ * Every Trick that can be bought: the actor's own, the world's, and those in the compendiums. The actor's own come
+ * first; the rest are grouped by kind (Universal, Combat, Social…) and, inside a kind, by the list the book
+ * prints them in, so Assist or Bolster are as easy to find in a scene of talk as Dodge is in a fight.
+ * @returns {{groups: object[], sources: object[], options: object[]}}
+ */
+export async function trickChoices(actor, remaining) {
   const loc = k => game.i18n.localize(k);
-  const groups = [];
   const seen = new Set();
-  const add = (label, list, open = false) => {
-    const options = list.filter(t => !seen.has(t.key)).map(t => { seen.add(t.key); return t; }).sort((a, b) => a.name.localeCompare(b.name));
-    if ( options.length ) groups.push({ label, options, open, count: options.length });
-  };
-  const row = (uuid, name, sys = {}) => {
+  const own = [];
+  const others = [];
+  const sources = [];
+  const row = (uuid, name, sys = {}, source) => {
     const gate = trickGate(actor, sys.requires);
-    const text = strip(sys.description);
+    // The list's name the importer set at the top is shown on its own; the hint is what the Trick does.
+    const text = strip(String(sys.description ?? "").replace(/^\s*<p>\s*<em>[^<]{2,60}<\/em>\s*<\/p>/, ""));
+    const range = trickCostRange(sys.cost);
+    const start = trickStartCost(sys.cost);
+    const { type, section } = classifyTrick(name, sys);
+    const dear = start > remaining;
     return {
-      uuid, name, key: `${name.toLowerCase()}|${String(sys.requires ?? "").toLowerCase()}`, cost: trickCost(sys.cost), costText: sys.cost || `${trickCost(sys.cost)}`,
+      uuid, name, key: `${name.toLowerCase()}|${String(sys.requires ?? "").toLowerCase()}`,
+      cost: start, start, min: range.min, max: range.max ?? "", variable: range.variable,
+      costText: sys.cost || (range.variable ? loc("SPU.Card.costChosen") : game.i18n.format("SPU.Card.hits", { n: start })),
       requires: String(sys.requires ?? "").replace(/^(Summoned|Has):\s*/i, (x, k) => `${loc(`SPU.Card.req.${k.toLowerCase()}`)} `),
       description: sys.description ?? "", hint: text.slice(0, 600) + (text.length > 600 ? "…" : ""),
-      // The Gamemaster may let it through; a player may not.
-      blocked: !gate.ok && !game.user.isGM, warning: gate.reason
+      type, section, sectionLabel: trickSectionLabel(section, type),
+      source: source.key, sourceLabel: source.label,
+      search: [name, trickSectionLabel(section, type), trickTypeLabel(type), sys.requires, source.label].filter(Boolean).join(" ").toLowerCase(),
+      // The Gamemaster may let a Trick through that needs what the actor lacks; nobody can pay hits that are not there.
+      blocked: dear || (!gate.ok && !game.user.isGM),
+      warning: dear ? game.i18n.format("SPU.Card.notEnough", { need: start, have: remaining }) : gate.reason
     };
   };
-  if ( actor ) add(actor.name, actor.items.filter(i => i.type === "trick").map(i => row(i.uuid, i.name, i.system)), true);
-  add(loc("SPU.Card.worldTricks"), game.items.filter(i => (i.type === "trick") && i.testUserPermission(game.user, "LIMITED")).map(i => row(i.uuid, i.name, i.system)), !groups.length);
+  const add = (source, list, into = others) => {
+    let n = 0;
+    for ( const t of list ) {
+      if ( seen.has(t.key) ) continue;
+      seen.add(t.key);
+      into.push(t);
+      n++;
+    }
+    if ( n ) sources.push({ key: source.key, label: source.label, count: n });
+  };
+  if ( actor ) {
+    const source = { key: "actor", label: actor.name };
+    add(source, actor.items.filter(i => i.type === "trick").map(i => row(i.uuid, i.name, i.system, source)), own);
+  }
+  const world = { key: "world", label: loc("SPU.Card.worldTricks") };
+  add(world, game.items.filter(i => (i.type === "trick") && i.testUserPermission(game.user, "LIMITED")).map(i => row(i.uuid, i.name, i.system, world)));
   for ( const pack of game.packs ) {
     if ( (pack.documentName !== "Item") || !pack.testUserPermission(game.user, "OBSERVER") ) continue;
-    const index = await pack.getIndex({ fields: ["system.cost", "system.requires", "system.description"] });
-    add(pack.title, index.filter(e => e.type === "trick").map(e => row(e.uuid, e.name, e.system)));
+    const index = await pack.getIndex({ fields: ["system.cost", "system.requires", "system.description", "system.category"] });
+    const source = { key: pack.collection, label: pack.title };
+    add(source, index.filter(e => e.type === "trick").map(e => row(e.uuid, e.name, e.system, source)));
   }
-  return groups;
+  const byName = (a, b) => a.name.localeCompare(b.name);
+  const groups = [];
+  if ( own.length ) groups.push({ key: "actor", label: game.i18n.format("SPU.Card.ownTricks", { name: actor.name }), open: true, count: own.length, sections: [{ label: "", options: own.sort(byName) }] });
+  for ( const type of TRICK_TYPES ) {
+    const list = others.filter(t => t.type === type);
+    if ( !list.length ) continue;
+    // The shared lists first, in the book's order; a book's own lists after them, by name.
+    const order = ["general", "teamwork", "universalCombat", "defense", "closeCombat", "ranged", "weaponTag", "maneuver", "movement", "influence", "integrity"];
+    const rank = t => { const i = order.indexOf(t.section); return i < 0 ? order.length : i; };
+    const sections = [];
+    for ( const t of list.sort((a, b) => (rank(a) - rank(b)) || a.sectionLabel.localeCompare(b.sectionLabel) || byName(a, b)) ) {
+      let s = sections.at(-1);
+      if ( !s || (s.label !== t.sectionLabel) ) sections.push(s = { label: t.sectionLabel, options: [] });
+      s.options.push(t);
+    }
+    groups.push({ key: type, label: trickTypeLabel(type), open: !own.length && (type === "universal"), count: list.length, sections });
+  }
+  return { groups, sources, options: [...own, ...others] };
+}
+
+/** Wire the Trick picker: the search box, the source filter, and the cost that follows the Trick picked. */
+function wireTrickPicker(root, remaining) {
+  const cost = root.querySelector("input[name='cost']");
+  const note = root.querySelector(".spu-cost-note");
+  const loc = k => game.i18n.localize(k);
+  const pick = radio => {
+    const d = radio.dataset;
+    const variable = d.variable === "true";
+    const max = Math.min(remaining, d.max === "" ? remaining : Number(d.max));
+    cost.value = d.start;
+    cost.min = d.min;
+    cost.max = max;
+    cost.readOnly = !variable;
+    cost.classList.toggle("fixed", !variable);
+    if ( note ) note.textContent = variable
+      ? game.i18n.format("SPU.Card.costVariable", { min: Math.max(1, Number(d.min)), max })
+      : loc("SPU.Card.costFixed");
+  };
+  for ( const radio of root.querySelectorAll("input[name='trick']") ) radio.addEventListener("change", () => pick(radio));
+  // A Trick named by hand is priced by hand.
+  root.querySelector("input[name='name']")?.addEventListener("input", event => {
+    if ( !event.currentTarget.value.trim() ) return;
+    for ( const r of root.querySelectorAll("input[name='trick']:checked") ) r.checked = false;
+    cost.readOnly = false;
+    cost.classList.remove("fixed");
+    cost.min = 0;
+    cost.max = remaining;
+    if ( !cost.value ) cost.value = 1;
+    if ( note ) note.textContent = loc("SPU.Card.costHint");
+  });
+  const search = root.querySelector("input[name='spuSearch']");
+  const source = root.querySelector("select[name='spuSource']");
+  const filter = () => {
+    const words = (search?.value ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+    const from = source?.value ?? "";
+    for ( const group of root.querySelectorAll(".spu-trick-list details.group") ) {
+      let shown = 0;
+      for ( const section of group.querySelectorAll(".spu-trick-section") ) {
+        let inSection = 0;
+        for ( const r of section.querySelectorAll(".spu-trick-row") ) {
+          const hay = r.dataset.search ?? "";
+          const ok = (!from || (r.dataset.source === from)) && words.every(w => hay.includes(w));
+          r.hidden = !ok;
+          if ( ok ) inSection++;
+        }
+        section.hidden = !inSection;
+        shown += inSection;
+      }
+      group.hidden = !shown;
+      group.querySelector(".count").textContent = shown;
+      if ( words.length && shown ) group.open = true;
+    }
+  };
+  search?.addEventListener("input", filter);
+  source?.addEventListener("change", filter);
+  search?.focus();
 }
 
 /** Ask which Trick to buy with the hits that are left. */
-async function chooseTrick(message, remaining) {
+export async function chooseTrick(message, remaining) {
   const loc = k => game.i18n.localize(k);
   const actor = ChatMessage.implementation.getSpeakerActor(message.speaker);
-  const groups = await trickChoices(actor);
+  const { groups, sources, options } = await trickChoices(actor, remaining);
   const content = await foundry.applications.handlebars.renderTemplate(tpl("dialog/trick"), {
-    groups, remaining, left: game.i18n.format("SPU.Card.leftToSpend", { n: remaining })
+    groups, sources, remaining, left: game.i18n.format("SPU.Card.leftToSpend", { n: remaining })
   });
   const data = await foundry.applications.api.DialogV2.input({
     window: { title: loc("SPU.Card.buyTrick"), icon: "spu-d10" },
     classes: ["spu", "spu-dialog"],
-    position: { width: 520 },
+    position: { width: 560 },
     content,
     ok: { label: loc("SPU.Card.buy"), icon: "fa-solid fa-check" },
+    render: (event, dialog) => wireTrickPicker(dialog.element, remaining),
     rejectClose: false
   });
   if ( !data ) return null;
-  const found = groups.flatMap(g => g.options).find(o => o.uuid === data.trick);
+  const found = options.find(o => o.uuid === data.trick);
   const name = String(data.name ?? "").trim() || found?.name;
   if ( !name ) return null;
   const own = found && (name === found.name);
   if ( own && found.blocked ) { ui.notifications.warn(found.warning); return null; }
   if ( own && found.warning ) ui.notifications.info(found.warning);
-  const cost = Math.max(1, Math.floor(Number(data.cost) || found?.cost || 1));
+  // A fixed cost is the cost; a cost chosen when bought stays inside what the Trick allows.
+  let cost;
+  if ( own && !found.variable ) cost = found.start;
+  else if ( own ) {
+    const max = found.max === "" ? remaining : Number(found.max);
+    cost = Math.min(max, Math.max(Math.max(1, found.min), Math.floor(Number(data.cost) || found.start)));
+  }
+  else cost = Math.max(0, Math.floor(Number(data.cost) || 1));
   if ( cost > remaining ) {
     ui.notifications.warn(game.i18n.format("SPU.Card.notEnough", { need: cost, have: remaining }));
     return null;

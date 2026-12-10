@@ -6,8 +6,11 @@ import { registerDice, rollAction, resolveRoll, setupRollCards } from "./dice.mj
 import { CharacterSheet, AntagonistSheet } from "./sheets/actor-sheet.mjs";
 import { SPUItemSheet } from "./sheets/item-sheet.mjs";
 import { SPUImporter, addImporterButton } from "./importer/app.mjs";
+import { SPUCompendiumBrowser, addBrowserButton, setupBrowser } from "./compendium-browser.mjs";
 import { TechniqueData, SpellData, AtGCharacterSheet } from "./games/atg.mjs";
-import { Momentum, registerMomentum, setupMomentum, refreshSheets } from "./momentum.mjs";
+import { Momentum, registerMomentum, setupMomentum } from "./momentum.mjs";
+import { registerKaos } from "./kaos.mjs";
+import { setupSettingsHeadings } from "./settings-headings.mjs";
 import { CurseborneCharacterSheet } from "./games/curseborne.mjs";
 import { TWBCharacterSheet } from "./games/twb.mjs";
 import { SettlementData, SettlementSheet, setupTWB } from "./games/settlement.mjs";
@@ -17,7 +20,7 @@ import { MonsterKingdomsCharacterSheet } from "./games/monsterkingdoms.mjs";
 
 Hooks.once("init", () => {
   CONFIG.SPU = SPU;
-  game.spu = { config: SPU, rollAction, resolveRoll, importer: () => SPUImporter.open(), momentum: Momentum };
+  game.spu = { config: SPU, rollAction, resolveRoll, importer: () => SPUImporter.open(), browser: () => SPUCompendiumBrowser.open(), momentum: Momentum };
   registerMomentum();
 
   // The game new characters are made for. Characters of other games can still be added to the same world.
@@ -44,12 +47,10 @@ Hooks.once("init", () => {
     spuLineMagic: `systems/${SYSTEM_ID}/templates/lines/magic-row.hbs`
   });
 
-  // The World Below: the Kaos level of the place the party is in. It weighs on every Sorcery.
-  game.settings.register(SYSTEM_ID, "kaosLevel", {
-    name: "SPU.Settings.kaosLevel.name", hint: "SPU.Settings.kaosLevel.hint",
-    scope: "world", config: true, type: Number, default: 0,
-    onChange: () => refreshSheets()
-  });
+  // The World Below: the Kaos level of the place the party is in, set from the scene controls.
+  registerKaos();
+  // A heading over each game's own settings.
+  setupSettingsHeadings();
 
   CONFIG.Actor.documentClass = SPUActor;
   CONFIG.Item.documentClass = SPUItem;
@@ -120,3 +121,6 @@ Hooks.once("ready", setupTWB);
 
 // The importer opens from a button at the top of the Items, Actors and Compendium Packs sidebars (GM only).
 for ( const hook of ["renderItemDirectory", "renderActorDirectory", "renderCompendiumDirectory"] ) Hooks.on(hook, addImporterButton);
+// The Compendium Browser opens from the Compendium Packs sidebar, for everyone.
+Hooks.on("renderCompendiumDirectory", addBrowserButton);
+Hooks.once("ready", setupBrowser);

@@ -33,7 +33,7 @@ const SECTIONS = [
   { kind: "quality", label: "Monstrous Qualities", begin: /^monstrous qualities$/i, until: /^dire powers$/i },
   { kind: "power", label: "Dire Powers", begin: /^dire powers$/i, until: /^antagonists$/i, suite: "Dire Power" },
   // A creature's name stands above a line of italics saying where it is found, or above a quotation.
-  { kind: "antagonist", label: "Antagonists", begin: /^antagonists$/i, after: /^dire powers$/i, until: /^appendix i\b/i, nameIf: (t, ahead) => /^\*/.test(ahead[0] ?? "") || ahead.some(x => /^[—–-] /.test(x)) }
+  { kind: "antagonist", label: "Antagonists", begin: /^antagonists$/i, after: /^dire powers$/i, until: /^appendix i\b/i, skip: /^(kingdom of .+|anywhere in gewinn)$/i, nameIf: (t, ahead) => /^\*/.test(ahead[0] ?? "") || ahead.some(x => /^[—–-] /.test(x)) }
 ];
 
 export function looksLike(text) {

@@ -14,6 +14,7 @@ import { parseCore, looksLike as looksLikeCore } from "./books/core.mjs";
 import { parseSteamWars, looksLike as looksLikeSteamWars } from "./books/steamwars.mjs";
 import { parseJadestorm, looksLike as looksLikeJadestorm } from "./books/jadestorm.mjs";
 import { parseMonsterKingdoms, looksLike as looksLikeMonsterKingdoms } from "./books/monsterkingdoms.mjs";
+import { fileEntries as fileFolders } from "./folders.mjs";
 
 export const ITEM_TYPES = ["path", "edge", "power", "trick", "equipment", "quality", "statusEffect", "areaEffect", "tag", "rule", "technique", "spell"];
 
@@ -570,6 +571,12 @@ export function parseAntagonists(text, options = {}) {
  * Read JSON: one document, a list of them, or {items: [...], actors: [...]}. Each needs a name and a type;
  * Foundry's own "Export Data" files work.
  */
+/** Folders given in JSON: ["Daemons", "Lesser Daemons"] or "Daemons/Lesser Daemons". */
+function folderOf(d) {
+  const f = Array.isArray(d.folder) ? d.folder : (typeof d.folder === "string" ? d.folder.split("/") : null);
+  return f ? { folder: f.map(n => String(n).trim()).filter(Boolean).slice(0, 3) } : {};
+}
+
 export function parseJSON(text) {
   const warnings = [];
   let data;
@@ -583,12 +590,18 @@ export function parseJSON(text) {
     const system = { ...(d.system ?? {}) };
     if ( d.type === "antagonist" ) {
       const items = (d.items ?? []).filter(i => i?.name && ITEM_TYPES.includes(i.type)).map(i => ({ type: i.type, name: i.name, img: i.img, system: { ...(i.system ?? {}) } }));
-      entries.push({ kind: "antagonist", name: d.name, img: d.img, page: d.page ?? "", system, items, hasSource: Boolean(system.source) });
+      entries.push({ kind: "antagonist", name: d.name, img: d.img, page: d.page ?? "", system, items, hasSource: Boolean(system.source), ...folderOf(d) });
     }
-    else if ( ITEM_TYPES.includes(d.type) ) entries.push({ kind: "item", type: d.type, name: d.name, img: d.img, page: d.page ?? "", system, hasSource: Boolean(system.source) });
+    else if ( ITEM_TYPES.includes(d.type) ) entries.push({ kind: "item", type: d.type, name: d.name, img: d.img, page: d.page ?? "", system, hasSource: Boolean(system.source), ...folderOf(d) });
     else warnings.push(`Skipped "${d.name}": type "${d.type}" is not one this system has.`);
   }
   return { entries, warnings };
+}
+
+/** File each entry of a parse result in the folders its book sorts it into. */
+function fileEntries(result, text = "", layout = "") {
+  fileFolders(result.entries ?? [], text, layout);
+  return result;
 }
 
 export const isJSON = text => /^\s*(\{|\[\s*[{\]])/.test(text);
@@ -596,16 +609,17 @@ export const isJSON = text => /^\s*(\{|\[\s*[{\]])/.test(text);
 /** Parse pasted text in the chosen mode. */
 export function parseText(text, options = {}) {
   if ( !text.trim() ) return { entries: [], warnings: ["There is no text to read."] };
-  if ( isJSON(text) ) return parseJSON(text);
-  if ( isMarked(text) ) return parseMarked(text, options);
+  if ( isJSON(text) ) return fileEntries(parseJSON(text));
+  if ( isMarked(text) ) return fileEntries(parseMarked(text, options));
   const layout = options.layout ?? "auto";
-  if ( (layout === "atg") || ((layout === "auto") && looksLikeAtG(text)) ) return parseAtG(text, options);
-  if ( (layout === "curseborne") || ((layout === "auto") && looksLikeCurseborne(text)) ) return parseCurseborne(text, options);
-  if ( (layout === "twb") || ((layout === "auto") && looksLikeTWB(text)) ) return parseTWB(text, options);
-  if ( (layout === "core") || ((layout === "auto") && looksLikeCore(text)) ) return parseCore(text, options);
-  if ( (layout === "sw") || ((layout === "auto") && looksLikeSteamWars(text)) ) return parseSteamWars(text, options);
-  if ( (layout === "jadestorm") || ((layout === "auto") && looksLikeJadestorm(text)) ) return parseJadestorm(text, options);
-  if ( (layout === "mk") || ((layout === "auto") && looksLikeMonsterKingdoms(text)) ) return parseMonsterKingdoms(text, options);
-  if ( options.mode === "antagonist" ) return parseAntagonists(text, options);
-  return parseRulebook(text, options);
+  const books = [
+    ["atg", looksLikeAtG, parseAtG], ["curseborne", looksLikeCurseborne, parseCurseborne], ["twb", looksLikeTWB, parseTWB],
+    ["core", looksLikeCore, parseCore], ["sw", looksLikeSteamWars, parseSteamWars], ["jadestorm", looksLikeJadestorm, parseJadestorm],
+    ["mk", looksLikeMonsterKingdoms, parseMonsterKingdoms]
+  ];
+  for ( const [key, looks, parse] of books ) {
+    if ( (layout === key) || ((layout === "auto") && looks(text)) ) return fileEntries(parse(text, options), text, key);
+  }
+  if ( options.mode === "antagonist" ) return fileEntries(parseAntagonists(text, options), text);
+  return fileEntries(parseRulebook(text, options), text);
 }

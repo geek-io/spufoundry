@@ -14,7 +14,8 @@ const SECTIONS = [
   { kind: "path", label: "Philosophies", begin: /^philosophies$/i, until: /^nether paths$/i, category: "Hook: Philosophy" },
   { kind: "path", label: "Nether Paths", begin: /^nether paths$/i, until: /^discipline paths$/i, merge: true, closes, category: "Nether" },
   { kind: "path", label: "Discipline Paths", begin: /^discipline paths$/i, until: /^chapter three/i, merge: true, closes, category: "Discipline" },
-  { kind: "status", label: "Status effects", begin: /^status effects$/i, until: /^action sequences$/i },
+  // "Status Effects" is also the title of a summary early in Chapter Four; the list itself comes after "Conquering Jade".
+  { kind: "status", label: "Status effects", begin: /^status effects$/i, after: /^conquering jade$/i, until: /^action sequences$/i },
   { kind: "area", label: "Area effects", begin: /^areas and area effects$/i, until: /^range bands$/i },
   { kind: "tag", tag: "weapon", label: "Weapon tags", begin: /^weapon tags$/i, until: /^armor$/i },
   { kind: "tag", tag: "armor", label: "Armor tags", begin: /^armor tags$/i, until: /^tools$/i },

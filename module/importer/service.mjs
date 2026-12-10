@@ -32,7 +32,9 @@ export function makeRow(entry, index) {
   return {
     index, include: true, kind: actor ? "Actor" : "Item", type: actor ? "antagonist" : entry.type,
     name: entry.name ?? "", page: entry.page ?? "", img: entry.img, system: foundry.utils.deepClone(entry.system ?? {}),
-    items: foundry.utils.deepClone(entry.items ?? []), warnings: [], errors: [], status: "new"
+    items: foundry.utils.deepClone(entry.items ?? []), warnings: [], errors: [], status: "new",
+    // The book's own grouping, below the type's folder: ["Daemons", "Lesser Daemons"].
+    folder: Array.isArray(entry.folder) ? [...entry.folder] : []
   };
 }
 
@@ -43,6 +45,7 @@ export function rowData(row, book) {
   const system = cleanSystem(row.kind, row.type, row.system, warnings);
   if ( !system.source ) system.source = source;
   const data = { name: row.name.trim(), type: row.type, system, flags: { [SYSTEM_ID]: { importId: importId(book, row.type, row.name) } } };
+  if ( row.folder?.length ) data.flags[SYSTEM_ID].folder = [...row.folder];
   if ( row.img ) data.img = row.img;
   if ( row.kind === "Actor" ) {
     data.items = row.items.filter(i => ITEM_TYPES.includes(i.type) && i.name).map(i => {
@@ -152,6 +155,19 @@ async function existingIds(kind, target) {
   return new Set(game.collections.get(kind).map(d => d.getFlag(SYSTEM_ID, "importId")).filter(Boolean));
 }
 
+/** The documents imported before where documents of this kind would go: import id → {id, folder}. */
+async function existingDocs(kind, target) {
+  const out = new Map();
+  if ( target.none ) return out;
+  if ( target.pack ) {
+    const index = await target.pack.getIndex({ fields: [`flags.${SYSTEM_ID}.importId`, "folder"] });
+    for ( const e of index ) { const id = e.flags?.[SYSTEM_ID]?.importId; if ( id ) out.set(id, { id: e._id, folder: e.folder ?? null }); }
+    return out;
+  }
+  for ( const d of game.collections.get(kind) ) { const id = d.getFlag(SYSTEM_ID, "importId"); if ( id ) out.set(id, { id: d.id, folder: d.folder?.id ?? null }); }
+  return out;
+}
+
 /** Mark the rows that were imported before. */
 export async function markExisting(rows, book, destinations) {
   for ( const kind of ["Item", "Actor"] ) {
@@ -179,53 +195,90 @@ export function typeFolderName(row) {
   return loc(`SPU.Importer.folders.${row.type}`);
 }
 
+/** The folders a row goes in, outermost first: its type, then the book's grouping ("Antagonists", "Daemons", "Sovereigns"). */
+export function folderPath(row, { byBook = true } = {}) {
+  return [typeFolderName(row), ...(byBook ? (row.folder ?? []) : [])].map(n => String(n ?? "").trim()).filter(Boolean);
+}
+
 /**
- * Find or make the folder for each type among the rows, inside the place they are going: a world folder, the
- * world's top level, or a compendium. Returns a function giving a row's folder id.
+ * Find or make the folders for the rows, inside the place they are going: a world folder, the world's top level,
+ * or a compendium. Folders nest only so deep (four in the world, three in a compendium): past that, the names
+ * left are joined into the last folder ("Kingdom", "House: Dragonkin"). Returns a function giving a row's folder id.
  */
 async function typeFolders(kind, target, rows) {
   const parent = target.pack ? null : (target.folder ?? null);
-  // A world folder can only be nested so deep; past that, everything stays in the folder chosen.
   const depth = f => (f ? 1 + depth(f.folder) : 0);
-  if ( !target.pack && (depth(game.folders.get(parent)) >= CONST.FOLDER_MAX_DEPTH) ) return () => parent;
+  const max = target.pack ? (CONST.FOLDER_MAX_DEPTH - 1) : CONST.FOLDER_MAX_DEPTH;
+  const room = max - (target.pack ? 0 : depth(game.folders.get(parent)));
+  if ( room <= 0 ) return () => parent;
+  const fit = path => (path.length > room ? [...path.slice(0, room - 1), path.slice(room - 1).join(": ")] : path);
   const existing = target.pack ? target.pack.folders : game.folders;
   const options = target.pack ? { pack: target.pack.collection } : {};
   const ids = new Map();
-  for ( const name of new Set(rows.map(typeFolderName)) ) {
-    let folder = existing.find(f => (f.type === kind) && (f.name === name) && ((f.folder?.id ?? null) === parent));
-    try { folder ??= await Folder.create({ name, type: kind, folder: parent, sorting: "a" }, options); }
-    catch (err) { console.warn(`Storypath Ultra | Could not make the folder "${name}"`, err); }
-    ids.set(name, folder?.id ?? parent);
+  const key = path => path.join("\u0000");
+  for ( const row of rows ) {
+    const path = fit(folderPath(row));
+    let under = parent;
+    for ( let n = 0; n < path.length; n++ ) {
+      const k = key(path.slice(0, n + 1));
+      if ( ids.has(k) ) { under = ids.get(k); continue; }
+      const name = path[n];
+      let folder = existing.find(f => (f.type === kind) && (f.name === name) && ((f.folder?.id ?? null) === under));
+      try { folder ??= await Folder.create({ name, type: kind, folder: under, sorting: "a" }, options); }
+      catch (err) { console.warn(`Storypath Ultra | Could not make the folder "${name}"`, err); }
+      // A folder that could not be made leaves the rest of the path in the one above it.
+      if ( !folder ) break;
+      ids.set(k, folder.id);
+      under = folder.id;
+    }
   }
-  return row => ids.get(typeFolderName(row)) ?? parent;
+  return row => {
+    const path = fit(folderPath(row));
+    for ( let n = path.length; n > 0; n-- ) { const id = ids.get(key(path.slice(0, n))); if ( id ) return id; }
+    return parent;
+  };
 }
 
 /** Create the included rows. Returns {created, skipped, failed: [{name, error}]}. */
 export async function runImport(rows, book, destinations, onProgress = () => {}, { byType = true } = {}) {
-  const result = { created: 0, skipped: 0, failed: [] };
+  const result = { created: 0, skipped: 0, moved: 0, failed: [] };
   for ( const kind of ["Item", "Actor"] ) {
     const mine = rows.filter(r => (r.kind === kind) && r.include);
     if ( !mine.length ) continue;
     const target = await destination(kind, destinations[kind], book, { create: true });
-    const ids = await existingIds(kind, target);
+    const before = await existingDocs(kind, target);
+    const ids = new Set(before.keys());
     const cls = documentClass(kind);
     const options = target.pack ? { pack: target.pack.collection } : {};
     const queue = [];
     const fresh = [];
+    // Entries imported before are not made again, but are moved into the folders this import sorts them into.
+    const again = [];
     for ( const row of mine ) {
       const { data } = rowData(row, book);
       const id = data.flags[SYSTEM_ID].importId;
-      if ( ids.has(id) ) { result.skipped++; continue; }
+      if ( ids.has(id) ) {
+        result.skipped++;
+        if ( before.has(id) ) again.push({ row, ...before.get(id) });
+        continue;
+      }
       ids.add(id);
       if ( !target.pack ) data.folder = target.folder;
       queue.push(data);
       fresh.push(row);
     }
-    // One folder for each type, so a whole book does not land in a single list.
-    if ( byType && fresh.length ) {
+    // A folder for each type and, inside it, the book's own grouping, so a whole book does not land in one list.
+    if ( byType && (fresh.length || again.length) ) {
       onProgress(game.i18n.localize("SPU.Importer.makingFolders"));
-      const folderOf = await typeFolders(kind, target, fresh);
+      const folderOf = await typeFolders(kind, target, [...fresh, ...again.map(a => a.row)]);
       queue.forEach((data, n) => { const id = folderOf(fresh[n]); if ( id ) data.folder = id; });
+      const moves = again.map(a => ({ a, to: folderOf(a.row) })).filter(({ a, to }) => to && (to !== a.folder))
+        .map(({ a, to }) => ({ _id: a.id, folder: to, [`flags.${SYSTEM_ID}.folder`]: a.row.folder ?? [] }));
+      for ( let i = 0; i < moves.length; i += 50 ) {
+        onProgress(game.i18n.format("SPU.Importer.moving", { n: Math.min(i + 50, moves.length), of: moves.length }));
+        try { result.moved += (await cls.updateDocuments(moves.slice(i, i + 50), options)).length; }
+        catch (err) { console.warn("Storypath Ultra | Could not move entries imported before into their folders", err); }
+      }
     }
     for ( let i = 0; i < queue.length; i += 25 ) {
       const chunk = queue.slice(i, i + 25);
@@ -247,7 +300,7 @@ export async function runImport(rows, book, destinations, onProgress = () => {},
 export function rowsToJSON(rows) {
   const out = { items: [], actors: [] };
   for ( const r of rows ) {
-    const doc = { name: r.name, type: r.type, page: r.page, system: r.system };
+    const doc = { name: r.name, type: r.type, page: r.page, ...(r.folder?.length ? { folder: r.folder } : {}), system: r.system };
     if ( r.kind === "Actor" ) out.actors.push({ ...doc, items: r.items });
     else out.items.push(doc);
   }

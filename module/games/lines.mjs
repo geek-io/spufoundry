@@ -74,6 +74,7 @@ export class LineSheet extends CharacterSheet {
     context.line = {
       key,
       title: loc(SPU.games[key].label),
+      logo: SPU.games[key].logo,
       draft: loc("SPU.Line.draft"),
       momentum: { value: Momentum.value, max: Momentum.max },
       paths: SPU.linePaths[key].map(([id, re]) => ({

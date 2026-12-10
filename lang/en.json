@@ -46,12 +46,13 @@
       },
       "kaosLevel": {
         "name": "Kaos level of the area",
-        "hint": "The World Below: 0 at the Surface up to 3 near the Well. It is offered as the starting value whenever a Sorcery is channelled."
+        "hint": "The World Below: 0 at the Surface up to 3 near the Well. The Storyguide sets it with the Kaos button in the Token controls on the left."
       },
       "atgLimits": {
         "name": "At the Gates: limit techniques and spells",
         "hint": "Techniques dropped on an At the Gates sheet must come from an Art the character's Paths teach, and spells from her Pillar. The Gamemaster can hold Shift to add one anyway."
-      }
+      },
+      "allGames": "All Storypath Ultra games"
     },
     "Sheet": {
       "character": "Storypath Ultra character sheet",
@@ -512,7 +513,7 @@
       "untitled": "Imported",
       "packItems": "Items",
       "packActors": "Antagonists",
-      "byType": "Sort into a folder for each type (Paths, Edges, Weapons, Antagonists…)",
+      "byType": "Sort into folders by type (Paths, Tricks, Antagonists…) and by how the book groups them (Arts, Pillars, kinds of Trick, parts of the bestiary)",
       "makingFolders": "Making the folders…",
       "folders": {
         "path": "Paths",
@@ -535,7 +536,9 @@
         "antagonist": "Antagonists",
         "character": "Characters",
         "settlement": "Settlements"
-      }
+      },
+      "moving": "Moving entries imported before into their folders: {n} of {of}…",
+      "moved": "Moved {n} entries imported before into their new folders."
     },
     "Cooldown": {
       "dynamic": "Dynamic",
@@ -680,7 +683,7 @@
       "castHint": "Channel: roll its dice pool",
       "noPool": "This Sorcery names no Skill or Attribute to roll. Fill in its dice pool.",
       "kaosLevel": "Kaos level",
-      "kaosNote": "A Complication on Sorcery here, or Enhancement for the Kaos Wisdom. Set it in the system settings.",
+      "kaosNote": "A Complication on Sorcery here, or Enhancement for the Kaos Wisdom. The Storyguide sets it with the Kaos button in the Token controls on the left.",
       "kaosHint": "0 to 3. Added as a Complication, or as Enhancement for a Sorcery of the Kaos Wisdom.",
       "sorceryFailed": "The Sorcery fails: the caster takes 1 damage with the Kaos Touched tag.",
       "retaliation": "Kaotic Retaliation: {severity}.",
@@ -773,7 +776,7 @@
       "custom": "Or name one",
       "customHint": "A Trick that is not an item",
       "cost": "Hits",
-      "costHint": "The Trick's own cost",
+      "costHint": "Hits for a Trick named by hand",
       "hits": "{n} hit(s)",
       "open": "Open the Trick",
       "worldTricks": "Tricks in this world",
@@ -787,7 +790,15 @@
       "req": {
         "summoned": "A summoned",
         "has": "Having"
-      }
+      },
+      "costChosen": "Cost chosen when bought",
+      "ownTricks": "{name}’s own Tricks",
+      "costVariable": "This Trick’s cost is chosen when it is bought: {min} to {max} hit(s). It starts at the least; raise it if you want more.",
+      "costFixed": "This Trick costs what the book says; the hits are set for you.",
+      "costPick": "Pick a Trick and its cost is filled in.",
+      "search": "Search Tricks by name, list or source",
+      "source": "Where the Trick comes from",
+      "allSources": "Every source"
     },
     "Line": {
       "draft": "Read from a draft manuscript. Rules and page numbers can change before the book is printed.",
@@ -918,6 +929,79 @@
       "wieldHint": "Wield this sceptre",
       "crownsTitle": "Crowns",
       "crownsHint": "Each has a Mastery, a passive benefit, an Edict and Tricks"
+    },
+    "Kaos": {
+      "title": "Kaos level: The World Below",
+      "tool": "Kaos level (The World Below): {level}",
+      "hint": "The Kaos level of the area the party is in. It is a Complication on every Sorcery, or Enhancement for a Sorcery of the Kaos Wisdom, and is offered as the starting value whenever one is channelled.",
+      "level": {
+        "0": "Surface: no Complication",
+        "1": "Silt or Bedding: Minor",
+        "2": "Crust or Mantle: Moderate",
+        "3": "Abyssal Plain or the Well: Major"
+      },
+      "roll": "Roll it: 6 dice, the hits are the level",
+      "rolled": "Kaos level rolled: {hits} hits, so the Kaos level is {level}."
+    },
+    "TrickType": {
+      "universal": "Universal Tricks",
+      "combat": "Combat Tricks",
+      "social": "Social Tricks",
+      "investigation": "Investigation Tricks",
+      "crafting": "Crafting Tricks",
+      "magic": "Magic and Supernatural Tricks",
+      "vehicle": "Vehicle, Chase and Space Tricks",
+      "largeScale": "Large-Scale Combat Tricks",
+      "wrestling": "Wrestling Moves",
+      "granted": "Granted Tricks",
+      "other": "Other Tricks"
+    },
+    "TrickSection": {
+      "general": "General",
+      "teamwork": "Teamwork",
+      "universalCombat": "Universal Combat",
+      "defense": "Defense",
+      "closeCombat": "Close Combat",
+      "ranged": "Ranged Combat",
+      "weaponTag": "Weapon Tags",
+      "maneuver": "Maneuvers",
+      "movement": "Movement",
+      "influence": "Influence",
+      "integrity": "Integrity"
+    },
+    "Browser": {
+      "title": "Compendium Browser",
+      "button": "Compendium Browser",
+      "search": "Search by name",
+      "searchText": "Search the text too",
+      "kind": "Look in",
+      "items": "Items",
+      "antagonists": "Antagonists",
+      "type": "Type",
+      "anyType": "Every type",
+      "pack": "Compendium",
+      "anyPack": "Every compendium",
+      "folder": "Folder",
+      "anyFolder": "Every folder",
+      "trickType": "Kind of Trick",
+      "anyTrick": "Every kind",
+      "role": "Tier",
+      "anyRole": "Every tier",
+      "sortBy": "Sort by",
+      "sort": {
+        "name": "Name",
+        "type": "Type",
+        "pack": "Compendium",
+        "folder": "Folder"
+      },
+      "reset": "Clear the filters",
+      "reload": "Read again",
+      "reloadHint": "Read the compendiums again, after something was imported or changed.",
+      "count": "{n} of {of}",
+      "dragHint": "Click to open; drag onto a sheet, the sidebar or the scene.",
+      "openHint": "Open",
+      "more": "Show more",
+      "none": "There is nothing of this kind in the compendiums you can see."
     }
   }
 }
