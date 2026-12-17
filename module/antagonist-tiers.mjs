@@ -159,3 +159,27 @@ export function rulesetOf(...texts) {
   if ( /storypath|core|tasty bit/.test(s) ) return "core";
   return "";
 }
+
+/**
+ * Read Enhancements written as text into a list: "+2 to Close Combat", "+1 (Stealth), +2 (Fight)",
+ * "Close Combat +2; Stealth +1". A bare "+3" is one Enhancement for every action.
+ * @returns {{value: number, actions: string}[]}
+ */
+export function parseEnhancements(text) {
+  const out = [];
+  for ( const raw of String(text ?? "").split(/[;\n]|,(?![^()]*\))/) ) {
+    const part = raw.trim();
+    if ( !part ) continue;
+    const m = part.match(/^\+?\s*(\d+)\s*(?:to|on|for|with|in)?\s*(.*)$/i) ?? part.match(/^(.*?)\s*\+\s*(\d+)\s*$/);
+    // A piece with no number goes with the one before it: "+1 to Hunt, Stealth".
+    if ( !m ) { if ( out.length ) out.at(-1).actions = [out.at(-1).actions, part].filter(Boolean).join(", "); continue; }
+    const [value, actions] = /^\+?\s*\d/.test(part) ? [Number(m[1]), m[2]] : [Number(m[2]), m[1]];
+    out.push({ value, actions: actions.replace(/^\(|\)$/g, "").replace(/^(all )?actions?$/i, "").trim() });
+  }
+  return out;
+}
+
+/** Write a list of Enhancements back as one line: "+2 Close Combat; +1 Stealth". */
+export function enhancementText(list = []) {
+  return list.filter(e => e.value > 0).map(e => `+${e.value}${e.actions ? ` ${e.actions}` : ""}`).join("; ");
+}

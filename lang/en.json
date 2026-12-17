@@ -1029,7 +1029,7 @@
         "initiative": "Initiative"
       },
       "outside": "Outside this tier's range in the book. Allowed, but worth a second look.",
-      "enhancementGuide": "Template: +{n} Enhancement in all, never more than +3 to one action",
+      "enhancementGuide": "template +{n} in all; at most +3 on one action",
       "suggested": "suggested",
       "usesHint": "Uses each scene. ∞ means it can be used freely.",
       "remove": "Remove",
@@ -1040,15 +1040,12 @@
       "create": "Create antagonist",
       "startFrom": "Start from",
       "startNew": "A new antagonist",
-      "npcSearch": "Search Storyguide characters…",
-      "pickHint": "Load this character to scale or change it",
-      "noNpcs": "No antagonists in the world or the compendiums yet.",
       "addTitle": "Qualities, powers and spells",
       "libSearch": "Search by name or suite…",
       "anyKind": "Every kind",
       "anyRuleset": "Every ruleset",
       "shown": "{n} shown",
-      "dropHint": "You can also drag one in from a sheet, the sidebar or the Compendium Browser.",
+      "dropHint": "You can also drag one in from a sheet, the sidebar or the Compendium Browser, or drag one from this list onto the antagonist.",
       "add": "Add to this antagonist",
       "noLibrary": "No Qualities, powers or spells in the world or the compendiums yet.",
       "already": "{name} is already on this antagonist. To give a power more uses, use its + button.",
@@ -1064,7 +1061,27 @@
         "sw": "Powers",
         "jadestorm": "Moves",
         "mk": "Dire Powers"
-      }
+      },
+      "dropActor": "Drag an antagonist here, from the Actors sidebar, a compendium or the Compendium Browser, to scale it or change it. Or start a new one from its tier's template.",
+      "enhancements": "Enhancements",
+      "enhancementActions": "For which actions? (blank: any)",
+      "addEnhancement": "Add an Enhancement",
+      "noEnhancements": "No Enhancements.",
+      "enhancementMax": "More than +3 on one action is past what a roll can take.",
+      "enhancementFor": "+{n} for {actions}",
+      "rename": "Rename it on this antagonist",
+      "pickImage": "Choose the picture",
+      "token": "The token's picture",
+      "browse": "Choose picture",
+      "noTokenizer": "That token-making module is not active in this world.",
+      "sortBy": "Sort by",
+      "sort": {
+        "category": "Book group",
+        "name": "Name"
+      },
+      "category": "Book group",
+      "anyCategory": "Every book group",
+      "otherSource": "Other"
     }
   }
 }

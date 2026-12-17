@@ -130,7 +130,10 @@ export class AntagonistData extends foundry.abstract.TypeDataModel {
       soul: text(),
       initiativePool: new f.NumberField({ required: true, nullable: true, integer: true, initial: null, min: 0 }),
       pools: new f.SchemaField({ primary: pool(6), secondary: pool(4), desperation: pool(3) }),
+      // As printed ("+2 to Close Combat"); kept as the summary of the list below.
       enhancement: text(),
+      // Each Enhancement and the actions it is for, offered in the roll window when the antagonist rolls.
+      enhancements: new f.ArrayField(new f.SchemaField({ value: int(1, 0), actions: text() })),
       defense: new f.SchemaField({ value: int(1, 0) }),
       integrity: new f.SchemaField({ value: int(1, 0) }),
       injuries: new f.SchemaField({ value: int(0, 0), max: int(4, 1) }),

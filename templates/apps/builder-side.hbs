@@ -1,39 +1,41 @@
 <aside class="spu-ab-side">
   <section class="spu-ab-start">
     <h3 class="spu-title">{{localize "SPU.Builder.startFrom"}}</h3>
-    <div class="spu-ab-start-row">
+    <div class="spu-ab-dropzone">
+      <i class="fa-solid fa-arrow-down-to-bracket" inert></i>
+      <p>{{localize "SPU.Builder.dropActor"}}</p>
       <button type="button" data-action="startNew"><i class="fa-solid fa-file" inert></i> {{localize "SPU.Builder.startNew"}}</button>
-      <input type="search" class="spu-ab-npc-search" value="{{filters.npc}}" placeholder="{{localize 'SPU.Builder.npcSearch'}}" aria-label="{{localize 'SPU.Builder.npcSearch'}}" autocomplete="off">
     </div>
-    <ol class="spu-ab-npcs">
-      {{#each npcs}}
-      <li data-uuid="{{uuid}}" data-search="{{search}}" data-action="pickSource" data-tooltip="{{localize 'SPU.Builder.pickHint'}}">
-        <img src="{{img}}" alt="" loading="lazy">
-        <span class="name">{{name}}</span>
-        <span class="meta">{{tier}} · {{gameLabel}} · {{where}}</span>
-      </li>
-      {{else}}<li class="empty">{{localize "SPU.Builder.noNpcs"}}</li>
-      {{/each}}
-    </ol>
   </section>
   <section class="spu-ab-add">
     <h3 class="spu-title">{{localize "SPU.Builder.addTitle"}}</h3>
     <div class="spu-ab-lib-filters">
       <input type="search" class="spu-ab-lib-search" value="{{filters.lib}}" placeholder="{{localize 'SPU.Builder.libSearch'}}" aria-label="{{localize 'SPU.Builder.libSearch'}}" autocomplete="off">
-      <select class="spu-ab-lib-type" aria-label="{{localize 'SPU.Browser.type'}}"><option value="">{{localize "SPU.Builder.anyKind"}}</option>{{#each types}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
-      <select class="spu-ab-lib-ruleset" aria-label="{{localize 'SPU.Builder.ruleset'}}"><option value="">{{localize "SPU.Builder.anyRuleset"}}</option>{{#each rulesets}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      <select data-filter="sort" aria-label="{{localize 'SPU.Builder.sortBy'}}">{{#each sorts}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </div>
+    <div class="spu-ab-lib-filters">
+      <select data-filter="type" aria-label="{{localize 'SPU.Browser.type'}}"><option value="">{{localize "SPU.Builder.anyKind"}}</option>{{#each types}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      <select data-filter="ruleset" aria-label="{{localize 'SPU.Builder.ruleset'}}"><option value="">{{localize "SPU.Builder.anyRuleset"}}</option>{{#each rulesets}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      <select data-filter="category" aria-label="{{localize 'SPU.Builder.category'}}"><option value="">{{localize "SPU.Builder.anyCategory"}}</option>{{#each library.categories}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
     </div>
     <p class="hint"><span class="spu-ab-library-count"></span> · {{localize "SPU.Builder.dropHint"}}</p>
-    <ol class="spu-ab-library">
-      {{#each library}}
-      <li data-uuid="{{uuid}}" data-type="{{type}}" data-ruleset="{{ruleset}}" data-search="{{search}}" data-tooltip="{{hint}}" data-tooltip-direction="LEFT">
-        <img src="{{img}}" alt="" loading="lazy">
-        <span class="name">{{name}}</span>
-        <span class="meta">{{typeLabel}}{{#if suite}} · {{suite}}{{/if}}{{#if rulesetLabel}} · {{rulesetLabel}}{{/if}} · {{where}}</span>
-        <button type="button" data-action="addItem" aria-label="{{localize 'SPU.Builder.add'}}" data-tooltip="{{localize 'SPU.Builder.add'}}"><i class="fa-solid fa-plus" inert></i></button>
-      </li>
-      {{else}}<li class="empty">{{localize "SPU.Builder.noLibrary"}}</li>
+    <div class="spu-ab-library">
+      {{#each library.groups}}
+      <details class="spu-ab-group" {{#unless label}}open{{/unless}}>
+        {{#if label}}<summary>{{label}} <span class="n">{{items.length}}</span></summary>{{else}}<summary class="hidden"></summary>{{/if}}
+        <ol>
+          {{#each items}}
+          <li data-uuid="{{uuid}}" data-search="{{search}}" draggable="true" data-tooltip="{{hint}}" data-tooltip-direction="LEFT">
+            <img src="{{img}}" alt="" loading="lazy">
+            <span class="name">{{name}}</span>
+            <span class="meta">{{typeLabel}}{{#if category}} · {{category}}{{/if}}{{#if rulesetLabel}} · {{rulesetLabel}}{{/if}} · {{where}}</span>
+            <button type="button" data-action="addItem" aria-label="{{localize 'SPU.Builder.add'}}" data-tooltip="{{localize 'SPU.Builder.add'}}"><i class="fa-solid fa-plus" inert></i></button>
+          </li>
+          {{/each}}
+        </ol>
+      </details>
+      {{else}}<p class="empty">{{localize "SPU.Builder.noLibrary"}}</p>
       {{/each}}
-    </ol>
+    </div>
   </section>
 </aside>

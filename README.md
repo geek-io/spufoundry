@@ -17,6 +17,27 @@ All my work is always free, but a little bit of help is always appreciated!
 - **[Game-icons.net](https://game-icons.net/)** icons by Lorc and Delapouite, under the Creative Commons Attribution 3.0 license (`LICENSES/CC-BY-3.0.txt`). Each icon and its author is listed in [assets/icons/ATTRIBUTION.md](assets/icons/ATTRIBUTION.md).
 - **[PDF.js](https://mozilla.github.io/pdf.js/)** 6.4.299 by Mozilla, under the Apache License 2.0 (`LICENSES/Apache-2.0-PDFjs.txt`). It is the unchanged release build, in `vendor/pdfjs`, and reads PDFs for the importer.
 
+# v 0.1.24
+
+**Antagonist Builder improvements.**
+
+- **Book groups for Qualities, Spells and Powers**
+  - The builder's list now sorts Qualities, Spells and Powers into the groups their books use, for example *Dread Powers* in Curseborne and *Antitheses* in The World Below. They show as folding groups under *Ruleset › Kind › Group*.
+  - New filters for kind, ruleset and book group, plus a *Sort by* choice: *Book group* or *Name*.
+  - You can drag a row from the list straight onto the antagonist.
+- **Multiple Enhancements**
+  - An antagonist can have as many Enhancements as you like. Each one has a value and the actions it applies to, for example *+2 Close Combat* or *+1 Stealth, Intimidation*. Leave the actions blank for an Enhancement that applies to any action.
+  - The builder shows the total against the tier's template and marks any Enhancement above +3.
+  - An antagonist's roll dialog offers each Enhancement by name, with the actions it covers.
+  - Antagonists made before this version keep their Enhancement text, and the builder splits it into separate entries.
+- **Drag an antagonist in to load it**
+  - The long list of every antagonist is gone. To scale or change one, drag it into the builder from the Actors sidebar, a compendium or the Compendium Browser. *A new antagonist* still starts from the tier's template.
+- **Rename Qualities, Powers and Spells**
+  - Every Quality, Power and Spell on the antagonist has an editable name. Saving in place also renames the items on the actor.
+- **Pictures**
+  - Click the portrait, or press *Choose picture*, to pick one with Foundry's file browser. The token follows the portrait unless the token already has its own picture.
+  - If **Tokenizer** or **Tokenizer 2** is active, a button opens it to make the portrait and token. The results, and Tokenizer 2's token settings, are saved with the antagonist.
+
 # v 0.1.23
 
 **The Antagonist Builder.**
