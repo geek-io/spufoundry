@@ -15,6 +15,8 @@ import { parseSteamWars, looksLike as looksLikeSteamWars } from "./books/steamwa
 import { parseJadestorm, looksLike as looksLikeJadestorm } from "./books/jadestorm.mjs";
 import { parseMonsterKingdoms, looksLike as looksLikeMonsterKingdoms } from "./books/monsterkingdoms.mjs";
 import { parseAny } from "./books/any.mjs";
+import { readCharacterSheets, hasSheets } from "./books/characters.mjs";
+import { readLines } from "./books/common.mjs";
 import { fileEntries as fileFolders } from "./folders.mjs";
 
 export const ITEM_TYPES = ["path", "edge", "power", "trick", "equipment", "quality", "statusEffect", "areaEffect", "tag", "rule", "technique", "spell"];
@@ -583,16 +585,17 @@ export function parseJSON(text) {
   let data;
   try { data = JSON.parse(text); }
   catch (err) { return { entries: [], warnings: [`This is not valid JSON: ${err.message}`] }; }
-  const list = Array.isArray(data) ? data : [...(data.items ?? []), ...(data.actors ?? []), ...(data.entries ?? [])];
+  const list = Array.isArray(data) ? data : [...(data.items ?? []), ...(data.actors ?? []), ...(data.entries ?? []), ...(data.pages ?? []).map(p => ({ ...p, type: "page" }))];
   if ( !Array.isArray(data) && !list.length && data.name ) list.push(data);
   const entries = [];
   for ( const d of list ) {
     if ( !d || typeof d !== "object" || !d.name ) { warnings.push("Skipped an entry without a name."); continue; }
     const system = { ...(d.system ?? {}) };
-    if ( d.type === "antagonist" ) {
+    if ( (d.type === "antagonist") || (d.type === "character") ) {
       const items = (d.items ?? []).filter(i => i?.name && ITEM_TYPES.includes(i.type)).map(i => ({ type: i.type, name: i.name, img: i.img, system: { ...(i.system ?? {}) } }));
-      entries.push({ kind: "antagonist", name: d.name, img: d.img, page: d.page ?? "", system, items, hasSource: Boolean(system.source), ...folderOf(d) });
+      entries.push({ kind: d.type, name: d.name, img: d.img, page: d.page ?? "", system, items, hasSource: Boolean(system.source), ...folderOf(d) });
     }
+    else if ( d.type === "page" ) entries.push({ kind: "page", name: d.name, page: d.page ?? "", system: { description: String(d.text ?? d.system?.description ?? "") }, folder: folderOf(d).folder ?? [] });
     else if ( ITEM_TYPES.includes(d.type) ) entries.push({ kind: "item", type: d.type, name: d.name, img: d.img, page: d.page ?? "", system, hasSource: Boolean(system.source), ...folderOf(d) });
     else warnings.push(`Skipped "${d.name}": type "${d.type}" is not one this system has.`);
   }
@@ -619,7 +622,21 @@ const BOOK_READERS = [
 ];
 
 /** How much a reader found, leaving out Tricks (read the same way by every reader) and sections kept as Rules. */
-const yieldOf = result => (result.entries ?? []).filter(e => (e.kind === "antagonist") || ((e.type !== "trick") && (e.type !== "rule"))).length;
+const yieldOf = result => (result.entries ?? []).filter(e => (e.kind === "antagonist") || (e.kind === "character") || ((e.kind === "item") && (e.type !== "trick") && (e.type !== "rule"))).length;
+
+/**
+ * A rulebook's own reader knows its chapters, not the worked example of a character printed in one of them. Read
+ * those sheets too, and drop whatever the reader made of the same title.
+ */
+function withCharacters(result, text, game) {
+  if ( !hasSheets(text) || result.entries.some(e => e.kind === "character") ) return result;
+  const sheets = readCharacterSheets(readLines(text), { game: game ?? "core" });
+  if ( !sheets.length ) return result;
+  const names = new Set(sheets.map(c => c.name.toLowerCase()));
+  result.entries = [...sheets, ...result.entries.filter(e => !((e.kind === "item") && ((e.type === "path") || (e.type === "rule")) && names.has(e.name.toLowerCase().replace(/,.*$/, ""))))];
+  result.warnings.push(`${sheets.length} character sheet${sheets.length > 1 ? "s were" : " was"} read as player characters: ${sheets.map(c => c.name).join(", ")}.`);
+  return result;
+}
 
 /**
  * Parse pasted text in the chosen mode.
@@ -654,12 +671,12 @@ function readText(text, options = {}) {
     return fileEntries(result, text, "any");
   };
   const reader = BOOK_READERS.find(([key]) => key === layout);
-  if ( reader ) return { ...fileEntries(reader[2](text, options), text, layout), layout };
+  if ( reader ) return { ...fileEntries(withCharacters(reader[2](text, options), text, layout), text, layout), layout };
   if ( layout === "any" ) return any();
   if ( layout === "auto" ) {
     const known = BOOK_READERS.find(([key]) => key === game);
     if ( known ) {
-      const own = known[2](text, options);
+      const own = withCharacters(known[2](text, options), text, known[0]);
       // Typed or pasted text has no pages for that reader to go by: when it finds nothing, read it plainly below.
       if ( !fromPDF && own.entries.length ) return { ...fileEntries(own, text, known[0]), layout: known[0] };
       // Is this the book that reader was written for? It is when the reader finds about as much as reading by

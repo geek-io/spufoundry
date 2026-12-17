@@ -448,7 +448,7 @@
       "tricks": "Make a separate Trick from each line like “Name (2 hits): …”",
       "destLegend": "Where they go",
       "itemDest": "Items",
-      "actorDest": "Antagonists",
+      "actorDest": "Characters and antagonists",
       "dest": {
         "book": "World: a folder named after the book",
         "root": "World: no folder",
@@ -513,7 +513,7 @@
       },
       "untitled": "Imported",
       "packItems": "Items",
-      "packActors": "Antagonists",
+      "packActors": "Actors",
       "byType": "Sort into folders by type (Paths, Tricks, Antagonists…) and by how the book groups them (Arts, Pillars, kinds of Trick, parts of the bestiary)",
       "makingFolders": "Making the folders…",
       "folders": {
@@ -536,12 +536,18 @@
         "spell": "Spells",
         "antagonist": "Antagonists",
         "character": "Characters",
-        "settlement": "Settlements"
+        "settlement": "Settlements",
+        "page": "Journal"
       },
       "moving": "Moving entries imported before into their folders: {n} of {of}…",
       "moved": "Moved {n} entries imported before into their new folders.",
-      "sections": "Keep every other titled section as a Rule (lore, advice, story hooks), filed under its chapter",
-      "layoutHint": "A rulebook the importer knows is read chapter by chapter. Any other book (a supplement, a Player’s Guide, a collection of antagonists) is read by shape: every stat block, Path, spell, power, Quality, Edge, tag, effect and Trick it can recognise, wherever it stands. Check the list, fix names and types, and untick what you do not want."
+      "sections": "Keep the rest of the book as a journal: every other titled section becomes a page of one journal named after the book",
+      "layoutHint": "A rulebook the importer knows is read chapter by chapter. Any other book (a supplement, a Player’s Guide, an Ashcan, a collection of antagonists) is read by shape: every character sheet, stat block, Path, spell, power, Quality, Edge, tag, effect and Trick it can recognise, wherever it stands. Text that is none of these goes into one journal, a page for each section. In the list, give any entry another type to move it between the journal and the items.",
+      "journalDest": "Journal (the rest of the book)",
+      "packActorsOld": "Antagonists",
+      "packJournal": "Journal",
+      "pageType": "Journal page",
+      "makingJournal": "Writing the journal…"
     },
     "Cooldown": {
       "dynamic": "Dynamic",

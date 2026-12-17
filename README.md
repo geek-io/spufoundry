@@ -17,6 +17,28 @@ All my work is always free, but a little bit of help is always appreciated!
 - **[Game-icons.net](https://game-icons.net/)** icons by Lorc and Delapouite, under the Creative Commons Attribution 3.0 license (`LICENSES/CC-BY-3.0.txt`). Each icon and its author is listed in [assets/icons/ATTRIBUTION.md](assets/icons/ATTRIBUTION.md).
 - **[PDF.js](https://mozilla.github.io/pdf.js/)** 6.4.299 by Mozilla, under the Apache License 2.0 (`LICENSES/Apache-2.0-PDFjs.txt`). It is the unchanged release build, in `vendor/pdfjs`, and reads PDFs for the importer.
 
+# v 0.1.26
+
+**The importer reads character sheets, and keeps loose text in one journal.**
+
+- **Character sheets**
+  - A character sheet printed as text (Concept, the Path lines, Skills, Attributes, Contacts, Aspirations, Bonds, Equipment) is imported as a **player character**, not as a Path or a Rule.
+  - The character gets its Attributes and Skills, Aspirations, Momentum Generators, contacts (with their Path, rating and tags) and bonds.
+  - Its Paths, Edges or Perks, Theses and Syntheses, spells and Sorceries, techniques, powers and equipment become items on the sheet. Path Skills are taken from the marks beside each Skill. Items take their rules text from the same import, the world or a compendium when one of that name is found.
+  - The short form with numbers in place of dots is read the same way, and so is a draft that sets each line of the sheet as a title.
+  - The write-up above the sheet goes into the biography. Lines the sheet has no field for (*Grace: 2*) go into the notes.
+  - This works in every reader: the Ashcans' ready-made characters, and the worked examples in the Core Manual and the Jadestorm draft.
+  - Characters are filed in a *Characters* folder beside *Antagonists*. The compendium the importer makes for a book's actors is now named *Actors*; one made earlier as *Antagonists* is still used.
+- **One journal instead of loose Rules**
+  - Text that is no item, character or antagonist is no longer made into Rule items. It goes into **one journal named after the book**, a page for each titled section, in the book's order. A chapter from the contents page gets a title page, with its sections one level below it.
+  - The journal has its own destination (a new compendium, a world folder, or an existing one). Importing the book again adds only the pages that are missing.
+  - In the preview, giving an entry another type moves it between the journal and the items: a page can be made a Quality, an item sent to the journal.
+  - The rulebooks the importer knows still make their own Rule items where the book has rules that are items.
+- **More found by shape**
+  - A title that a character sheet lists by name (a Path, a spell, a Thesis) is read as what the sheet says it is.
+  - At the Gates: a title with a *Cooldown* line is a spell, under the Pillar and Block whose titles stand above it; a title under *The Art of …* is a technique of that Art.
+  - The World Below: a name in capitals with its rating in dots is a title even in ordinary type, and under *Thesis*, *Synthesis* or *Sorcery* it is that.
+
 # v 0.1.25
 
 **The importer reads any Storypath book, not only the rulebooks it knows.**
