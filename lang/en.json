@@ -501,7 +501,8 @@
       "layoutLabel": "Book layout",
       "layout": {
         "auto": "Recognise the book",
-        "generic": "Any book: read by headings",
+        "any": "Any Storypath book: read everything by its shape",
+        "generic": "Plain text: read by headings",
         "core": "Storypath Ultra Core Manual",
         "atg": "At the Gates core rulebook",
         "curseborne": "Curseborne core rulebook",
@@ -538,7 +539,9 @@
         "settlement": "Settlements"
       },
       "moving": "Moving entries imported before into their folders: {n} of {of}…",
-      "moved": "Moved {n} entries imported before into their new folders."
+      "moved": "Moved {n} entries imported before into their new folders.",
+      "sections": "Keep every other titled section as a Rule (lore, advice, story hooks), filed under its chapter",
+      "layoutHint": "A rulebook the importer knows is read chapter by chapter. Any other book (a supplement, a Player’s Guide, a collection of antagonists) is read by shape: every stat block, Path, spell, power, Quality, Edge, tag, effect and Trick it can recognise, wherever it stands. Check the list, fix names and types, and untick what you do not want."
     },
     "Cooldown": {
       "dynamic": "Dynamic",

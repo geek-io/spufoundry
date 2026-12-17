@@ -46,7 +46,7 @@ export class SPUImporter extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   state = {
-    text: "", book: "", layout: "auto", kind: "auto", headings: "auto", tricks: true, byType: true,
+    text: "", book: "", layout: "auto", kind: "auto", headings: "auto", tricks: true, sections: true, byType: true,
     pages: "", offset: "auto", columns: "auto", Item: "newpack", Actor: "newpack"
   };
   /** The PDF last loaded, kept open so other pages can be read without loading the file again. */
@@ -268,9 +268,26 @@ export class SPUImporter extends HandlebarsApplicationMixin(ApplicationV2) {
   /** A book name from the file name, or the book's own title when the text is recognised. */
   #bookName(fileName) {
     const layout = this.state.layout;
-    const known = BOOKS.find(([key, looksLike]) => (layout === key) || ((layout === "auto") && looksLike(this.state.text)));
+    let known = BOOKS.find(([key]) => layout === key);
+    // Another book of a game the importer knows (a Player's Guide, a collection of antagonists) is not that
+    // game's rulebook: only the book its reader was written for takes the rulebook's name.
+    if ( !known && (layout === "auto") ) {
+      const guess = BOOKS.find(([, looksLike]) => looksLike(this.state.text));
+      if ( guess && (parseText(this.state.text, this.#options()).layout === guess[0]) ) known = guess;
+    }
     if ( known ) return known[2];
-    return fileName.replace(/\.[^.]+$/, "").replace(/[_]+/g, " ").replace(/\s+/g, " ").trim();
+    return fileName.replace(/\.[^.]+$/, "").replace(/^[0-9a-f]{8}-(?=\D)/, "").replace(/([A-Za-z])_s(?=_|$)/g, "$1’s").replace(/[_]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  /** The reading options as the form has them. */
+  #options() {
+    const s = this.state;
+    const stats = /^\W*Primary Pool\s*:/im.test(s.text);
+    const antagonists = (s.kind === "antagonist") || ((s.kind === "auto") && stats);
+    return {
+      mode: antagonists ? "antagonist" : "", type: ITEM_TYPES.includes(s.kind) ? s.kind : "auto", forced: s.kind !== "auto",
+      headings: s.headings, tricks: s.tricks, sections: s.sections, book: s.book, layout: s.layout
+    };
   }
 
   /** @override */
@@ -288,13 +305,10 @@ export class SPUImporter extends HandlebarsApplicationMixin(ApplicationV2) {
     this.notes = [];
     try {
       const stats = /^\W*Primary Pool\s*:/im.test(s.text);
-      const antagonists = (s.kind === "antagonist") || ((s.kind === "auto") && stats);
-      const parsed = parseText(s.text, {
-        mode: antagonists ? "antagonist" : "", type: ITEM_TYPES.includes(s.kind) ? s.kind : "auto",
-        headings: s.headings, tricks: s.tricks, book: s.book, layout: s.layout
-      });
+      const parsed = parseText(s.text, this.#options());
       this.notes = [...parsed.warnings];
-      if ( (s.kind === "auto") && stats && !isJSON(s.text) ) this.notes.unshift(game.i18n.localize("SPU.Importer.autoStats"));
+      // Only the plain reader takes a text with stat blocks as nothing but antagonists.
+      if ( (s.kind === "auto") && stats && !isJSON(s.text) && !parsed.layout ) this.notes.unshift(game.i18n.localize("SPU.Importer.autoStats"));
       const rows = parsed.entries.map(makeRow);
       // Entries written with their own "# book:" line keep that book as their source.
       parsed.entries.forEach((e, i) => { if ( e.book && !rows[i].system.source ) rows[i].system.source = [e.book, e.page ? `p.${e.page}` : ""].filter(Boolean).join(", "); });

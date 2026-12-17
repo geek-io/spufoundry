@@ -17,6 +17,42 @@ All my work is always free, but a little bit of help is always appreciated!
 - **[Game-icons.net](https://game-icons.net/)** icons by Lorc and Delapouite, under the Creative Commons Attribution 3.0 license (`LICENSES/CC-BY-3.0.txt`). Each icon and its author is listed in [assets/icons/ATTRIBUTION.md](assets/icons/ATTRIBUTION.md).
 - **[PDF.js](https://mozilla.github.io/pdf.js/)** 6.4.299 by Mozilla, under the Apache License 2.0 (`LICENSES/Apache-2.0-PDFjs.txt`). It is the unchanged release build, in `vendor/pdfjs`, and reads PDFs for the importer.
 
+# v 0.1.25
+
+**The importer reads any Storypath book, not only the rulebooks it knows.**
+
+- **Why**
+  - The importer had a reader for each core rulebook, built on that book's page numbers. Fed another book of the same game (the *Curseborne Player's Guide*, the *Tasty Bit Omnibus*), it took the book for the rulebook, looked on the rulebook's pages, and found next to nothing: no antagonists, no Paths.
+- **Reading by shape**
+  - A new reader takes everything it can recognise by how it is printed, wherever it stands in the book:
+    - a stat block (Template, Drive, Primary Pool…) is an **antagonist**, with its Qualities and powers;
+    - a title above *Path Skills* is a **Path**; above *Cost* and *Attunements*, a **spell** or ritual (with its Advances); above *Type*, a **power**;
+    - a title rated in dots is an **Edge**, or an **Heirloom** under Gear, Relics or Artifacts;
+    - a title a stat block lists among its Qualities or powers is that **Quality** or **power**;
+    - *Resolution* marks a **status effect**, *(Minor to Major)* an **area effect**, a list under a *Tags* title its **tags**, *Cost: 2 hits* a **maneuver**;
+    - every *Name (2 hits): …* line is a **Trick**, and every row of an equipment table a piece of **equipment**.
+  - With the layout on *Recognise the book*, a rulebook the importer knows is still read by its own reader. Any other book is read by shape, and a note in the preview says so. *Any Storypath book: read everything by its shape* in the layout list forces it.
+- **Names the book prints as pictures**
+  - A chapter whose title is artwork takes its name from the contents page (*The Doppelganger*, *Harrowed*, *Nexus*…).
+  - A Family's Path headed only *Path* is named from its own text.
+  - A stat block with no name anywhere is still imported, as *Unnamed antagonist (p. N)*, for you to rename.
+- **Antagonists**
+  - A creature printed in steps (*Template: Fright/Terror*) becomes one antagonist per step.
+  - Each antagonist's Qualities and powers take the rules text printed nearest to it, since a chapter often words them for its own creature.
+  - A chapter about one creature goes into that creature's notes: its write-up, how to use it, its story hooks.
+  - A person the book writes up with *Escalations* but no numbers (London Myers, Charley, CJ Keene…) becomes an antagonist with the chapter creature's traits, and a note saying so.
+  - Antagonists are filed in a folder named after their chapter when it holds several.
+- **Nothing is dropped**
+  - Every other titled section is kept as a **Rule**, filed under its chapter. A new checkbox, *Keep every other titled section as a Rule*, turns this off.
+  - Something printed several times (a Quality repeated for each creature that has it) is kept once.
+- **Fixes found on the way**
+  - *Injuries: 10* on page 10 was taken for a page number and lost.
+  - *Jinx 4* was read as a power called "Jin" with four uses.
+  - *Enhancements: +1/+2 Lies* lost its words on all but the last step. This also corrects 19 Curseborne and one Monster Kingdoms antagonist from the rulebooks: import them again to pick it up.
+  - A stat block set in large type no longer loses the end of a list that wraps onto the next line.
+  - A book loaded from a file is named after the file unless it is one of the rulebooks the importer knows.
+  - Pasted text with no page numbers from a known game is read by the plain reader, where it used to give nothing.
+
 # v 0.1.24
 
 **Antagonist Builder improvements.**

@@ -20,13 +20,13 @@ export function headingName(raw) {
   if ( odd || !/[A-Z]/.test(letters) || (letters && (s.replace(/[^A-Z]/g, "").length >= letters.length * 0.6)) ) s = titleCase(s);
   // A word the small capitals left in lower case beside capitalised ones: "Spring dragons", "and entertainers".
   if ( /^[A-Z][a-z]/.test(s) ) {
-    s = s.replace(/\([^()]*\)|(?<![’'A-Za-z-])[a-z][a-z]{3,}(?![a-z]*[’'-])/g, (w, at) => ((w[0] === "(") || /^(with|from|into|over|upon|than|that|your|their|when|after|before|under|through|without|between|against)$/.test(w) ? w : w[0].toUpperCase() + w.slice(1)));
+    s = s.replace(/\([^()]*\)|(?<![’'A-Za-zÀ-ÿ-])[a-z][a-z]{3,}(?![a-z]*[’'-])/g, (w, at) => ((w[0] === "(") || /^(with|from|into|over|upon|than|that|your|their|when|after|before|under|through|without|between|against)$/.test(w) ? w : w[0].toUpperCase() + w.slice(1)));
   }
   return s.replace(/’S\b/g, "’s").replace(/'S\b/g, "'s");
 }
 
 /** Split the text into lines that know their page and whether they are headings. */
-export function readLines(text, { mend = true } = {}) {
+export function readLines(text, { mend = true, furniture = null } = {}) {
   const lines = [];
   let page = null;
   for ( const raw of text.replace(/\r/g, "").split("\n") ) {
@@ -49,7 +49,11 @@ export function readLines(text, { mend = true } = {}) {
       }
     }
     // Page furniture: "168 CHAPTER FOUR: ARTS AND MAGIC", "dAeMoNS 253".
-    if ( (page !== null) && (bare === String(page) || new RegExp(`^(${page}\\s+\\S.*|\\S.*\\s+${page})$`).test(bare)) && (bare.length < 60) && /^[\d\sA-Za-z’':&-]+$/.test(bare) ) continue;
+    if ( (page !== null) && (bare === String(page) || new RegExp(`^(${page}\\s+\\S.*|\\S.*\\s+${page})$`).test(bare)) && (bare.length < 60) && /^[\d\sA-Za-z’':&-]+$/.test(bare) && !STAT.test(bare) ) {
+      // The running title beside the page number names the chapter the page belongs to.
+      if ( furniture && (bare !== String(page)) ) furniture.set(page, bare.replace(new RegExp(`^${page}\\s+|\\s+${page}$`), ""));
+      continue;
+    }
     // A heading broken over two lines: "Craftsmen, Scholars, Merchants," + "and Entertainers".
     const before = lines.findLast(l => !l.blank);
     if ( heading && before?.heading && ((before === lines.at(-1)) || !lines.at(-1)?.text)
@@ -573,13 +577,16 @@ export function readStatBlocks(lines, warnings, { game = "core", skip } = {}) {
         ...named(stat.Qualitie ?? stat.Qualities).map(n => ({ type: "quality", name: n, system: { description: "" } })),
         // Powers with uses a scene: "Defensive Aura 2" (At the Gates), "Leap ×2" (The World Below, Curseborne).
         ...[["Art", "Antagonist Art"], ["Dread Power", "Dread Power"], ["Antithese", "Antithesis"], ["Power", "Antagonist Power"]].flatMap(([key, suite]) => named(stat[key]).map(n => {
-          const uses = Number(n.match(/[×x]\s*(\d+)(?:\s*\/\s*[×x]?\s*\d+)?\s*$/)?.[1] ?? n.match(/\s(\d+)\s*$/)?.[1] ?? 0);
-          const plainName = n.replace(/\s*[×x]\s*\d+(?:\s*\/\s*[×x]?\s*\d+)?\s*$/, "").replace(/\s+\d+\s*$/, "");
+          // "Leap ×2" and "Leap x2", but "Jinx 4" is Jinx with four uses.
+          const uses = Number(n.match(/(?:×|\sx)\s*(\d+)(?:\s*\/\s*[×x]?\s*\d+)?\s*$/)?.[1] ?? n.match(/\s(\d+)\s*$/)?.[1] ?? 0);
+          const plainName = n.replace(/\s*(?:×|\sx)\s*\d+(?:\s*\/\s*[×x]?\s*\d+)?\s*$/, "").replace(/\s+\d+\s*$/, "");
           return { type: "power", name: plainName, system: { suite, uses, description: "" } };
         })),
         ...splitList(stat.Magic ?? "").map(n => ({ type: "spell", name: n, system: { ...(game === "core" ? {} : { game }), description: "" } }))
       ];
       const entry = { kind: "antagonist", name: tier ? `${name} (${tier})` : name, page: lines[b.title].page ?? lines[b.start].page, system, items };
+      // Where it stands in the lines it was read from, for a caller that files the text around it (not kept in JSON).
+      Object.defineProperty(entry, "_at", { value: { title: b.title, start: b.start, end: b.end, base: name, tier }, enumerable: false });
       if ( !stat["Primary Pool"] && base ) {
         const own = new Set(items.map(i => `${i.type}:${i.name.replace(/\s*\(.*$/, "").toLowerCase()}`));
         entry.items = [...base.items.filter(i => !own.has(`${i.type}:${i.name.replace(/\s*\(.*$/, "").toLowerCase()}`)).map(foundry_clone), ...items];
@@ -615,6 +622,17 @@ function tierStat(stat, n, count) {
         return uses[n] ? `${m[1]} ×${uses[n]}` : null;
       }).filter(Boolean).join(", ");
       continue;
+    }
+    // "+1/+2 Lies", "+1/+2/+3 to destroy objects, +0/+1/+2 to instill fear": each part has its steps, then its words.
+    if ( /^Enhancements?$/.test(key) ) {
+      const parts = splitList(String(value)).map(part => part.match(/^((?:\+?\d+\s*\/\s*)+\+?\d+)(\s+[^/]*)?$/));
+      if ( parts.length && parts.every(m => m && (m[1].split("/").length === count)) && parts.some(m => m[2]) ) {
+        // A step at +0 has nothing to name: "+0/+1 Lies" is "+0" at the first step, "+1 Lies" at the second.
+        const each = parts.map(m => [m[1].split("/")[n].trim(), m[2] ?? ""]);
+        const real = each.filter(([v]) => !/^\+?0$/.test(v));
+        out[key] = real.length ? real.map(([v, words]) => `${v}${words}`).join(", ") : each[0][0];
+        continue;
+      }
     }
     // "0/1 (4)/3 (12)": each step has its own note.
     const each = String(value).split("/");
