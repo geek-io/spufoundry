@@ -1,0 +1,97 @@
+<section class="spu-ab-main">
+  <header class="spu-ab-head">
+    <img class="portrait" src="{{draft.img}}" alt="">
+    <div class="identity">
+      <input class="name" type="text" name="name" value="{{draft.name}}" placeholder="{{localize 'SPU.Sheet.name'}}">
+      <p class="spu-ab-origin">
+        {{#if origin}}{{#if origin.editable}}{{localize "SPU.Builder.editing"}}{{else}}{{localize "SPU.Builder.copying"}}{{/if}} <strong>{{origin.name}}</strong> · {{origin.where}}
+        {{else}}{{localize "SPU.Builder.newOne"}}{{/if}}
+      </p>
+    </div>
+  </header>
+
+  <div class="spu-ab-rules">
+    <label>{{localize "SPU.Builder.ruleset"}}
+      <select name="builderGame">{{#each games}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    <label>{{localize "SPU.Builder.tier"}}
+      <select name="builderTier">{{#each tiers}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    <label>{{localize "SPU.Builder.role"}}<input type="text" name="system.role" value="{{sys.role}}"></label>
+  </div>
+  <p class="hint spu-ab-template" data-tooltip="{{localize 'SPU.Builder.scaleHint'}}"><i class="fa-solid fa-scale-balanced" inert></i> {{tier.label}}: {{tierLine}}</p>
+
+  <h3 class="spu-title">{{localize "SPU.Section.pools"}}</h3>
+  <div class="spu-ab-pools">
+    {{#each pools}}
+    <div class="spu-ab-trait{{#if off}} off{{/if}}">
+      <span class="label">{{label}}</span>
+      <span class="stepper">
+        <button type="button" data-action="step" data-path="{{path}}" data-delta="-1" data-min="{{min}}" aria-label="−">−</button>
+        <input type="number" name="{{path}}" value="{{value}}" min="{{min}}" step="1">
+        <button type="button" data-action="step" data-path="{{path}}" data-delta="1" aria-label="+">+</button>
+      </span>
+      <input type="text" class="actions" name="{{actionsPath}}" value="{{actions}}" placeholder="{{localize 'SPU.Pool.actions'}}">
+    </div>
+    {{/each}}
+  </div>
+
+  <h3 class="spu-title">{{localize "SPU.Builder.traits"}}</h3>
+  <div class="spu-ab-traits">
+    {{#each traits}}
+    <div class="spu-ab-trait{{#if off}} off{{/if}}" {{#if off}}data-tooltip="{{localize 'SPU.Builder.outside'}}"{{/if}}>
+      <span class="label">{{label}}</span>
+      <span class="stepper">
+        <button type="button" data-action="step" data-path="{{path}}" data-delta="-1" data-min="{{min}}" aria-label="−">−</button>
+        <input type="number" name="{{path}}" value="{{value}}" min="{{min}}" step="1">
+        <button type="button" data-action="step" data-path="{{path}}" data-delta="1" aria-label="+">+</button>
+      </span>
+      {{#if range}}<span class="range">{{range}}</span>{{/if}}
+    </div>
+    {{/each}}
+    <div class="spu-ab-trait" data-tooltip="{{localize 'SPU.Stat.initiativePoolHint'}}">
+      <span class="label">{{localize "SPU.Stat.initiativePool"}}</span>
+      <span class="stepper">
+        <button type="button" data-action="step" data-path="system.initiativePool" data-delta="-1" data-min="0" aria-label="−">−</button>
+        <input type="number" name="system.initiativePool" value="{{initiative.value}}" placeholder="{{initiative.placeholder}}" min="0" step="1">
+        <button type="button" data-action="step" data-path="system.initiativePool" data-delta="1" aria-label="+">+</button>
+      </span>
+    </div>
+  </div>
+  <div class="spu-ab-text">
+    <label><span>{{localize "SPU.Roll.enhancement"}}</span><input type="text" name="system.enhancement" value="{{sys.enhancement}}" placeholder="{{enhancementGuide}}"><small class="hint">{{enhancementGuide}}</small></label>
+    <label><span>{{localize "SPU.Antagonist.drive"}}</span><input type="text" name="system.drive" value="{{sys.drive}}"></label>
+    <label><span>{{localize "SPU.Stat.extras"}}</span><input type="text" name="system.extras" value="{{sys.extras}}"></label>
+    {{#if isAtG}}<label><span>{{localize "SPU.AtG.soul"}}</span><input type="text" name="system.soul" value="{{sys.soul}}"></label>{{/if}}
+  </div>
+
+  {{#each groups}}
+  <h3 class="spu-title">{{label}}
+    <span class="spu-ab-count{{#if guide.off}} off{{/if}}">{{guide.n}}{{#if guide.range}} <small>({{localize "SPU.Builder.suggested"}} {{guide.range}})</small>{{/if}}</span>
+  </h3>
+  <ol class="spu-ab-items">
+    {{#each items}}
+    <li data-key="{{key}}" class="{{#if added}}added{{/if}}" data-tooltip="{{hint}}" data-tooltip-direction="LEFT">
+      <img src="{{img}}" alt="">
+      <span class="name">{{name}}</span>
+      {{#if detail}}<span class="detail">{{detail}}</span>{{/if}}
+      {{#if power}}
+      <span class="spu-ab-uses" data-tooltip="{{localize 'SPU.Builder.usesHint'}}">
+        <button type="button" data-action="uses" data-delta="-1" aria-label="−">−</button>
+        <span>{{#if uses}}×{{uses}}{{else}}∞{{/if}}</span>
+        <button type="button" data-action="uses" data-delta="1" aria-label="+">+</button>
+      </span>
+      {{/if}}
+      <a data-action="removeItem" data-tooltip="{{localize 'SPU.Builder.remove'}}"><i class="fa-solid fa-xmark" inert></i></a>
+    </li>
+    {{else}}<li class="empty">{{localize "SPU.Builder.noneYet"}}</li>
+    {{/each}}
+  </ol>
+  {{/each}}
+
+  <footer class="spu-ab-footer">
+    {{#if origin}}<button type="button" data-action="revert" {{#unless changed}}disabled{{/unless}}><i class="fa-solid fa-rotate-left" inert></i> {{localize "SPU.Builder.revert"}}</button>{{/if}}
+    {{#if origin.editable}}<button type="button" data-action="save" class="bright"><i class="fa-solid fa-floppy-disk" inert></i> {{localize "SPU.Builder.save"}}</button>{{/if}}
+    <button type="button" data-action="saveCopy" {{#unless origin.editable}}class="bright"{{/unless}}><i class="fa-solid fa-user-plus" inert></i> {{#if origin}}{{localize "SPU.Builder.saveCopy"}}{{else}}{{localize "SPU.Builder.create"}}{{/if}}</button>
+  </footer>
+</section>

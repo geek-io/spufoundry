@@ -17,6 +17,34 @@ All my work is always free, but a little bit of help is always appreciated!
 - **[Game-icons.net](https://game-icons.net/)** icons by Lorc and Delapouite, under the Creative Commons Attribution 3.0 license (`LICENSES/CC-BY-3.0.txt`). Each icon and its author is listed in [assets/icons/ATTRIBUTION.md](assets/icons/ATTRIBUTION.md).
 - **[PDF.js](https://mozilla.github.io/pdf.js/)** 6.4.299 by Mozilla, under the Apache License 2.0 (`LICENSES/Apache-2.0-PDFjs.txt`). It is the unchanged release build, in `vendor/pdfjs`, and reads PDFs for the importer.
 
+# v 0.1.23
+
+**The Antagonist Builder.**
+
+- **Antagonist Builder**
+  - A new *Antagonist Builder* button at the top of the Actors sidebar, for the Storyguide. Every antagonist's sheet also has *Scale in the Antagonist Builder* in its header menu.
+  - **Rulesets:** pick any of the Storypath Ultra games, and one of that game's tiers. Each game uses its own tier names:
+    - Core: Grunt, Professional, Villain, Nemesis
+    - At the Gates: Grunt, Adept, Elite, Archon
+    - Curseborne: Shiver, Fright, Terror, Nightmare
+    - The World Below: Pest, Blight, Scourge, Horror
+    - Steam Wars: Non-Combatant, Generalist, Specialist
+    - Jadestorm: Nascent, Risen, Worthy, Eternal
+    - Monster Kingdoms: Scum, Bastard, Tyrant, Beyond
+  - **A new antagonist** starts from its tier's template, as each book prints it.
+  - **An existing one:** pick any antagonist in the world or the compendiums (searchable), or drop one on the window.
+    - Choosing another tier scales it up or down: pools move by the difference between the two templates, and Defense, Integrity, injuries and armor keep their place in the new tier's range. A creature tougher than its template, such as one with natural armor, stays tougher.
+    - The tier's name follows too: *Arachniida (Blight)* becomes *Arachniida (Horror)*.
+    - Choosing another ruleset moves it to the same step on that game's tiers.
+  - **Traits:** change every trait with + and − buttons. Each shows its tier's range from the book and is marked when it falls outside. Pool actions, Enhancement, Drive, Extras and (in At the Gates) Echelon and Energy are there too.
+  - **Qualities, powers and spells** can be added from every game's compendiums and the world, searchable and filtered by kind and ruleset. You can also drop them on the window, or remove them.
+    - Each list shows how many the tier should have: Qualities, and the game's own name for powers (Arts, Dread Powers, Antitheses, Moves, Dire Powers).
+    - Give a power more uses each scene, or make it free to use (∞).
+  - **Nothing is saved until you choose:**
+    - an antagonist of the world can be saved in place or as a new one;
+    - one from a compendium is always copied into the world;
+    - *Undo changes* goes back to how it was loaded.
+
 # v 0.1.22
 
 **A Compendium Browser, compendiums sorted the way each book sorts them, and Tricks grouped by kind.**
