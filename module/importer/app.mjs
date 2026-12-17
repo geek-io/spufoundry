@@ -47,7 +47,7 @@ export class SPUImporter extends HandlebarsApplicationMixin(ApplicationV2) {
 
   state = {
     text: "", book: "", layout: "auto", kind: "auto", headings: "auto", tricks: true, sections: true, byType: true,
-    pages: "", offset: "auto", columns: "auto", Item: "newpack", Actor: "newpack"
+    pages: "", offset: "auto", columns: "auto", Item: "newpack", Actor: "newpack", JournalEntry: "newpack"
   };
   /** The PDF last loaded, kept open so other pages can be read without loading the file again. */
   #pdf = null;
@@ -60,17 +60,19 @@ export class SPUImporter extends HandlebarsApplicationMixin(ApplicationV2) {
   progress = "";
   #abort = null;
 
-  get destinations() { return { Item: this.state.Item, Actor: this.state.Actor }; }
+  get destinations() { return { Item: this.state.Item, Actor: this.state.Actor, JournalEntry: this.state.JournalEntry }; }
 
   async _prepareContext() {
     const s = this.state;
     const pick = (list, value) => list.map(([v, label]) => ({ value: v, label: game.i18n.localize(label), selected: v === value }));
     const typeChoices = ITEM_TYPES.map(t => [t, `TYPES.Item.${t}`]);
+    // A page can be made an item, and an item a page of the journal, by choosing another type.
+    const rowChoices = [...typeChoices, ["page", "SPU.Importer.pageType"]];
     const rows = this.rows?.map(r => ({
       ...r,
       actor: r.kind === "Actor",
-      types: pick(typeChoices, r.type),
-      typeLabel: game.i18n.localize(`TYPES.${r.kind}.${r.type}`),
+      types: pick(rowChoices, r.kind === "Page" ? "page" : r.type),
+      typeLabel: game.i18n.localize(r.kind === "Page" ? "SPU.Importer.pageType" : `TYPES.${r.kind}.${r.type}`),
       statusLabel: game.i18n.localize(`SPU.Importer.status.${r.errors.length ? "invalid" : r.status}`),
       statusClass: r.errors.length ? "invalid" : r.status,
       summary: this.#summary(r),
@@ -88,6 +90,7 @@ export class SPUImporter extends HandlebarsApplicationMixin(ApplicationV2) {
       columnModes: pick([["auto", "SPU.Importer.columns.auto"], ["single", "SPU.Importer.columns.single"], ["two", "SPU.Importer.columns.two"]], s.columns),
       itemDestinations: this.#grouped(destinationChoices("Item", s.Item)),
       actorDestinations: this.#grouped(destinationChoices("Actor", s.Actor)),
+      journalDestinations: this.#grouped(destinationChoices("JournalEntry", s.JournalEntry)),
       count: rows?.length ?? 0, ready,
       canCreate: !this.busy && (ready > 0),
       createLabel: game.i18n.format("SPU.Importer.create", { count: ready })
@@ -130,6 +133,12 @@ export class SPUImporter extends HandlebarsApplicationMixin(ApplicationV2) {
   /** The short line of facts shown beside a row. */
   #summary(row) {
     const s = row.system;
+    if ( row.kind === "Page" ) return "";
+    if ( row.type === "character" ) {
+      const a = s.attributes ?? {};
+      const arena = keys => keys.map(k => a[k]?.value ?? "?").join("");
+      return [s.concept, `${arena(["intellect", "cunning", "resolve"])}/${arena(["might", "dexterity", "stamina"])}/${arena(["presence", "manipulation", "composure"])}`, game.i18n.localize(`SPU.Game.${s.game}`)].filter(Boolean).join(" · ");
+    }
     if ( row.kind === "Actor" ) {
       const p = s.pools ?? {};
       return [`${p.primary?.value ?? "?"}/${p.secondary?.value ?? "?"}/${p.desperation?.value ?? "?"}`, `Def ${s.defense?.value ?? "?"}`, `Inj ${s.injuries?.max ?? "?"}`, s.role].filter(Boolean).join(" · ");
@@ -149,7 +158,7 @@ export class SPUImporter extends HandlebarsApplicationMixin(ApplicationV2) {
         // Other pages, columns or numbering of the PDF already loaded: read it again.
         if ( this.#pdf && ["pages", "columns", "offset"].includes(key) && !this.busy ) return this.#readPDF();
         // A new destination or book changes what counts as already imported.
-        if ( this.rows && ["Item", "Actor", "book"].includes(key) ) {
+        if ( this.rows && ["Item", "Actor", "JournalEntry", "book"].includes(key) ) {
           for ( const r of this.rows ) validateRow(r, this.state.book);
           await markExisting(this.rows, this.state.book, this.destinations);
           this.render();
@@ -165,7 +174,10 @@ export class SPUImporter extends HandlebarsApplicationMixin(ApplicationV2) {
         if ( prop === "include" ) row.include = el.checked;
         else if ( prop === "name" ) row.name = el.value;
         else if ( prop === "page" ) row.page = el.value.trim();
-        else if ( prop === "type" ) row.type = el.value;
+        else if ( (prop === "type") && (row.kind !== "Actor") ) {
+          if ( el.value === "page" ) { row.kind = "Page"; row.type = "text"; }
+          else { row.kind = "Item"; row.type = el.value; }
+        }
         validateRow(row, this.state.book);
         await markExisting(this.rows, this.state.book, this.destinations);
         this.render();

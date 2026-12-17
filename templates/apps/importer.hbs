@@ -37,6 +37,13 @@
           {{#each actorDestinations.groups}}<optgroup label="{{label}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}
         </select>
       </label>
+    
+      <label>{{localize "SPU.Importer.journalDest"}}
+        <select data-field="JournalEntry" {{disabled busy}}>
+          {{#each journalDestinations.plain}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          {{#each journalDestinations.groups}}<optgroup label="{{label}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}
+        </select>
+      </label>
     </div>
     <label class="checkbox"><input type="checkbox" data-field="byType" {{checked byType}} {{disabled busy}}> {{localize "SPU.Importer.byType"}}</label>
   </fieldset>

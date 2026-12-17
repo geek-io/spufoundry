@@ -9,18 +9,20 @@
  *   one rated in dots an Edge or an Heirloom, one with "Resolution:" a status effect, and so on;
  * - a title named in a stat block's Qualities or powers is that Quality or power;
  * - every "Name (2 hits): …" line is a Trick, and every equipment table row a piece of equipment;
- * - every other titled section is kept as a Rule, filed under its chapter, so nothing is lost.
+ * - a character sheet printed as text (Concept, Skills, Attributes…) is a player character;
+ * - every other titled section is a page of one journal for the book, so nothing is lost.
  * What it gets wrong is put right in the preview or afterwards; what it never read cannot be.
  */
 
 import { titleCase, splitList } from "../parse.mjs";
 import { SKILLS, skillKey, plain, headingName, readLines, html, readStatBlocks, label, described, titleLike, readEquipmentTables, bookTricks } from "./common.mjs";
+import { readCharacterSheets } from "./characters.mjs";
 
 const ADVANCES = "\u0000advances";
 const STAT_START = /^(Template|Drive|Primary Pool)\s*(\([^)]*\))?:/;
 const STAT_ANY = /^(Template|Drive|Primary Pool|Secondary Pool|Desperation Pool|Enhancements?|Defense|Integrity|Injury|Injuries|Armor|Initiative|Qualities|Arts|Dread Powers|Antitheses|Powers|Magic|Soul|Extras?)\s*(\([^)]*\))?:/;
 /** The lines an entry opens with. Set in large type they are still lines of the entry, never titles. */
-const FIELD = /^(Prerequisites?|Type|Cost|Attunements?|Entanglement|Injuries|Armor|Enhancement|Tags?|Range|Range\/Scope|Duration|Special|Skills|Path Skills|Path Attributes|Major Path Attributes|Minor Path Attributes|Secret Spells?|Concepts|Contacts|Resolution|Consequence|Keywords?|Wisdom|Style|Dice Pool|Readiness|Desperation|Note|Requirements?|Difficulty|Drive|Template):(\s|$)/;
+const FIELD = /^(Prerequisites?|Type|Cost|Cooldown|Attunements?|Entanglement|Injuries|Armor|Enhancement|Tags?|Range|Range\/Scope|Duration|Special|Skills|Path Skills|Path Attributes|Concept|Major Path Attributes|Minor Path Attributes|Secret Spells?|Concepts|Contacts|Resolution|Consequence|Keywords?|Wisdom|Style|Dice Pool|Readiness|Desperation|Note|Requirements?|Difficulty|Drive|Template):(\s|$)/;
 /** Titles that name a list or a box, never a creature or an entry of their own. */
 const GENERIC = /^(qualities|dread powers?(: .*)?|antagonist (powers?|arts?)|antitheses|actions|reactions|((new|example) )?((weapon|armor|armour|tool|gear|vehicle) )?tags?|story seeds?|story hook.*|plot hook.*|escalations?|relations|path|lineage path|special|using (a|an|the) .*|where to start|motifs|credits|introduction|(table of )?contents|tricks?|(new |example )?[\w’' -]* tricks|edges|[\w’' -]* edges|gear|relics|artifacts|heirlooms|(new |example )?(spells|rituals)|role paths)$/i;
 const TIERS = "Shiver|Fright|Terror|Nightmare|Shattered Space|Grunt|Adept|Elite|Archon|Sovereign|Pest|Blight|Scourge|Horror|Professional|Villain|Nemesis|Nascent|Risen|Worthy|Eternal|Scum|Bastard|Tyrant|Beyond";
@@ -98,6 +100,8 @@ function prepare(text) {
     if ( /^(Qualities|Dread Powers|Antagonist Powers|Powers|Arts|Antitheses):\s*(Actions|Reactions)$/i.test(plain(l.text)) ) { depth = 0; out.push({ ...l, heading: true, stat: false }); continue; }
     if ( l.stat && !l.heading ) { const t = plain(l.text); depth = (STAT_ANY.test(t) || /^Special:/.test(t)) ? count(t) : depth + count(t); out.push(l); continue; }
     if ( !(l.heading && out.findLast(x => !x.blank)?.stat) ) depth = 0;
+    // A name in capitals with its rating in dots ("ARMOR EXPERT (••)") is a title, whatever size it is set in.
+    if ( !l.heading && !l.stat && /^[A-Z0-9][A-Z0-9 ’'&,:\/-]{2,48}\s*\((?:[^()•]*;\s*)?•+(?:\s*(?:TO|to|-|–)\s*•+)?\)$/.test(plain(l.text)) ) { depth = 0; out.push({ ...l, heading: true }); continue; }
     if ( !l.heading || l.stat ) { out.push(l); continue; }
     const t = plain(l.text);
     // A stat block set in large type: the end of a list that wrapped ("Piercing, Transcendent)") is no title.
@@ -184,6 +188,15 @@ function groupOf(name) {
   if ( /^(actions|reactions)$/.test(n) ) return { kind: "power", keep: true };
   const tags = n.match(/^((new|example) )?(?:([\w’'-]+) )?(?:[\w’'-]+ )?tags?$/);
   if ( tags ) return { kind: "tag", tag: { weapon: "weapon", armor: "armor", armour: "armor", tool: "gear", gear: "gear", vehicle: "vehicle" }[tags[3]] ?? "other" };
+  // At the Gates: the techniques of an Art, the spells of a Pillar and of each of its Blocks.
+  const art = name.match(/^the art of (.+)$/i);
+  if ( art ) return { kind: "technique", art: art[1] };
+  const pillar = name.match(/^the pillars? of (.+)$/i);
+  if ( pillar ) return { kind: "pillar", pillar: /^magic$/i.test(pillar[1]) ? "" : pillar[1] };
+  // The World Below: Theses and Syntheses are kept as Edges, Sorceries as spells.
+  if ( /^(thesis|theses)$/.test(n) ) return { kind: "edge", edge: "thesis", label: "Theses" };
+  if ( /^(synthesis|syntheses)$/.test(n) ) return { kind: "edge", edge: "synthesis", label: "Syntheses" };
+  if ( /^(sorcery|sorceries|[\w’' -]+ sorceries)$/.test(n) ) return { kind: "sorcery" };
   if ( /^(gear|relics|artifacts|heirlooms)$/.test(n) ) return { kind: "heirloom", label: name };
   if ( /edges$/.test(n) ) return { kind: "edge", label: name };
   if ( /rituals$/.test(n) ) return { kind: "ritual", label: name };
@@ -199,7 +212,7 @@ function groupOf(name) {
  * @param {string} text                 The book's text, with the PDF reader's page and title marks.
  * @param {object} [options]
  * @param {string} [options.game]       The game the book is for ("curseborne", "atg", "twb"…), when known.
- * @param {boolean} [options.sections]  Keep every other titled section as a Rule (default true).
+ * @param {boolean} [options.sections]  Keep every other titled section as a journal page (default true).
  */
 export function parseAny(text, { game = "core", sections = true } = {}) {
   const warnings = [];
@@ -263,6 +276,12 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
       named = false;
     }
   }
+  // Character sheets printed as text: read first, so their Skills and Contacts are not taken for a Path's.
+  const sheets = readCharacterSheets(lines, { game });
+  for ( const c of sheets ) take(c._at.title, c._at.end);
+  // What the sheets list by name (a Path, a spell, a Thesis) says what the title of that name is.
+  const onSheets = new Map();
+  for ( const c of sheets ) for ( const it of c.items ) if ( (it.type !== "equipment") && !onSheets.has(key(it.name)) ) onSheets.set(key(it.name), it);
   const skip = { test: n => GENERIC.test(n) || listed.qualities.has(key(n)) || listed.powers.has(key(n)) };
   const actors = [];
   for ( const span of spans ) {
@@ -313,7 +332,7 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
       end = lines.findIndex((x, k) => (k > i) && ((opener(k) && ((x.page ?? 0) > (l.page ?? 0))) || ((x.page ?? 0) > (l.page ?? 0) + 2) || (x.heading && /^(lineage )?path$/i.test(headingName(x.text)))));
       if ( end < 0 ) end = lines.length;
     }
-    const body = lines.slice(i + 1, end);
+    const body = lines.slice(i + 1, end).filter((x, k) => !consumed[i + 1 + k]);
     if ( !has(body, /^(Path )?Skills:/) || !has(body, /^((Major |Minor )?Path Attributes|Contacts|Secret Spells?):/) ) continue;
     const system = { game, description: "" };
     const skills = label(body, /^(Path )?Skills:\s*/);
@@ -360,6 +379,8 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
   const left = [];
   group = null;
   let lead = "";
+  let pillar = "";
+  let block = "";
   for ( const i of heads ) {
     if ( consumed[i] ) { continue; }
     const l = lines[i];
@@ -381,6 +402,19 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
 
     // A spell: its cost and attunements (Curseborne), its keyword (At the Gates), its Wisdom (The World Below).
     const costs = top.find(t => /^Cost:/.test(t)) ?? "";
+    // At the Gates: a spell names its cooldown; it belongs to the Pillar and Block whose titles stand above it.
+    const cooldown = top.map(t => t.match(/^Cooldown:\s*(dynamic|elevated|iconic)/i)?.[1]).find(Boolean);
+    if ( cooldown ) {
+      made(item("spell", name, page, { game: "atg", cooldown: cooldown.toLowerCase(), pillar: pillar ?? "", block: block ?? "", description: described(body, "Cooldown|Prerequisites?") }));
+      continue;
+    }
+    if ( g?.kind === "pillar" ) { pillar = g.pillar; block = ""; }
+    const blockTitle = pillar && name.match(/^(.+) Block$/);
+    if ( blockTitle ) block = blockTitle[1];
+    if ( (group?.kind === "technique") && !g && chars && (chars <= 2400) && !/:/.test(name) && (top.some(t => /^Prerequisites?:/.test(t)) || (name.split(" ").length <= 4)) && !blockTitle ) {
+      made(item("technique", name, page, { art: group.art, prerequisites: label(body, /^Prerequisites?:\s*/), readiness: label(body, /^.*?\bReadiness:\s*/), desperation: label(body, /^.*?\bDesperation:\s*/), description: html(body) }));
+      continue;
+    }
     // A maneuver: a Trick with a title of its own, priced in hits.
     if ( /^Cost:\s*[^.]*\bhits?\b/i.test(costs) ) {
       made(item("trick", name, page, { category: "maneuver", cost: costs.replace(/^Cost:\s*/, "").replace(/\s*hits?\b.*$/i, ""), requires: label(body, /^Prerequisites?:\s*/), description: described(body) }));
@@ -420,6 +454,16 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
     }
     // Rated in dots: an Heirloom under Gear, Relics or Artifacts, otherwise an Edge.
     if ( r && chars ) {
+      const listedAs = onSheets.get(key(name));
+      if ( (group?.kind === "sorcery") || (listedAs?.type === "spell") ) {
+        made(item("spell", name, page, { ...(game === "core" ? {} : { game }), rating: r.rating, prerequisites: label(body, /^Prerequisites?:\s*/), description: described(body) }));
+        continue;
+      }
+      const edgeKind = group?.edge ?? ((listedAs?.type === "edge") ? listedAs.system.kind : "edge");
+      if ( edgeKind !== "edge" ) {
+        made(item("edge", name, page, { kind: edgeKind, rating: Math.max(1, r.rating), prerequisites: label(body, /^Prerequisites?:\s*/), description: (/to|or|-|–/.test(r.text) ? `<p><strong>Rating:</strong> ${r.text}</p>` : "") + described(body) }));
+        continue;
+      }
       if ( (group?.kind === "heirloom") || top.some(t => /^(Armor|Enhancement):.*\bTags:/.test(t)) ) {
         const tags = filled(body).map(x => plain(x.text)).join(" ").match(/\bTags:\s*([A-Z][\w ,()×-]*?)(?=\s+[A-Z][a-z]+ [a-z]|$)/)?.[1] ?? "";
         made(item("equipment", name, page, {
@@ -447,6 +491,15 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
     // At the Gates: a technique closes on its Readiness and Desperation.
     if ( chars && has(body, /\b(Readiness|Desperation):/) ) {
       made(item("technique", name, page, { readiness: label(body, /^.*?\bReadiness:\s*/), desperation: label(body, /^.*?\bDesperation:\s*/), description: html(body) }));
+      continue;
+    }
+    // Named on a character sheet: a Path, a spell, an Edge, whatever the sheet lists it as.
+    const known = !g && chars && (chars <= 6000) && onSheets.get(key(name));
+    if ( known ) {
+      const system = { ...JSON.parse(JSON.stringify(known.system)), description: described(body) };
+      if ( known.type === "path" ) system.skills = [];
+      if ( known.type === "edge" ) system.prerequisites = label(body, /^Prerequisites?:\s*/);
+      made(item(known.type, name, page, system));
       continue;
     }
     // A Quality: under "Qualities", or named among a stat block's Qualities.
@@ -524,7 +577,7 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
     if ( about ) for ( const s of here ) if ( !s.group ) used.add(s);
     for ( const a of mine ) for ( let k = a.end + 1; (k < lines.length) && !lines[k].heading; k++ ) consumed[k] = true;
   }
-  entries.unshift(...actors.map(a => a.entry));
+  entries.unshift(...sheets, ...actors.map(a => a.entry));
 
   // A creature's Qualities and powers take the text printed nearest to it: a chapter often words them for its own.
   const texts = entries.filter(e => (e.kind === "item") && ((e.type === "quality") || (e.type === "power")) && (e._line !== undefined));
@@ -548,7 +601,8 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
     for ( const s of left ) {
       if ( used.has(s) || consumed[s.at] || s.group || /^(credits|(table of )?contents)$/i.test(s.name) || (size(s.body) < 40) ) continue;
       const chapter = chapterOf(s.at).name;
-      entries.push(item("rule", s.name, s.page, { category: chapter, description: html(s.body) }));
+      // Text that belongs to no entry: a page of the book's journal, under its chapter.
+      entries.push({ kind: "page", name: s.name, page: s.page ?? "", system: { description: html(s.body) }, folder: chapter ? [chapter] : [] });
       kept++;
     }
   }
@@ -562,8 +616,8 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
   for ( const e of entries ) {
     const k = `${e.kind}|${e.type ?? ""}|${e.name.toLowerCase()}`;
     if ( !seen.has(k) ) { seen.set(k, e); out.push(e); continue; }
-    if ( (e.kind === "item") && (e.type !== "rule") && (e.type !== "path") ) { repeats++; continue; }
-    const tail = (e.type === "rule" && e.system.category) ? e.system.category : `p.${e.page || "?"}`;
+    if ( (e.kind === "item") && (e.type !== "path") ) { repeats++; continue; }
+    const tail = ((e.kind === "page") && e.folder[0]) ? e.folder[0] : `p.${e.page || "?"}`;
     let name = `${e.name} (${tail})`;
     if ( seen.has(`${e.kind}|${e.type ?? ""}|${name.toLowerCase()}`) ) name = `${e.name} (${tail}, p.${e.page || "?"})`;
     if ( seen.has(`${e.kind}|${e.type ?? ""}|${name.toLowerCase()}`) ) { repeats++; continue; }
@@ -578,8 +632,9 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
   for ( const e of out ) if ( e.kind === "antagonist" ) e.folder = (e._span?.name && (count.get(e._span) > 1)) ? [e._span.name] : [];
 
   if ( repeats ) warnings.push(`${repeats} entries the book prints more than once were kept once each (the first printing).`);
-  if ( kept && sections ) warnings.push(`${kept} other titled sections were kept as Rules, filed under their chapter. Untick or delete the ones you do not want.`);
-  if ( kept && !sections ) warnings.push(`${kept} other titled sections were left out. Tick "Keep every other titled section" to bring them in as Rules.`);
+  if ( kept && sections ) warnings.push(`${kept} other titled sections go into one journal named after the book, a page each, in the book's order.`);
+  if ( kept && !sections ) warnings.push(`${kept} other titled sections were left out. Tick "Keep the rest of the book as a journal" to bring them in as pages.`);
+  if ( sheets.length ) warnings.push(`${sheets.length} character sheet${sheets.length > 1 ? "s were" : " was"} read as player characters: ${sheets.map(c => c.name).join(", ")}.`);
   if ( toc.chapters.length ) warnings.push(`Chapters were taken from the contents page: ${toc.chapters.map(c => c.name).join(", ")}.`);
   return { entries: out, warnings };
 }

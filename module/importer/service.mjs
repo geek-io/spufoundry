@@ -28,9 +28,11 @@ function cleanSystem(kind, type, system, warnings) {
 
 /** One preview row for one parsed entry. */
 export function makeRow(entry, index) {
-  const actor = entry.kind === "antagonist";
+  const actor = (entry.kind === "antagonist") || (entry.kind === "character");
+  // Text that belongs to no entry becomes a page of the book's journal.
+  const page = entry.kind === "page";
   return {
-    index, include: true, kind: actor ? "Actor" : "Item", type: actor ? "antagonist" : entry.type,
+    index, include: true, kind: page ? "Page" : (actor ? "Actor" : "Item"), type: page ? "text" : (actor ? entry.kind : entry.type),
     name: entry.name ?? "", page: entry.page ?? "", img: entry.img, system: foundry.utils.deepClone(entry.system ?? {}),
     items: foundry.utils.deepClone(entry.items ?? []), warnings: [], errors: [], status: "new",
     // The book's own grouping, below the type's folder: ["Daemons", "Lesser Daemons"].
@@ -43,7 +45,7 @@ export function rowData(row, book) {
   const warnings = [];
   const source = [book, row.page ? `p.${row.page}` : ""].filter(Boolean).join(", ");
   const system = cleanSystem(row.kind, row.type, row.system, warnings);
-  if ( !system.source ) system.source = source;
+  if ( !system.source && ("source" in CONFIG[row.kind].dataModels[row.type].schema.fields) ) system.source = source;
   const data = { name: row.name.trim(), type: row.type, system, flags: { [SYSTEM_ID]: { importId: importId(book, row.type, row.name) } } };
   if ( row.folder?.length ) data.flags[SYSTEM_ID].folder = [...row.folder];
   if ( row.img ) data.img = row.img;
@@ -64,6 +66,7 @@ export function validateRow(row, book) {
   row.warnings = row.warnings.filter(w => w.keep);
   try {
     if ( !row.name.trim() ) throw new Error("It has no name.");
+    if ( row.kind === "Page" ) return row;
     const { data, warnings } = rowData(row, book);
     row.warnings.push(...warnings.map(text => ({ text })));
     new (documentClass(row.kind))(foundry.utils.deepClone(data), { strict: true });
@@ -113,14 +116,75 @@ export async function resolveEmbedded(rows) {
 }
 
 /** The label of the compendium made for a book's items or antagonists. */
-export const bookPackLabel = (kind, book) => `${book || game.i18n.localize("SPU.Importer.untitled")}: ${game.i18n.localize(kind === "Actor" ? "SPU.Importer.packActors" : "SPU.Importer.packItems")}`;
+export const bookPackLabel = (kind, book) => `${book || game.i18n.localize("SPU.Importer.untitled")}: ${game.i18n.localize({ Actor: "SPU.Importer.packActors", JournalEntry: "SPU.Importer.packJournal" }[kind] ?? "SPU.Importer.packItems")}`;
+
+/** The one journal a book's loose text goes into, and where it stands if it was made before. */
+export const journalId = book => `${slug(book) || "import"}.journal`;
+async function findJournal(target, book) {
+  const id = journalId(book);
+  if ( !target || target.none ) return null;
+  if ( target.pack ) {
+    const index = await target.pack.getIndex({ fields: [`flags.${SYSTEM_ID}.importId`] });
+    const found = index.find(e => e.flags?.[SYSTEM_ID]?.importId === id);
+    return found ? target.pack.getDocument(found._id) : null;
+  }
+  return game.journal.find(j => j.getFlag(SYSTEM_ID, "importId") === id) ?? null;
+}
+const pageIds = journal => new Set((journal?.pages?.contents ?? []).map(p => p.flags?.[SYSTEM_ID]?.importId).filter(Boolean));
+
+/**
+ * Add the pages to the book's journal, making the journal the first time. Pages keep the book's order; a chapter
+ * gets a title page of its own, with its sections one level below it in the journal's table of contents.
+ */
+async function importPages(rows, book, destinations, result, onProgress) {
+  const pages = rows.filter(r => (r.kind === "Page") && r.include);
+  if ( !pages.length ) return;
+  onProgress(game.i18n.localize("SPU.Importer.makingJournal"));
+  const target = await destination("JournalEntry", destinations.JournalEntry ?? "newpack", book, { create: true });
+  let journal = await findJournal(target, book);
+  const have = pageIds(journal);
+  let sort = (journal?.pages?.contents ?? []).reduce((m, p) => Math.max(m, p.sort ?? 0), 0);
+  const flag = id => ({ [SYSTEM_ID]: { importId: id } });
+  const data = [];
+  let chapter = null;
+  let made = 0;
+  for ( const row of pages ) {
+    const id = importId(book, "page", row.name);
+    if ( have.has(id) ) { result.skipped++; continue; }
+    have.add(id);
+    const title = row.folder?.[0] ?? "";
+    const own = !title || (slug(title) === slug(row.name));
+    if ( title && (title !== chapter) && !own ) {
+      const chapterId = importId(book, "chapter", title);
+      if ( !have.has(chapterId) ) { have.add(chapterId); data.push({ name: title, type: "text", title: { show: true, level: 1 }, text: { content: "", format: 1 }, sort: (sort += 1000), flags: flag(chapterId) }); }
+    }
+    chapter = title;
+    const source = [book, row.page ? `p.${row.page}` : ""].filter(Boolean).join(", ");
+    data.push({
+      name: row.name.trim(), type: "text", title: { show: true, level: own ? 1 : 2 },
+      text: { content: `${row.system?.description ?? ""}${source ? `<p><em>${source}</em></p>` : ""}`, format: 1 }, sort: (sort += 1000), flags: flag(id)
+    });
+    made++;
+  }
+  if ( !data.length ) return;
+  const options = target.pack ? { pack: target.pack.collection } : {};
+  try {
+    if ( journal ) await journal.createEmbeddedDocuments("JournalEntryPage", data, options);
+    else await CONFIG.JournalEntry.documentClass.create({ name: book || game.i18n.localize("SPU.Importer.untitled"), folder: target.pack ? null : (target.folder ?? null), pages: data, flags: flag(journalId(book)) }, options);
+    result.created += made;
+    result.pages = (result.pages ?? 0) + made;
+  }
+  catch (err) { result.failed.push({ name: book || "Journal", error: err.message }); }
+}
 
 /** Where documents of one kind go: a world folder, the world's top level, or a compendium. */
 async function destination(kind, choice, book, { create = false } = {}) {
   if ( choice === "newpack" ) {
     // A compendium of the world named after the book, made the first time something goes into it.
     const label = bookPackLabel(kind, book);
-    let pack = game.packs.find(p => (p.documentName === kind) && (p.metadata.packageType === "world") && (p.metadata.label === label));
+    // Before characters could be imported, the compendium for a book's actors was named for its antagonists.
+    const labels = new Set([label, (kind === "Actor") ? `${book || game.i18n.localize("SPU.Importer.untitled")}: ${game.i18n.localize("SPU.Importer.packActorsOld")}` : label]);
+    let pack = game.packs.find(p => (p.documentName === kind) && (p.metadata.packageType === "world") && labels.has(p.metadata.label));
     if ( !pack && !create ) return { pack: null, folder: null, none: true };
     if ( !pack ) {
       const Collection = foundry.documents.collections.CompendiumCollection;
@@ -183,11 +247,24 @@ export async function markExisting(rows, book, destinations) {
       seen.add(id);
     }
   }
+  const pages = rows.filter(r => r.kind === "Page");
+  if ( pages.length ) {
+    let ids = new Set();
+    try { ids = pageIds(await findJournal(await destination("JournalEntry", destinations.JournalEntry ?? "newpack", book), book)); }
+    catch (err) { for ( const r of pages ) r.errors.push(err.message); }
+    const seen = new Set();
+    for ( const r of pages ) {
+      const id = importId(book, "page", r.name);
+      r.status = ids.has(id) ? "exists" : (seen.has(id) ? "duplicate" : "new");
+      seen.add(id);
+    }
+  }
 }
 
 /** The folder a row's type is filed under: "Edges", "Theses", "Weapons", "Antagonists"… */
 export function typeFolderName(row) {
   const loc = k => game.i18n.localize(k);
+  if ( row.kind === "Page" ) return loc("SPU.Importer.folders.page");
   if ( row.kind === "Actor" ) return loc(`SPU.Importer.folders.${row.type}`);
   // Theses and Syntheses are kept as Edges, and equipment is easier to find by what it is.
   if ( (row.type === "edge") && ["thesis", "synthesis"].includes(row.system?.kind) ) return loc(`SPU.Importer.folders.${row.system.kind}`);
@@ -282,7 +359,7 @@ export async function runImport(rows, book, destinations, onProgress = () => {},
     }
     for ( let i = 0; i < queue.length; i += 25 ) {
       const chunk = queue.slice(i, i + 25);
-      onProgress(`Creating ${kind === "Actor" ? "antagonists" : "items"}: ${Math.min(i + 25, queue.length)} of ${queue.length}…`);
+      onProgress(`Creating ${kind === "Actor" ? "characters and antagonists" : "items"}: ${Math.min(i + 25, queue.length)} of ${queue.length}…`);
       try { result.created += (await cls.createDocuments(chunk, options)).length; }
       catch (chunkError) {
         // One bad entry must not lose the rest: try them one at a time.
@@ -293,15 +370,17 @@ export async function runImport(rows, book, destinations, onProgress = () => {},
       }
     }
   }
+  await importPages(rows, book, destinations, result, onProgress);
   return result;
 }
 
 /** The rows as JSON this importer reads back in. */
 export function rowsToJSON(rows) {
-  const out = { items: [], actors: [] };
+  const out = { items: [], actors: [], pages: [] };
   for ( const r of rows ) {
     const doc = { name: r.name, type: r.type, page: r.page, ...(r.folder?.length ? { folder: r.folder } : {}), system: r.system };
-    if ( r.kind === "Actor" ) out.actors.push({ ...doc, items: r.items });
+    if ( r.kind === "Page" ) out.pages.push({ name: r.name, page: r.page, ...(r.folder?.length ? { folder: r.folder } : {}), text: r.system?.description ?? "" });
+    else if ( r.kind === "Actor" ) out.actors.push({ ...doc, items: r.items });
     else out.items.push(doc);
   }
   return JSON.stringify(out, null, 2);
