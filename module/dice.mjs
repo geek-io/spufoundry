@@ -1,6 +1,7 @@
 import { SPU, SYSTEM_ID } from "./config.mjs";
 import { setupRollPickers, tallyEnhancements } from "./roll-picker.mjs";
 import { Momentum } from "./momentum.mjs";
+import { parseEnhancements } from "./antagonist-tiers.mjs";
 import { TRICK_TYPES, classifyTrick, trickTypeLabel, trickSectionLabel, trickCostRange, trickStartCost } from "./tricks.mjs";
 
 const tpl = path => `systems/${SYSTEM_ID}/templates/${path}.hbs`;
@@ -109,6 +110,11 @@ export async function rollAction(config = {}) {
   // Enhancements the actor's items offer. Those of the item being used start chosen, as does any the roll was
   // opened with (a contact's rating).
   const offered = Array.from(actor?.items ?? []).flatMap(i => i.rollEnhancements ?? [])
+    // An antagonist's own Enhancements, each for the actions it names.
+    .concat((actor?.type === "antagonist") ? parseEnhancements(system.enhancement).filter(e => e.value > 0).map((e, i) => ({
+      key: `antagonist-${i}`, label: e.actions || loc("SPU.Roll.enhancement"), value: e.value, stacking: false,
+      hint: e.actions ? game.i18n.format("SPU.Builder.enhancementFor", { n: e.value, actions: e.actions }) : "", item: actor.name, off: false
+    })) : [])
     .sort((a, b) => (Number(a.off) - Number(b.off)) || a.label.localeCompare(b.label));
   const startKeys = new Set(config.enhancements ?? config.item?.rollEnhancements?.map(e => e.key) ?? []);
   let picks = offered.filter(e => startKeys.has(e.key)).map(e => ({ key: e.key, label: e.label, value: e.value, stacking: e.stacking, hint: e.hint, item: e.item }));

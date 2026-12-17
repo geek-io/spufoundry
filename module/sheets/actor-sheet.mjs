@@ -344,8 +344,21 @@ export class AntagonistSheet extends SPUActorSheet {
   /** @override */
   static DEFAULT_OPTIONS = {
     classes: ["antagonist"],
-    position: { width: 600, height: 720 }
+    position: { width: 600, height: 720 },
+    actions: { openBuilder: AntagonistSheet.#onOpenBuilder }
   };
+
+  /** @override */
+  _getHeaderControls() {
+    const controls = super._getHeaderControls();
+    // Scale this antagonist up or down, or change its Qualities and powers, in the Antagonist Builder.
+    if ( game.user.isGM ) controls.unshift({ icon: "fa-solid fa-dragon", label: "SPU.Builder.open", action: "openBuilder" });
+    return controls;
+  }
+
+  static #onOpenBuilder() {
+    game.spu.antagonistBuilder(this.document);
+  }
 
   /** @override */
   static PARTS = {

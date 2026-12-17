@@ -14,12 +14,13 @@ import { parseCore, looksLike as looksLikeCore } from "./books/core.mjs";
 import { parseSteamWars, looksLike as looksLikeSteamWars } from "./books/steamwars.mjs";
 import { parseJadestorm, looksLike as looksLikeJadestorm } from "./books/jadestorm.mjs";
 import { parseMonsterKingdoms, looksLike as looksLikeMonsterKingdoms } from "./books/monsterkingdoms.mjs";
+import { parseAny } from "./books/any.mjs";
 import { fileEntries as fileFolders } from "./folders.mjs";
 
 export const ITEM_TYPES = ["path", "edge", "power", "trick", "equipment", "quality", "statusEffect", "areaEffect", "tag", "rule", "technique", "spell"];
 
 /** Book layouts with a reader of their own. "generic" reads any book by its headings. */
-export const LAYOUTS = ["auto", "generic", "core", "atg", "curseborne", "twb", "sw", "jadestorm", "mk"];
+export const LAYOUTS = ["auto", "any", "generic", "core", "atg", "curseborne", "twb", "sw", "jadestorm", "mk"];
 
 const DOT = "•";
 const NUMBERS = new Set(["rating", "enhancement", "armor", "rank", "echelon", "level"]);
@@ -606,20 +607,78 @@ function fileEntries(result, text = "", layout = "") {
 
 export const isJSON = text => /^\s*(\{|\[\s*[{\]])/.test(text);
 
-/** Parse pasted text in the chosen mode. */
+/** The game a text is for, by the words only that game uses; null when none is recognised. */
+export function detectGame(text) {
+  return BOOK_READERS.find(([, looks]) => looks(text))?.[0] ?? null;
+}
+
+const BOOK_READERS = [
+  ["atg", looksLikeAtG, parseAtG], ["curseborne", looksLikeCurseborne, parseCurseborne], ["twb", looksLikeTWB, parseTWB],
+  ["core", looksLikeCore, parseCore], ["sw", looksLikeSteamWars, parseSteamWars], ["jadestorm", looksLikeJadestorm, parseJadestorm],
+  ["mk", looksLikeMonsterKingdoms, parseMonsterKingdoms]
+];
+
+/** How much a reader found, leaving out Tricks (read the same way by every reader) and sections kept as Rules. */
+const yieldOf = result => (result.entries ?? []).filter(e => (e.kind === "antagonist") || ((e.type !== "trick") && (e.type !== "rule"))).length;
+
+/**
+ * Parse pasted text in the chosen mode.
+ *
+ * With the layout on "auto", a rulebook the importer has a reader for is read by that reader, which knows the
+ * book chapter by chapter. Any other book of the same game (a supplement, a Player's Guide, a collection of
+ * antagonists) has other pages, so that reader finds little in it: the book is then read by shape instead, which
+ * takes everything it can recognise. `result.layout` says which reader was used.
+ */
 export function parseText(text, options = {}) {
+  // The importer asks twice about the same text: once for the book's name, once for the preview.
+  // The readers of whole books take nothing from the book's name; only the plain reader does (to drop running titles).
+  const memo = JSON.stringify([options.layout ?? "auto", options.mode ?? "", options.type ?? "auto", options.headings ?? "auto", options.tricks ?? true, options.sections ?? true, options.forced ?? null]);
+  if ( (last.text === text) && (last.memo === memo) && (last.result.layout || (last.book === (options.book ?? ""))) ) return { ...last.result, entries: last.result.entries.map(e => ({ ...e, system: structuredClone(e.system ?? {}), items: e.items ? structuredClone(e.items) : undefined, folder: e.folder ? [...e.folder] : e.folder })), warnings: [...last.result.warnings] };
+  const result = readText(text, options);
+  last = { text, memo, result, book: options.book ?? "" };
+  return { ...result, entries: result.entries.map(e => ({ ...e, system: structuredClone(e.system ?? {}), items: e.items ? structuredClone(e.items) : undefined, folder: e.folder ? [...e.folder] : e.folder })), warnings: [...result.warnings] };
+}
+let last = {};
+
+function readText(text, options = {}) {
   if ( !text.trim() ) return { entries: [], warnings: ["There is no text to read."] };
   if ( isJSON(text) ) return fileEntries(parseJSON(text));
   if ( isMarked(text) ) return fileEntries(parseMarked(text, options));
   const layout = options.layout ?? "auto";
-  const books = [
-    ["atg", looksLikeAtG, parseAtG], ["curseborne", looksLikeCurseborne, parseCurseborne], ["twb", looksLikeTWB, parseTWB],
-    ["core", looksLikeCore, parseCore], ["sw", looksLikeSteamWars, parseSteamWars], ["jadestorm", looksLikeJadestorm, parseJadestorm],
-    ["mk", looksLikeMonsterKingdoms, parseMonsterKingdoms]
-  ];
-  for ( const [key, looks, parse] of books ) {
-    if ( (layout === key) || ((layout === "auto") && looks(text)) ) return fileEntries(parse(text, options), text, key);
+  const fromPDF = /^\[\[p\.-?\d+\]\]$/m.test(text) || /^# \S/m.test(text);
+  const game = detectGame(text);
+  const any = () => {
+    const result = parseAny(text, { game: options.game ?? game ?? "core", sections: options.sections !== false });
+    result.layout = "any";
+    result.game = game;
+    return fileEntries(result, text, "any");
+  };
+  const reader = BOOK_READERS.find(([key]) => key === layout);
+  if ( reader ) return { ...fileEntries(reader[2](text, options), text, layout), layout };
+  if ( layout === "any" ) return any();
+  if ( layout === "auto" ) {
+    const known = BOOK_READERS.find(([key]) => key === game);
+    if ( known ) {
+      const own = known[2](text, options);
+      // Typed or pasted text has no pages for that reader to go by: when it finds nothing, read it plainly below.
+      if ( !fromPDF && own.entries.length ) return { ...fileEntries(own, text, known[0]), layout: known[0] };
+      // Is this the book that reader was written for? It is when the reader finds about as much as reading by
+      // shape does; in another book of the game it finds a fraction.
+      const open = fromPDF ? parseAny(text, { game, sections: options.sections !== false }) : null;
+      if ( open && (yieldOf(own) >= yieldOf(open) * 0.6) ) return { ...fileEntries(own, text, known[0]), layout: known[0] };
+      if ( open ) {
+      open.layout = "any";
+      open.game = game;
+      open.warnings.unshift(`This reads like a ${known[0] === "core" ? "Storypath Ultra" : GAME_NAMES[known[0]]} book, but not the rulebook the importer knows page by page, so it was read by the shape of its entries.`);
+      return fileEntries(open, text, "any");
+      }
+    }
+    // A PDF of no known game: by shape. Typed or pasted text keeps the plain reader and its heading options.
+    const free = (options.forced === undefined) ? ((options.mode !== "antagonist") && ((options.type ?? "auto") === "auto")) : !options.forced;
+    if ( fromPDF && free && ((options.headings ?? "auto") === "auto") ) return any();
   }
   if ( options.mode === "antagonist" ) return fileEntries(parseAntagonists(text, options), text);
   return fileEntries(parseRulebook(text, options), text);
 }
+
+const GAME_NAMES = { atg: "At the Gates", curseborne: "Curseborne", twb: "The World Below", sw: "Steam Wars", jadestorm: "Jadestorm", mk: "Monster Kingdoms" };

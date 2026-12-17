@@ -17,6 +17,91 @@ All my work is always free, but a little bit of help is always appreciated!
 - **[Game-icons.net](https://game-icons.net/)** icons by Lorc and Delapouite, under the Creative Commons Attribution 3.0 license (`LICENSES/CC-BY-3.0.txt`). Each icon and its author is listed in [assets/icons/ATTRIBUTION.md](assets/icons/ATTRIBUTION.md).
 - **[PDF.js](https://mozilla.github.io/pdf.js/)** 6.4.299 by Mozilla, under the Apache License 2.0 (`LICENSES/Apache-2.0-PDFjs.txt`). It is the unchanged release build, in `vendor/pdfjs`, and reads PDFs for the importer.
 
+# v 0.1.25
+
+**The importer reads any Storypath book, not only the rulebooks it knows.**
+
+- **Why**
+  - The importer had a reader for each core rulebook, built on that book's page numbers. Fed another book of the same game (the *Curseborne Player's Guide*, the *Tasty Bit Omnibus*), it took the book for the rulebook, looked on the rulebook's pages, and found next to nothing: no antagonists, no Paths.
+- **Reading by shape**
+  - A new reader takes everything it can recognise by how it is printed, wherever it stands in the book:
+    - a stat block (Template, Drive, Primary Pool…) is an **antagonist**, with its Qualities and powers;
+    - a title above *Path Skills* is a **Path**; above *Cost* and *Attunements*, a **spell** or ritual (with its Advances); above *Type*, a **power**;
+    - a title rated in dots is an **Edge**, or an **Heirloom** under Gear, Relics or Artifacts;
+    - a title a stat block lists among its Qualities or powers is that **Quality** or **power**;
+    - *Resolution* marks a **status effect**, *(Minor to Major)* an **area effect**, a list under a *Tags* title its **tags**, *Cost: 2 hits* a **maneuver**;
+    - every *Name (2 hits): …* line is a **Trick**, and every row of an equipment table a piece of **equipment**.
+  - With the layout on *Recognise the book*, a rulebook the importer knows is still read by its own reader. Any other book is read by shape, and a note in the preview says so. *Any Storypath book: read everything by its shape* in the layout list forces it.
+- **Names the book prints as pictures**
+  - A chapter whose title is artwork takes its name from the contents page (*The Doppelganger*, *Harrowed*, *Nexus*…).
+  - A Family's Path headed only *Path* is named from its own text.
+  - A stat block with no name anywhere is still imported, as *Unnamed antagonist (p. N)*, for you to rename.
+- **Antagonists**
+  - A creature printed in steps (*Template: Fright/Terror*) becomes one antagonist per step.
+  - Each antagonist's Qualities and powers take the rules text printed nearest to it, since a chapter often words them for its own creature.
+  - A chapter about one creature goes into that creature's notes: its write-up, how to use it, its story hooks.
+  - A person the book writes up with *Escalations* but no numbers (London Myers, Charley, CJ Keene…) becomes an antagonist with the chapter creature's traits, and a note saying so.
+  - Antagonists are filed in a folder named after their chapter when it holds several.
+- **Nothing is dropped**
+  - Every other titled section is kept as a **Rule**, filed under its chapter. A new checkbox, *Keep every other titled section as a Rule*, turns this off.
+  - Something printed several times (a Quality repeated for each creature that has it) is kept once.
+- **Fixes found on the way**
+  - *Injuries: 10* on page 10 was taken for a page number and lost.
+  - *Jinx 4* was read as a power called "Jin" with four uses.
+  - *Enhancements: +1/+2 Lies* lost its words on all but the last step. This also corrects 19 Curseborne and one Monster Kingdoms antagonist from the rulebooks: import them again to pick it up.
+  - A stat block set in large type no longer loses the end of a list that wraps onto the next line.
+  - A book loaded from a file is named after the file unless it is one of the rulebooks the importer knows.
+  - Pasted text with no page numbers from a known game is read by the plain reader, where it used to give nothing.
+
+# v 0.1.24
+
+**Antagonist Builder improvements.**
+
+- **Book groups for Qualities, Spells and Powers**
+  - The builder's list now sorts Qualities, Spells and Powers into the groups their books use, for example *Dread Powers* in Curseborne and *Antitheses* in The World Below. They show as folding groups under *Ruleset › Kind › Group*.
+  - New filters for kind, ruleset and book group, plus a *Sort by* choice: *Book group* or *Name*.
+  - You can drag a row from the list straight onto the antagonist.
+- **Multiple Enhancements**
+  - An antagonist can have as many Enhancements as you like. Each one has a value and the actions it applies to, for example *+2 Close Combat* or *+1 Stealth, Intimidation*. Leave the actions blank for an Enhancement that applies to any action.
+  - The builder shows the total against the tier's template and marks any Enhancement above +3.
+  - An antagonist's roll dialog offers each Enhancement by name, with the actions it covers.
+  - Antagonists made before this version keep their Enhancement text, and the builder splits it into separate entries.
+- **Drag an antagonist in to load it**
+  - The long list of every antagonist is gone. To scale or change one, drag it into the builder from the Actors sidebar, a compendium or the Compendium Browser. *A new antagonist* still starts from the tier's template.
+- **Rename Qualities, Powers and Spells**
+  - Every Quality, Power and Spell on the antagonist has an editable name. Saving in place also renames the items on the actor.
+- **Pictures**
+  - Click the portrait, or press *Choose picture*, to pick one with Foundry's file browser. The token follows the portrait unless the token already has its own picture.
+  - If **Tokenizer** or **Tokenizer 2** is active, a button opens it to make the portrait and token. The results, and Tokenizer 2's token settings, are saved with the antagonist.
+
+# v 0.1.23
+
+**The Antagonist Builder.**
+
+- **Antagonist Builder**
+  - A new *Antagonist Builder* button at the top of the Actors sidebar, for the Storyguide. Every antagonist's sheet also has *Scale in the Antagonist Builder* in its header menu.
+  - **Rulesets:** pick any of the Storypath Ultra games, and one of that game's tiers. Each game uses its own tier names:
+    - Core: Grunt, Professional, Villain, Nemesis
+    - At the Gates: Grunt, Adept, Elite, Archon
+    - Curseborne: Shiver, Fright, Terror, Nightmare
+    - The World Below: Pest, Blight, Scourge, Horror
+    - Steam Wars: Non-Combatant, Generalist, Specialist
+    - Jadestorm: Nascent, Risen, Worthy, Eternal
+    - Monster Kingdoms: Scum, Bastard, Tyrant, Beyond
+  - **A new antagonist** starts from its tier's template, as each book prints it.
+  - **An existing one:** pick any antagonist in the world or the compendiums (searchable), or drop one on the window.
+    - Choosing another tier scales it up or down: pools move by the difference between the two templates, and Defense, Integrity, injuries and armor keep their place in the new tier's range. A creature tougher than its template, such as one with natural armor, stays tougher.
+    - The tier's name follows too: *Arachniida (Blight)* becomes *Arachniida (Horror)*.
+    - Choosing another ruleset moves it to the same step on that game's tiers.
+  - **Traits:** change every trait with + and − buttons. Each shows its tier's range from the book and is marked when it falls outside. Pool actions, Enhancement, Drive, Extras and (in At the Gates) Echelon and Energy are there too.
+  - **Qualities, powers and spells** can be added from every game's compendiums and the world, searchable and filtered by kind and ruleset. You can also drop them on the window, or remove them.
+    - Each list shows how many the tier should have: Qualities, and the game's own name for powers (Arts, Dread Powers, Antitheses, Moves, Dire Powers).
+    - Give a power more uses each scene, or make it free to use (∞).
+  - **Nothing is saved until you choose:**
+    - an antagonist of the world can be saved in place or as a new one;
+    - one from a compendium is always copied into the world;
+    - *Undo changes* goes back to how it was loaded.
+
 # v 0.1.22
 
 **A Compendium Browser, compendiums sorted the way each book sorts them, and Tricks grouped by kind.**
