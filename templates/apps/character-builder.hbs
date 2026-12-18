@@ -1,0 +1,338 @@
+<div class="spu-chb-body">
+<nav class="spu-chb-steps">
+  <img class="spu-chb-logo" src="{{logo}}" alt="">
+  <p class="spu-chb-game">{{gameLabel}}</p>
+  <ol>
+    {{#each steps}}
+    <li><button type="button" class="{{#if active}}active{{/if}}" data-action="goto" data-step="{{key}}">
+      <span class="n">{{n}}</span><span class="title">{{title}}</span>{{#if n}}<span class="chb-badge {{#if todo}}todo{{else}}done{{/if}}">{{badge}}</span>{{/if}}
+    </button></li>
+    {{/each}}
+  </ol>
+  <p class="spu-chb-state"><strong>{{state}}</strong>{{#if saved}}{{#if dirty}} · {{localize "SPU.CB.unsaved"}}{{/if}}{{else}} · {{localize "SPU.CB.notSaved"}}{{/if}}</p>
+  <p class="hint">{{localize "SPU.CB.player"}}: {{ownerName}}</p>
+  <div class="spu-chb-save">
+    {{#unless locked}}
+    <button type="button" data-action="save"><i class="fa-solid fa-comment-dots" inert></i> {{localize "SPU.CB.save"}}</button>
+    {{/unless}}
+  </div>
+</nav>
+
+<section class="spu-chb-main">
+  <header class="spu-chb-head">
+    <h2><span class="n">{{localize "SPU.CB.stepN" n=stepNumber}}</span> {{title}}</h2>
+    {{#if hasPicks}}<label class="spu-chb-all" data-tooltip="{{localize 'SPU.CB.showUnmetHint'}}"><input type="checkbox" name="filters.unmet" {{checked showUnmet}}> {{localize "SPU.CB.showUnmet"}}</label>{{/if}}
+    <label class="spu-chb-all" data-tooltip="{{localize 'SPU.CB.allGamesHint'}}"><input type="checkbox" name="filters.allGames" {{checked allGames}}> {{localize "SPU.CB.allGames"}}</label>
+  </header>
+  {{#if rule}}<p class="spu-chb-rule">{{rule}}</p>{{/if}}
+  {{#if issues.length}}<ul class="spu-chb-issues">{{#each issues}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+
+  {{#if isGameStep}}
+  <p class="spu-chb-rule">{{localize "SPU.CB.gameRule"}}</p>
+  <label class="spu-chb-field">{{localize "SPU.Sheet.game"}}
+    <select name="game" {{#if locked}}disabled{{/if}}>{{#each games}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+  </label>
+  {{#if draftGame}}<p class="hint">{{localize "SPU.CB.draftHint"}}</p>{{/if}}
+  <h3 class="spu-title">{{localize "SPU.CB.stepsOf" game=gameLabel}}</h3>
+  <ol class="spu-chb-outline">{{#each gameSteps}}<li>{{title}}</li>{{/each}}</ol>
+  {{#unless catalogCount}}<p class="spu-chb-warn"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "SPU.CB.noCatalog" game=gameLabel}}</p>{{/unless}}
+  <p class="hint">{{localize "SPU.CB.howItWorks"}}</p>
+  {{/if}}
+
+  {{#each parts}}
+  {{#if is_identity}}
+  <div class="spu-chb-identity">
+    <img class="portrait" src="{{img}}" alt="" data-action="pickImage" data-tooltip="{{localize 'SPU.Builder.pickImage'}}">
+    <div class="grow">
+      <label class="spu-chb-field">{{localize "SPU.Sheet.name"}}<input type="text" name="name" value="{{name}}"></label>
+      <label class="spu-chb-field">{{localize "SPU.Sheet.concept"}}<input type="text" name="concept" value="{{concept}}"></label>
+      <div class="spu-chb-image-tools">
+        <button type="button" data-action="pickImage"><i class="fa-solid fa-image" inert></i> {{localize "SPU.Builder.browse"}}</button>
+        {{#if tokenizer}}<button type="button" data-action="tokenizer"><i class="fa-solid fa-circle-user" inert></i> Tokenizer</button>{{/if}}
+        {{#if tokenizer2}}<button type="button" data-action="tokenizer2"><i class="fa-solid fa-circle-user" inert></i> Tokenizer 2</button>{{/if}}
+      </div>
+      {{#unless tokenizer}}{{#unless tokenizer2}}<p class="hint">{{localize "SPU.Builder.tokenizerHint"}}</p>{{/unless}}{{/unless}}
+    </div>
+    {{#if token}}<img class="portrait token" src="{{token}}" alt="" data-tooltip="{{localize 'SPU.Builder.token'}}">{{/if}}
+  </div>
+  {{/if}}
+
+  {{#if is_path}}
+  <fieldset class="spu-chb-path">
+    <legend>{{label}}{{#if ranked}} <span class="rank {{#if major}}major{{/if}}">{{rankLabel}}</span>{{/if}}</legend>
+    {{#if choosable}}
+    <label class="spu-chb-major"><input type="radio" name="major" value="{{slot}}" {{checked major}}> {{localize "SPU.CB.makeMajor"}}</label>
+    {{/if}}
+    {{#each picks}}
+    <div class="spu-chb-pick">
+      <p class="pick-label">{{label}}{{#if chosenName}}: <strong>{{chosenName}}</strong>{{#if missing}} <small>({{localize "SPU.CB.gone"}})</small>{{/if}}{{/if}}
+        {{#if uuid}}<button type="button" class="icon" data-action="inspect" data-uuid="{{uuid}}" data-tooltip="{{localize 'SPU.CB.inspect'}}"><i class="fa-solid fa-book-open" inert></i></button>{{/if}}
+      </p>
+      {{#if none}}<p class="hint">{{localize "SPU.CB.noneFound"}}</p>{{else}}<p class="hint">{{localize "SPU.CB.hoverPath"}}</p>{{/if}}
+      {{#each groups}}
+      {{#if ../manyGroups}}<p class="card-group">{{label}}</p>{{/if}}
+      <div class="spu-chb-cards">
+        {{#each cards}}
+        <button type="button" class="card{{#if selected}} selected{{/if}}" data-action="pickPath" data-slot="{{../../slot}}" data-pick="{{../../key}}" data-uuid="{{uuid}}" data-preview="{{uuid}}">{{name}}{{#if other}} <small>{{other}}</small>{{/if}}</button>
+        {{/each}}
+      </div>
+      {{/each}}
+      <label class="spu-chb-field write">{{localize "SPU.CB.orWrite"}}<input type="text" name="{{name}}.name" value="{{written}}"></label>
+      {{#if about}}
+      <div class="spu-chb-about">{{{about}}}</div>
+      {{/if}}
+      {{#if gives.length}}<ul class="spu-chb-gives">{{#each gives}}<li><strong>{{label}}:</strong> {{value}}</li>{{/each}}</ul>{{/if}}
+    </div>
+    {{/each}}
+
+    <h4>{{localize "SPU.Section.skills"}} <span class="spu-chb-count {{skillClass}}">{{skillSpent}} / {{skillBudget}}</span></h4>
+    {{#if anySkill}}<p class="hint">{{localize "SPU.CB.anySkill"}}</p>{{/if}}
+    <div class="spu-chb-dots {{skillClass}}">
+      {{#each skills}}
+      <label class="{{#if over}}over{{/if}}{{#if outside}} outside{{/if}}"><span data-tooltip-html="{{tip}}" data-tooltip-class="spu-tooltip" data-tooltip-direction="RIGHT">{{label}}</span><input type="number" name="{{name}}" value="{{value}}" min="0" max="5" step="1"><small>{{total}}</small></label>
+      {{/each}}
+    </div>
+
+    <h4>{{localize "SPU.Section.attributes"}} <span class="spu-chb-count {{attributeClass}}">{{attributeSpent}} / {{attributeBudget}}</span></h4>
+    {{#if freeArenas}}<p class="hint">{{localize "SPU.CB.freeArenas"}}</p>{{/if}}
+    <div class="spu-chb-arenas{{#if freeArenas}} free{{/if}} {{attributeClass}}">
+      {{#each arenas}}
+      <div class="arena{{#if closed}} closed{{/if}} {{cls}}">
+        <p class="arena-name">{{label}}{{#unless (eq budget null)}} <span class="spu-chb-count {{cls}}">{{spent}} / {{budget}}</span>{{/unless}}</p>
+        {{#each attrs}}
+        <label class="{{#if over}}over{{/if}}"><span data-tooltip-html="{{tip}}" data-tooltip-class="spu-tooltip" data-tooltip-direction="RIGHT">{{label}}</span><input type="number" name="{{name}}" value="{{value}}" min="0" max="4" step="1"><small>{{total}}</small></label>
+        {{/each}}
+      </div>
+      {{/each}}
+    </div>
+
+    {{#if perPath}}
+    <h4>{{localize "SPU.Section.contacts"}} <span class="spu-chb-count {{contactClass}}">{{contactSpent}} / {{contactBudget}}</span></h4>
+    {{#if contactHints}}<p class="hint">{{localize "SPU.CB.contactHints"}}: {{contactHints}}</p>{{/if}}
+    {{#each contacts}}
+    <div class="spu-chb-row">
+      <input type="text" name="contacts.{{index}}.name" value="{{name}}" placeholder="{{localize 'SPU.Sheet.name'}}">
+      <input type="number" name="contacts.{{index}}.rating" value="{{rating}}" min="1" max="3" step="1" data-tooltip="{{localize 'SPU.CB.contactDots'}}">
+      {{> spuCharacterBuilderTags}}
+      <button type="button" class="icon" data-action="removeContact" data-index="{{index}}" aria-label="{{localize 'SPU.CB.remove'}}"><i class="fa-solid fa-trash" inert></i></button>
+    </div>
+    {{/each}}
+    <button type="button" class="spu-chb-add" data-action="addContact" data-slot="{{slot}}"><i class="fa-solid fa-plus" inert></i> {{localize "SPU.CB.addContact"}}</button>
+    {{/if}}
+  </fieldset>
+  {{/if}}
+
+  {{#if is_skills}}
+  <h3 class="spu-title">{{localize "SPU.CB.freeSkills"}} <span class="spu-chb-count {{cls}}">{{spent}} / {{budget}}</span></h3>
+  {{#if choices}}
+  <label class="spu-chb-field inline">{{localize "SPU.CB.freeSkillBudget"}}
+    <select name="freeSkillBudget">{{#each choices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}</select>
+  </label>
+  {{/if}}
+  <div class="spu-chb-dots wide {{cls}}">
+    {{#each skills}}
+    <label class="{{#if over}}over{{/if}}{{#if path}} path{{/if}}"><span data-tooltip-html="{{tip}}" data-tooltip-class="spu-tooltip" data-tooltip-direction="RIGHT">{{label}}</span><input type="number" name="{{name}}" value="{{value}}" min="0" max="5" step="1"><small data-tooltip="{{localize 'SPU.CB.totalHint'}}">{{fromPaths}} + {{value}} = {{total}}</small></label>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if is_contacts}}
+  <h3 class="spu-title">{{localize "SPU.Section.contacts"}} <span class="spu-chb-count {{cls}}">{{spent}} / {{budget}}</span></h3>
+  <p class="hint">{{localize "SPU.CB.contactsRule"}}</p>
+  {{#each contacts}}
+  <div class="spu-chb-row">
+    <input type="text" name="contacts.{{index}}.name" value="{{name}}" placeholder="{{localize 'SPU.Sheet.name'}}">
+    <select name="contacts.{{index}}.path">{{#each slots}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    <input type="number" name="contacts.{{index}}.rating" value="{{rating}}" min="1" max="3" step="1" data-tooltip="{{localize 'SPU.CB.contactDots'}}">
+    {{> spuCharacterBuilderTags}}
+    <button type="button" class="icon" data-action="removeContact" data-index="{{index}}" aria-label="{{localize 'SPU.CB.remove'}}"><i class="fa-solid fa-trash" inert></i></button>
+  </div>
+  {{/each}}
+  <button type="button" class="spu-chb-add" data-action="addContact"><i class="fa-solid fa-plus" inert></i> {{localize "SPU.CB.addContact"}}</button>
+  {{/if}}
+
+  {{#if is_picks}}
+  <h3 class="spu-title">{{label}}{{#unless (eq budget null)}} <span class="spu-chb-count {{cls}}">{{spent}} / {{budget}} {{unit}}</span>{{/unless}}</h3>
+  {{#if hint}}<p class="hint">{{hint}}</p>{{/if}}
+  <div class="spu-chb-picks">
+    <div class="chosen">
+      {{#each chosen}}
+      <div class="spu-chb-row">
+        <span class="name{{#if missing}} gone{{/if}}">{{name}}{{#if written}} <small>({{localize "SPU.CB.written"}})</small>{{/if}}{{#if auto}} <small>({{localize "SPU.CB.fromPath"}})</small>{{/if}}{{#if missing}} <small>({{localize "SPU.CB.gone"}})</small>{{/if}}{{#if unmet}} <small class="unmet" data-tooltip="{{localize 'SPU.CB.unmetHint'}}"><i class="fa-solid fa-xmark" inert></i> {{localize "SPU.CB.unmet"}}</small>{{/if}}</span>
+        {{#if ../rated}}<input type="number" name="{{name_}}.rating" value="{{rating}}" min="1" max="5" step="1" data-tooltip="{{localize 'SPU.Item.rating'}}">{{/if}}
+        {{#if uuid}}<button type="button" class="icon" data-action="inspect" data-uuid="{{uuid}}" data-tooltip="{{localize 'SPU.CB.inspect'}}"><i class="fa-solid fa-book-open" inert></i></button>{{/if}}
+        <button type="button" class="icon" data-action="removePick" data-group="{{../group}}" data-index="{{index}}" aria-label="{{localize 'SPU.CB.remove'}}"><i class="fa-solid fa-trash" inert></i></button>
+      </div>
+      {{else}}
+      <p class="hint">{{localize "SPU.CB.nothingChosen"}}</p>
+      {{/each}}
+      <input type="text" name="write.{{group}}" value="" placeholder="{{localize 'SPU.CB.writeIn'}}">
+    </div>
+    <div class="library">
+      <div class="spu-chb-row">
+        <input type="search" name="filters.search.{{group}}" value="{{search}}" placeholder="{{localize 'SPU.CB.search' count=total}}">
+        {{#if hasCategories}}
+        <select name="filters.category.{{group}}" aria-label="{{localize 'SPU.CB.category'}}">
+          <option value="">{{localize "SPU.CB.everyCategory"}}</option>
+          {{#each categories}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}
+        </select>
+        {{/if}}
+      </div>
+      <ul>
+        {{#each library}}
+        <li class="{{#if taken}}taken{{/if}}{{#if unmet}} unmet{{/if}}" data-preview="{{uuid}}">
+          <button type="button" class="icon" data-action="addPick" data-group="{{../group}}" data-uuid="{{uuid}}" {{#if taken}}disabled{{/if}} aria-label="{{localize 'SPU.CB.add'}}"><i class="fa-solid fa-plus" inert></i></button>
+          <span class="name">{{name}}{{#if dots}} <span class="rating">{{dots}}</span>{{/if}}</span>
+          {{#if sub}}<small>{{sub}}</small>{{/if}}
+          {{#if reqs.length}}
+          <p class="reqs">{{#each reqs}}<span class="req {{state}}"><i class="fa-solid {{icon}}" inert></i> {{text}}{{#if uuid}} <a data-action="inspect" data-uuid="{{uuid}}" data-tooltip="{{localize 'SPU.CB.inspect'}}"><i class="fa-solid fa-book-open" inert></i></a>{{/if}}</span>{{/each}}{{#if ways}}<span class="req ways">{{localize "SPU.CB.otherWays" count=ways}}</span>{{/if}}</p>
+          {{/if}}
+        </li>
+        {{else}}
+        <li class="hint">{{localize "SPU.CB.noneFound"}}</li>
+        {{/each}}
+        {{#if more}}<li class="hint">{{localize "SPU.CB.more" count=more}}</li>{{/if}}
+        {{#if hidden}}<li class="hint">{{localize "SPU.CB.hiddenUnmet" count=hidden}}</li>{{/if}}
+      </ul>
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if is_perks}}
+  <h3 class="spu-title">{{localize "SPU.CB.perks"}}</h3>
+  {{#if html}}<div class="spu-chb-about perks">{{{html}}}</div>
+  {{else if known}}<p class="hint">{{localize "SPU.CB.perksNone" name=name}}</p>
+  {{else if chosen}}<p class="hint">{{localize "SPU.CB.perksWritten" name=name}}</p>
+  {{else}}<p class="hint">{{localize "SPU.CB.perksChoose"}}</p>{{/if}}
+  {{/if}}
+
+  {{#if is_choices}}
+  {{#each fields}}
+  <div class="spu-chb-choice">
+    <p class="pick-label">{{label}}{{#if required}} *{{/if}}{{#if value}}: <strong>{{value}}</strong>{{/if}}</p>
+    {{#if hint}}<p class="hint">{{hint}}</p>{{/if}}
+    {{#if none}}
+    <p class="hint">{{#if waits}}{{localize "SPU.CB.choiceWaits"}}{{else}}{{localize "SPU.CB.choiceNone"}}{{/if}}</p>
+    {{#unless waits}}<input type="text" name="{{name}}" value="{{value}}">{{/unless}}
+    {{else}}
+    <div class="spu-chb-cards">
+      {{#each options}}<button type="button" class="card{{#if selected}} selected{{/if}}" data-action="setChoice" data-key="{{../key}}" data-value="{{value}}">{{value}}</button>{{/each}}
+    </div>
+    {{/if}}
+  </div>
+  {{/each}}
+  {{/if}}
+
+  {{#if is_fields}}
+  {{#each fields}}
+  <label class="spu-chb-field{{#if isNumber}} inline{{/if}}">{{label}}{{#if required}} *{{/if}}
+    {{#if isArea}}<textarea name="{{name}}" rows="3">{{value}}</textarea>
+    {{else if isNumber}}<input type="number" name="{{name}}" value="{{value}}" min="{{min}}" max="{{max}}" step="1">
+    {{else}}<input type="text" name="{{name}}" value="{{value}}">{{/if}}
+    {{#if hint}}<small class="hint">{{hint}}</small>{{/if}}
+  </label>
+  {{/each}}
+  {{/if}}
+
+  {{#if is_generators}}
+  <h3 class="spu-title">{{localize "SPU.CB.generators"}}</h3>
+  <p class="hint">{{localize "SPU.CB.generatorsRule"}}</p>
+  {{#if hasOptions}}<p class="hint">{{localize "SPU.CB.generatorsFrom" names=from}}</p>{{else}}<p class="hint">{{localize "SPU.CB.generatorsNone"}}</p>{{/if}}
+  {{#each rows}}
+  <div class="spu-chb-row">
+    {{#if ../hasOptions}}
+    <select name="{{name}}">
+      <option value="">{{localize "SPU.CB.choose"}}</option>
+      {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}
+    </select>
+    <input type="text" name="generatorOwn.{{i}}" value="{{own}}" placeholder="{{localize 'SPU.CB.generatorOwn'}}">
+    {{else}}
+    <input type="text" name="{{name}}" value="{{value}}">
+    {{/if}}
+  </div>
+  {{/each}}
+  {{/if}}
+
+  {{#if is_aspirations}}
+  <h3 class="spu-title">{{localize "SPU.Section.aspirations"}}</h3>
+  <label class="spu-chb-field">{{localize "SPU.CB.short"}} 1<input type="text" name="aspirations.short1" value="{{short1}}"></label>
+  <label class="spu-chb-field">{{localize "SPU.CB.short"}} 2<input type="text" name="aspirations.short2" value="{{short2}}"></label>
+  <label class="spu-chb-field">{{localize "SPU.CB.long"}}<input type="text" name="aspirations.long" value="{{long}}"></label>
+  {{/if}}
+
+  {{#if is_bonds}}
+  <h3 class="spu-title">{{localize "SPU.Section.bonds"}}</h3>
+  <p class="hint">{{hint}}</p>
+  {{#each bonds}}
+  <div class="spu-chb-row">
+    <input type="text" name="bonds.{{index}}.name" value="{{name}}" placeholder="{{localize 'SPU.CB.bondWith'}}">
+    <input type="number" name="bonds.{{index}}.rating" value="{{rating}}" min="1" max="5" step="1" data-tooltip="{{localize 'SPU.Item.rating'}}">
+    <label class="check" data-tooltip="{{localize 'SPU.CB.positiveHint'}}"><input type="checkbox" name="bonds.{{index}}.positive" {{checked positive}}> +</label>
+    <input type="text" name="bonds.{{index}}.notes" value="{{notes}}" placeholder="{{localize 'SPU.CB.bondNotes'}}">
+    <button type="button" class="icon" data-action="removeBond" data-index="{{index}}" aria-label="{{localize 'SPU.CB.remove'}}"><i class="fa-solid fa-trash" inert></i></button>
+  </div>
+  {{/each}}
+  <button type="button" class="spu-chb-add" data-action="addBond"><i class="fa-solid fa-plus" inert></i> {{localize "SPU.CB.addBond"}}</button>
+  {{/if}}
+
+  {{#if is_stats}}
+  <h3 class="spu-title">{{localize "SPU.CB.sheet"}}</h3>
+  <p class="hint">{{localize "SPU.CB.statsRule" initiative=initiative}}</p>
+  {{> spuCharacterBuilderSheet}}
+  {{/if}}
+  {{/each}}
+
+  {{#if isReview}}
+  {{#with review}}
+  <div class="spu-chb-identity">
+    <img class="portrait" src="{{img}}" alt="">
+    <div class="grow">
+      <p class="spu-chb-name">{{name}}</p>
+      <p>{{concept}}</p>
+      <ul class="spu-chb-summary">
+        {{#each paths}}<li><strong>{{label}}{{#if major}} ★{{/if}}:</strong> {{#if names}}{{names}}{{else}}—{{/if}}</li>{{/each}}
+        {{#each groups}}<li><strong>{{label}}:</strong> {{names}}</li>{{/each}}
+        {{#if contacts}}<li><strong>{{localize "SPU.Section.contacts"}}:</strong> {{contacts}}</li>{{/if}}
+        {{#if bonds}}<li><strong>{{localize "SPU.Section.bonds"}}:</strong> {{bonds}}</li>{{/if}}
+      </ul>
+    </div>
+  </div>
+  {{> spuCharacterBuilderSheet}}
+
+  <h3 class="spu-title">{{localize "SPU.CB.stillToDo"}}</h3>
+  {{#if complete}}<p class="spu-chb-done"><i class="fa-solid fa-circle-check" inert></i> {{localize "SPU.CB.allDone"}}</p>{{/if}}
+  <ul class="spu-chb-todo">
+    {{#each steps}}{{#unless done}}
+    <li><button type="button" class="link" data-action="goto" data-step="{{key}}">{{title}}</button><ul>{{#each issues}}<li>{{this}}</li>{{/each}}</ul></li>
+    {{/unless}}{{/each}}
+  </ul>
+
+  <h3 class="spu-title">{{localize "SPU.CB.gmNote"}}</h3>
+  {{#if @root.isGM}}
+  <textarea name="gmNote" rows="3" placeholder="{{localize 'SPU.CB.gmNoteHint'}}">{{gmNote}}</textarea>
+  {{else}}
+  <p class="spu-chb-note">{{#if gmNote}}{{gmNote}}{{else}}<span class="hint">{{localize "SPU.CB.noNote"}}</span>{{/if}}</p>
+  {{/if}}
+
+  <div class="spu-chb-actions">
+    {{#if created}}
+    <p class="spu-chb-done"><i class="fa-solid fa-lock" inert></i> {{localize "SPU.CB.locked" name=actorName}}</p>
+    <button type="button" data-action="openActor"><i class="fa-solid fa-user" inert></i> {{localize "SPU.CB.card.openSheet"}}</button>
+    {{else}}
+    <button type="button" data-action="save"><i class="fa-solid fa-comment-dots" inert></i> {{localize "SPU.CB.save"}}</button>
+    {{#if canSubmit}}<button type="button" data-action="submit"><i class="fa-solid fa-paper-plane" inert></i> {{localize "SPU.CB.submit"}}</button>{{/if}}
+    {{#if canSendBack}}<button type="button" data-action="sendBack"><i class="fa-solid fa-reply" inert></i> {{localize "SPU.CB.sendBack"}}</button>{{/if}}
+    {{#if @root.isGM}}<button type="button" class="create" data-action="createActor"><i class="fa-solid fa-user-check" inert></i> {{localize "SPU.CB.createActor"}}</button>
+    {{else}}<p class="hint">{{localize "SPU.CB.gmCreates"}}</p>{{/if}}
+    {{/if}}
+  </div>
+  {{/with}}
+  {{/if}}
+
+  <footer class="spu-chb-foot">
+    <button type="button" data-action="back" {{#unless hasBack}}disabled{{/unless}}><i class="fa-solid fa-arrow-left" inert></i> {{localize "SPU.CB.back"}}</button>
+    <button type="button" class="icon" data-action="refresh" data-tooltip="{{localize 'SPU.CB.refresh'}}"><i class="fa-solid fa-rotate" inert></i></button>
+    <button type="button" data-action="next" {{#unless hasNext}}disabled{{/unless}}>{{localize "SPU.CB.next"}} <i class="fa-solid fa-arrow-right" inert></i></button>
+  </footer>
+</section>
+</div>

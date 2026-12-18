@@ -295,5 +295,43 @@ export function skillTooltip(skill, gameKey) {
     + `<p>${esc(note.about)}</p><ul>${uses}</ul></div>`;
 }
 
+/**
+ * What each Attribute measures, in our own words from the Core Manual (p.30). Every game uses the same nine; what
+ * changes from game to game is which Skill actions call on them, and the tooltip lists those from the game's notes.
+ */
+const ATTRIBUTES = {
+  intellect: ["Reasoning, memory and raw brainpower.", "Recall a fact, work out a trajectory, see how to repair a machine, read an old language."],
+  cunning: ["Quick thinking: speed of mind over depth.", "Spot what is hidden, read a political situation, solve a riddle, give first aid, shake off pursuit."],
+  resolve: ["Strength of will and the staying power of the mind.", "Study evidence, comb an archive, follow tracks, hold out against persuasion, keep focus under pressure."],
+  might: ["Raw strength and physical force.", "Lift or throw something heavy, intimidate, land a punch or a sword blow, climb."],
+  dexterity: ["Coordination, fine control and aim.", "Leap a gap, pick a lock, keep your balance, shoot, build something delicate."],
+  stamina: ["Endurance, and resistance to pain, injury and illness.", "Run a long way, fight on while hurt, recover faster, resist disease or poison."],
+  presence: ["Force of personality: convincing and commanding others.", "Give orders, sway someone, inspire a crowd, interrogate, perform, train an animal."],
+  manipulation: ["Subtle social skill: reading people and steering them.", "Manage people, lie well, palm an object, catch social cues, seduce."],
+  composure: ["Poise: staying unshaken by what others do.", "Keep cool under questioning, stand firm, stay calm in an emergency, cut through red tape, notice a lie."]
+};
+
+/**
+ * The tooltip for an Attribute in a game: what it measures, what it is used for, and the Skill actions this game's
+ * book pairs with it.
+ * @param {string} attribute  A key of SPU.attributes
+ * @param {string} gameKey    A key of SPU.games
+ * @returns {string} HTML
+ */
+export function attributeTooltip(attribute, gameKey) {
+  const note = ATTRIBUTES[attribute];
+  if ( !note ) return "";
+  const loc = k => game.i18n.localize(k);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" })[c]);
+  const pairs = [];
+  for ( const skill of SPU.skills ) {
+    const uses = GAMES[gameKey]?.[skill]?.uses ?? CORE[skill]?.uses ?? [];
+    for ( const [text, attr] of uses ) if ( attr === attribute ) pairs.push(`<li><em>${esc(loc(`SPU.Skill.${skill}`))}:</em> ${esc(text)}</li>`);
+  }
+  const gameLabel = loc(SPU.games[gameKey]?.label ?? "SPU.Game.core");
+  return `<div class="spu-skill-tip"><strong>${esc(loc(`SPU.Attribute.${attribute}`))}</strong> <small>${esc(loc(`SPU.Arena.${SPU.attributes[attribute]}`))} · ${esc(gameLabel)}</small>`
+    + `<p>${esc(note[0])}</p><p>${esc(note[1])}</p>${pairs.length ? `<ul>${pairs.join("")}</ul>` : ""}</div>`;
+}
+
 /** For tests: every game and Skill the notes cover. */
 export const SKILL_NOTE_GAMES = Object.keys(GAMES);

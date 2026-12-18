@@ -1,5 +1,6 @@
 import { SPU, SYSTEM_ID } from "../config.mjs";
-import { skillTooltip } from "../skill-notes.mjs";
+import { skillTooltip, attributeTooltip } from "../skill-notes.mjs";
+import { contactTagOptions } from "../character-builder/rules.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -25,6 +26,7 @@ export class SPUActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       itemToggle: SPUActorSheet.#onItemToggle,
       rowAdd: SPUActorSheet.#onRowAdd,
       rowDelete: SPUActorSheet.#onRowDelete,
+      contactTag: SPUActorSheet.#onContactTag,
       powerUse: SPUActorSheet.#onPowerUse,
       powerReset: SPUActorSheet.#onPowerReset
     }
@@ -220,6 +222,17 @@ export class SPUActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     await this.document.update({ [`system.${key}`]: rows });
   }
 
+  /** A tag picked from the list is added to the contact's tags; picked again, it is taken off. */
+  static async #onContactTag(event, target) {
+    const rows = this.document.system.toObject().contacts, row = rows[Number(target.dataset.index)], tag = target.dataset.tag;
+    if ( !row || !tag ) return;
+    const tags = String(row.tags ?? "").split(",").map(x => x.trim()).filter(Boolean);
+    const at = tags.findIndex(x => x.toLowerCase() === tag.toLowerCase());
+    if ( at >= 0 ) tags.splice(at, 1); else tags.push(tag);
+    row.tags = tags.join(", ");
+    await this.document.update({ "system.contacts": rows });
+  }
+
   static async #onRowDelete(event, target) {
     const key = target.dataset.array;
     const rows = this.document.system.toObject()[key];
@@ -276,6 +289,8 @@ export class CharacterSheet extends SPUActorSheet {
         key,
         label: loc(`SPU.Attribute.${key}`),
         value: system.attributes[key].value,
+        // What the Attribute measures, and the Skill actions this character's game pairs with it.
+        tooltip: attributeTooltip(key, system.game),
         dots: dots(system.attributes[key].value, 5)
       }))
     }));
@@ -321,6 +336,8 @@ export class CharacterSheet extends SPUActorSheet {
     context.edges = (context.items.edge ?? []).filter(i => (line !== "twb") || (i.system.kind === "edge"));
 
     context.contacts = system.contacts.map((c, index) => ({ ...c, index }));
+    // Every tag the games suggest for a contact, for the list beside each contact's tags.
+    context.contactTags = contactTagOptions((key, data) => (data ? game.i18n.format(key, data) : game.i18n.localize(key)));
     context.bonds = system.bonds.map((b, index) => ({ ...b, index }));
     context.enriched = {
       biography: await this._enrich(system.biography),

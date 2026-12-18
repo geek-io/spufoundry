@@ -490,7 +490,7 @@ export function parseAntagonists(text, options = {}) {
     let tail = lines[end];
     while ( open(tail) && lines[end + 1] && (end + 1 < limit) ) tail += ` ${lines[++end]}`;
     // The title: a title-like line followed by a quotation, else the last heading or title-like line.
-    const head = l => l.startsWith("# ") || titleLike(l);
+    const head = l => /^#+ /.test(l) || titleLike(l);
     const before = [];
     // A stat line printed above "Primary Pool", such as "Template: Pest", belongs to the stats, not the title.
     const lead = [];
@@ -512,7 +512,7 @@ export function parseAntagonists(text, options = {}) {
   const sections = [];
   let section = null;
   lines.forEach((l, i) => {
-    if ( l.startsWith("# ") || isHeading(l, "", "caps") ) {
+    if ( /^#+ /.test(l) || isHeading(l, "", "caps") ) {
       const text = l.replace(/^#+\s*/, "");
       if ( section && !section.lines.some(Boolean) ) section.name += ` ${text}`;
       else sections.push(section = { name: text, lines: [] });
@@ -662,7 +662,7 @@ function readText(text, options = {}) {
   if ( isJSON(text) ) return fileEntries(parseJSON(text));
   if ( isMarked(text) ) return fileEntries(parseMarked(text, options));
   const layout = options.layout ?? "auto";
-  const fromPDF = /^\[\[p\.-?\d+\]\]$/m.test(text) || /^# \S/m.test(text);
+  const fromPDF = /^\[\[p\.-?\d+\]\]$/m.test(text) || /^#+ \S/m.test(text);
   const game = detectGame(text);
   const any = () => {
     const result = parseAny(text, { game: options.game ?? game ?? "core", sections: options.sections !== false });

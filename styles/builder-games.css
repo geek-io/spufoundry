@@ -1,0 +1,135 @@
+/* The Character Builder, game by game: each game has its own typefaces, colours and shapes, so that building an
+   At the Gates character does not look like building a Monster Kingdoms one. The fonts are in assets/fonts, each
+   under the SIL Open Font License (see LICENSE.txt there). */
+
+@font-face { font-family: "SPU Cinzel"; src: url("../assets/fonts/cinzel-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "SPU Alegreya"; src: url("../assets/fonts/alegreya-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "SPU Alegreya"; src: url("../assets/fonts/alegreya-latin-wght-italic.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "SPU Oswald"; src: url("../assets/fonts/oswald-latin-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "SPU Barlow"; src: url("../assets/fonts/barlow-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "SPU Barlow"; src: url("../assets/fonts/barlow-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "SPU Barlow"; src: url("../assets/fonts/barlow-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "SPU Amatic"; src: url("../assets/fonts/amatic-sc-latin-700-normal.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "SPU Alegreya Sans"; src: url("../assets/fonts/alegreya-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "SPU Alegreya Sans"; src: url("../assets/fonts/alegreya-sans-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "SPU Alegreya Sans"; src: url("../assets/fonts/alegreya-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "SPU Rye"; src: url("../assets/fonts/rye-latin-400-normal.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "SPU Bitter"; src: url("../assets/fonts/bitter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "SPU Bitter"; src: url("../assets/fonts/bitter-latin-wght-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "SPU Oxanium"; src: url("../assets/fonts/oxanium-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "SPU Exo"; src: url("../assets/fonts/exo-2-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "SPU Exo"; src: url("../assets/fonts/exo-2-latin-wght-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "SPU Grenze"; src: url("../assets/fonts/grenze-gotisch-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "SPU Crimson"; src: url("../assets/fonts/crimson-pro-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "SPU Crimson"; src: url("../assets/fonts/crimson-pro-latin-wght-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+
+/* What every game sets: the type of its titles and of its text, how titles are spaced and cased, how round its
+   corners are. The builder's own rules read these. */
+.application.spu.spu-chb, .spu-chb-preview {
+  --chb-text-font: var(--font-primary, sans-serif);
+  --chb-text-size: 1em;
+  --chb-title-case: uppercase;
+  --chb-title-space: 0.04em;
+  --chb-title-weight: 700;
+  --chb-title-scale: 1;
+  --chb-radius: 6px;
+  --chb-pill: 13px;
+}
+.application.spu.spu-chb .window-content, .spu-chb-preview { font-family: var(--chb-text-font); font-size: var(--chb-text-size); }
+.application.spu.spu-chb { --font-primary: var(--chb-text-font); --font-body: var(--chb-text-font); }
+.application.spu.spu-chb .window-content { background: linear-gradient(180deg, var(--spu-panel) 0%, var(--spu-bg) 260px); }
+.application.spu.spu-chb .window-header { background: color-mix(in srgb, var(--spu-bg) 70%, #000); border-bottom: 1px solid var(--spu-line); }
+.application.spu.spu-chb .window-header .window-title { font-family: var(--spu-title-font); letter-spacing: var(--chb-title-space); text-transform: var(--chb-title-case); color: var(--spu-accent); }
+.spu-chb .spu-chb-game, .spu-chb .spu-chb-head h2, .spu-chb .spu-chb-path legend, .spu-chb h3.spu-title, .spu-chb-preview header strong {
+  font-family: var(--spu-title-font); font-weight: var(--chb-title-weight); letter-spacing: var(--chb-title-space); text-transform: var(--chb-title-case);
+}
+.spu-chb .spu-chb-head h2 { font-size: calc(1.7rem * var(--chb-title-scale)); }
+.spu-chb .spu-chb-path legend, .spu-chb .spu-chb-game { font-size: calc(1.2rem * var(--chb-title-scale)); }
+.spu-chb h3.spu-title { font-size: calc(1.15rem * var(--chb-title-scale)); color: var(--spu-accent); }
+.spu-chb .spu-chb-head .step, .spu-chb .spu-chb-steps ol button .n { font-family: var(--spu-title-font); }
+.spu-chb .spu-chb-path, .spu-chb .spu-chb-rule, .spu-chb .spu-chb-about, .spu-chb .spu-chb-note, .spu-chb .spu-chb-steps ol button, .spu-chb .spu-chb-picks .library ul, .spu-chb-preview { border-radius: var(--chb-radius); }
+.spu-chb .spu-chb-cards .card { border-radius: var(--chb-pill); }
+.spu-chb .spu-chb-path { background: color-mix(in srgb, var(--spu-panel) 55%, transparent); }
+
+/* ---- At the Gates: high fantasy. Carved capitals, a bookish serif, violet and candle-gold, soft arches. ---- */
+.application.spu.spu-chb.atg, .spu.spu-chb-preview.atg {
+  --spu-title-font: "SPU Cinzel", "Palatino Linotype", serif;
+  --chb-text-font: "SPU Alegreya", Georgia, serif; --chb-text-size: 1.06em;
+  --chb-title-space: 0.09em; --chb-title-weight: 600; --chb-title-scale: 0.9;
+  --chb-radius: 10px; --chb-pill: 16px;
+}
+.spu-chb.atg .spu-chb-head h2 { text-shadow: 0 0 14px rgb(169 135 232 / 60%); }
+.spu-chb.atg .spu-chb-rule { border-left: none; border-top: 1px solid var(--spu-primary); border-bottom: 1px solid var(--spu-primary); background: color-mix(in srgb, var(--spu-primary) 9%, transparent); font-style: italic; }
+.spu-chb.atg .spu-chb-path { border-color: var(--spu-line); box-shadow: inset 0 0 0 3px var(--spu-bg), inset 0 0 0 4px color-mix(in srgb, var(--spu-primary) 45%, transparent); }
+
+/* ---- Curseborne: modern horror. Tall poster capitals, a plain grotesque, ash and dried blood, hard edges. ---- */
+.application.spu.spu-chb.curseborne, .spu.spu-chb-preview.curseborne {
+  --spu-title-font: "SPU Oswald", "Arial Narrow", sans-serif;
+  --chb-text-font: "SPU Barlow", "Helvetica Neue", Arial, sans-serif;
+  --chb-title-space: 0.14em; --chb-title-weight: 500;
+  --chb-radius: 0px; --chb-pill: 2px;
+}
+.spu-chb.curseborne .spu-chb-head h2, .spu-chb.curseborne .spu-chb-path legend, .spu-chb.curseborne .spu-chb-game { color: var(--spu-accent); }
+.spu-chb.curseborne .spu-chb-head { border-bottom: 3px solid var(--spu-primary); padding-bottom: 2px; }
+.spu-chb.curseborne .spu-chb-rule { border-left: 6px solid var(--spu-primary); background: rgb(0 0 0 / 35%); }
+.spu-chb.curseborne .spu-chb-path { border-style: solid; border-width: 1px 1px 1px 4px; border-color: var(--spu-line) var(--spu-line) var(--spu-line) var(--spu-primary); }
+.spu-chb.curseborne .spu-chb-steps ol button.active { border-color: var(--spu-primary); background: color-mix(in srgb, var(--spu-primary) 22%, transparent); color: #fff; }
+.spu-chb.curseborne .spu-chb-cards .card.selected { border-color: var(--spu-primary); background: color-mix(in srgb, var(--spu-primary) 45%, transparent); }
+
+/* ---- The World Below: a delver's journal. Hand-lettered titles like the logo's, a humanist text face, moss and
+   lantern green, edges drawn by hand. ---- */
+.application.spu.spu-chb.twb, .spu.spu-chb-preview.twb {
+  --spu-title-font: "SPU Amatic", "Segoe Print", cursive;
+  --chb-text-font: "SPU Alegreya Sans", "Trebuchet MS", sans-serif; --chb-text-size: 1.06em;
+  --chb-title-space: 0.12em; --chb-title-scale: 1.3;
+  --chb-radius: 3px 12px 4px 10px; --chb-pill: 10px 14px 9px 13px;
+}
+.spu-chb.twb .spu-chb-rule { border-left: none; border: 1px dashed var(--spu-primary); background: color-mix(in srgb, var(--spu-primary) 8%, transparent); }
+.spu-chb.twb .spu-chb-path { border-style: dashed; border-color: color-mix(in srgb, var(--spu-primary) 60%, transparent); }
+.spu-chb.twb .spu-chb-head h2 { text-shadow: 0 0 10px rgb(63 174 90 / 55%); }
+/* Its hand-drawn numerals are too thin to read at the size of the list of steps. */
+.spu-chb.twb .spu-chb-steps ol button .n { font-family: var(--chb-text-font); }
+
+/* ---- Steam Wars: pulp and brass. Show-poster titles, a sturdy slab, leather brown and brass, riveted plates. ---- */
+.application.spu.spu-chb.sw, .spu.spu-chb-preview.sw {
+  --spu-bg: #130e09; --spu-panel: #1f170f; --spu-panel-2: #2c2015; --spu-line: #5e4526; --spu-muted: #b9a585; --spu-primary: #c0622d; --spu-accent: #e2a44f; --spu-text: #f1e6d2;
+  --spu-title-font: "SPU Rye", "Rockwell", serif;
+  --chb-text-font: "SPU Bitter", Rockwell, Georgia, serif;
+  --chb-title-case: none; --chb-title-space: 0.03em; --chb-title-weight: 400; --chb-title-scale: 0.92;
+  --chb-radius: 2px; --chb-pill: 3px;
+}
+.spu-chb.sw .spu-chb-path { border: 2px solid var(--spu-line); outline: 1px solid color-mix(in srgb, var(--spu-accent) 35%, transparent); outline-offset: -5px; padding: 10px 14px 12px; }
+.spu-chb.sw .spu-chb-rule { border-left: none; border: 1px solid var(--spu-line); border-top: 3px double var(--spu-accent); border-bottom: 3px double var(--spu-accent); background: color-mix(in srgb, var(--spu-accent) 7%, transparent); text-align: center; }
+.spu-chb.sw .spu-chb-cards .card { border: 1px solid var(--spu-line); background: linear-gradient(180deg, var(--spu-panel-2), var(--spu-panel)); }
+.spu-chb.sw .spu-chb-head h2 { text-shadow: 1px 1px 0 #000, 2px 2px 0 color-mix(in srgb, var(--spu-primary) 70%, #000); }
+
+/* ---- Jadestorm: cut jade and storm light. Angular titles like the logo's, a clean geometric text face, deep teal,
+   corners cut off rather than rounded. ---- */
+.application.spu.spu-chb.jadestorm, .spu.spu-chb-preview.jadestorm {
+  --spu-bg: #071216; --spu-panel: #0d1d22; --spu-panel-2: #142b31; --spu-line: #245560; --spu-muted: #8db5b6; --spu-primary: #2bb39a; --spu-accent: #6fe3b4; --spu-text: #e4f4f1;
+  --spu-title-font: "SPU Oxanium", "Bruno Ace", "Trebuchet MS", sans-serif;
+  --chb-text-font: "SPU Exo", "Segoe UI", sans-serif;
+  --chb-title-space: 0.1em; --chb-title-weight: 700; --chb-title-scale: 0.88;
+  --chb-radius: 0px; --chb-pill: 0px;
+}
+.spu-chb.jadestorm .spu-chb-path { border: 1px solid var(--spu-line); border-left: 3px solid var(--spu-primary); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); background: linear-gradient(135deg, color-mix(in srgb, var(--spu-primary) 10%, transparent), transparent 55%); }
+.spu-chb.jadestorm .spu-chb-path legend { float: left; width: 100%; margin-bottom: 4px; padding: 0; }
+.spu-chb.jadestorm .spu-chb-rule { border-left: 3px solid var(--spu-accent); background: linear-gradient(90deg, color-mix(in srgb, var(--spu-accent) 14%, transparent), transparent); }
+.spu-chb.jadestorm .spu-chb-cards .card, .spu-chb.jadestorm .spu-chb-steps ol button { clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); }
+.spu-chb.jadestorm .spu-chb-cards .card { padding: 3px 14px; background: var(--spu-panel-2); }
+.spu-chb.jadestorm .spu-chb-head h2 { text-shadow: 0 0 12px rgb(47 179 154 / 60%); }
+
+/* ---- Monster Kingdoms: gothic. Blackletter titles like the logo's, an old-style text serif, oxblood and bone
+   with the sheet's purple, pointed frames. ---- */
+.application.spu.spu-chb.mk, .spu.spu-chb-preview.mk {
+  --spu-bg: #110810; --spu-panel: #1c0e18; --spu-panel-2: #291423; --spu-line: #5a2741; --spu-muted: #bb9fae; --spu-primary: #a8243a; --spu-accent: #c98be6; --spu-text: #f0e4d6;
+  --spu-title-font: "SPU Grenze", "Old English Text MT", serif;
+  --chb-text-font: "SPU Crimson", Georgia, serif; --chb-text-size: 1.1em;
+  --chb-title-case: none; --chb-title-space: 0.02em; --chb-title-weight: 600; --chb-title-scale: 1.15;
+  --chb-radius: 0px; --chb-pill: 0 10px 0 10px;
+}
+.spu-chb.mk .spu-chb-head h2 { color: var(--spu-text); text-shadow: 0 0 12px rgb(168 36 58 / 80%); }
+.spu-chb.mk .spu-chb-head { border-bottom: 1px solid var(--spu-primary); box-shadow: 0 3px 0 -2px var(--spu-line); }
+.spu-chb.mk .spu-chb-path { border: 1px solid var(--spu-line); border-top: 2px solid var(--spu-primary); border-radius: 0 0 14px 14px; }
+.spu-chb.mk .spu-chb-rule { border-left: none; border-top: 1px solid var(--spu-primary); background: linear-gradient(180deg, color-mix(in srgb, var(--spu-primary) 16%, transparent), transparent); font-style: italic; }
+.spu-chb.mk .spu-chb-cards .card.selected { border-color: var(--spu-primary); background: color-mix(in srgb, var(--spu-primary) 40%, transparent); }

@@ -1,5 +1,8 @@
 import { SYSTEM_ID } from "../config.mjs";
 import { ITEM_TYPES } from "./parse.mjs";
+import { fillEnhancements } from "../enhancement-reader.mjs";
+import { prerequisiteNames, normName, sameName } from "../prerequisites.mjs";
+import { traitNames } from "../character-builder/rules.mjs";
 
 /**
  * Turn parsed entries into Foundry documents: check them against the data models, look up the rules text of
@@ -46,6 +49,8 @@ export function rowData(row, book) {
   const source = [book, row.page ? `p.${row.page}` : ""].filter(Boolean).join(", ");
   const system = cleanSystem(row.kind, row.type, row.system, warnings);
   if ( !system.source && ("source" in CONFIG[row.kind].dataModels[row.type].schema.fields) ) system.source = source;
+  // An Edge, spell, Path or other item whose text gives an Enhancement arrives with it set up for the roll window.
+  if ( row.kind === "Item" ) fillEnhancements({ name: row.name.trim(), type: row.type, system });
   const data = { name: row.name.trim(), type: row.type, system, flags: { [SYSTEM_ID]: { importId: importId(book, row.type, row.name) } } };
   if ( row.folder?.length ) data.flags[SYSTEM_ID].folder = [...row.folder];
   if ( row.img ) data.img = row.img;
@@ -54,6 +59,7 @@ export function rowData(row, book) {
       const child = { name: i.name, type: i.type, system: cleanSystem("Item", i.type, i.system, warnings) };
       if ( !child.system.source ) child.system.source = source;
       if ( i.img ) child.img = i.img;
+      fillEnhancements(child);
       return child;
     });
   }
@@ -318,7 +324,7 @@ async function typeFolders(kind, target, rows) {
 
 /** Create the included rows. Returns {created, skipped, failed: [{name, error}]}. */
 export async function runImport(rows, book, destinations, onProgress = () => {}, { byType = true } = {}) {
-  const result = { created: 0, skipped: 0, moved: 0, failed: [] };
+  const result = { created: 0, skipped: 0, moved: 0, linked: 0, failed: [] };
   for ( const kind of ["Item", "Actor"] ) {
     const mine = rows.filter(r => (r.kind === kind) && r.include);
     if ( !mine.length ) continue;
@@ -369,9 +375,48 @@ export async function runImport(rows, book, destinations, onProgress = () => {},
         }
       }
     }
+    if ( kind === "Item" ) {
+      try { await linkPrerequisites(target, onProgress, result); }
+      catch (err) { console.warn("Storypath Ultra | Could not link prerequisites to their items", err); }
+    }
   }
   await importPages(rows, book, destinations, result, onProgress);
   return result;
+}
+
+/**
+ * Once a book's items exist, the Paths, Edges and powers its prerequisites name are linked on each item that needs
+ * them, so they can be opened from its sheet. Items that already have links are left as they are.
+ */
+export async function linkPrerequisites(target, onProgress, result) {
+  const LINKED = ["path", "edge", "spell", "technique"];
+  let docs;
+  if ( target.none ) return;
+  if ( target.pack ) {
+    const index = await target.pack.getIndex({ fields: ["system.prerequisites", "system.requires"] });
+    docs = index.map(e => ({ id: e._id, uuid: e.uuid, name: e.name, type: e.type, prerequisites: e.system?.prerequisites ?? "", requires: e.system?.requires ?? [] }));
+  }
+  else docs = game.items.filter(i => i.getFlag(SYSTEM_ID, "importId")).map(i => ({ id: i.id, uuid: i.uuid, name: i.name, type: i.type, prerequisites: i.system.prerequisites ?? "", requires: i.system.requires ?? [] }));
+  const byName = new Map();
+  for ( const d of docs ) if ( LINKED.includes(d.type) && !byName.has(normName(d.name)) ) byName.set(normName(d.name), d);
+  const traits = traitNames(key => game.i18n.localize(key));
+  const known = { trait: n => traits.has(normName(n)), path: n => byName.get(normName(n))?.type === "path", item: n => byName.has(normName(n)) && (byName.get(normName(n)).type !== "path") };
+  const updates = [];
+  for ( const d of docs ) {
+    if ( !LINKED.includes(d.type) || !d.prerequisites || d.requires.length ) continue;
+    const rows = [];
+    for ( const n of prerequisiteNames(d.prerequisites, known) ) {
+      const hit = byName.get(normName(n.name)) ?? [...byName.values()].find(x => sameName(x.name, n.name));
+      if ( hit && (hit.id !== d.id) ) rows.push({ uuid: hit.uuid, name: hit.name, rating: Math.min(5, n.rating ?? 0) });
+      else if ( n.kind !== "other" ) rows.push({ uuid: "", name: n.name, rating: Math.min(5, n.rating ?? 0) });
+    }
+    if ( rows.some(r => r.uuid) ) { updates.push({ _id: d.id, "system.requires": rows }); result.linked += rows.filter(r => r.uuid).length; }
+  }
+  const options = target.pack ? { pack: target.pack.collection } : {};
+  for ( let i = 0; i < updates.length; i += 50 ) {
+    onProgress(game.i18n.format("SPU.Importer.linking", { n: Math.min(i + 50, updates.length), of: updates.length }));
+    await documentClass("Item").updateDocuments(updates.slice(i, i + 50), options);
+  }
 }
 
 /** The rows as JSON this importer reads back in. */

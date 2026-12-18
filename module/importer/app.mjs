@@ -1,6 +1,7 @@
 import { SYSTEM_ID } from "../config.mjs";
 import { ITEM_TYPES, LAYOUTS, parseText, isJSON } from "./parse.mjs";
 import { openPDF, extractPDF } from "./pdf-reader.mjs";
+import { readEnhancements, ENHANCED_TYPES } from "../enhancement-reader.mjs";
 import { looksLike as looksLikeAtG, BOOK as ATG_BOOK } from "./books/atg.mjs";
 import { looksLike as looksLikeCurseborne, BOOK as CURSEBORNE_BOOK } from "./books/curseborne.mjs";
 import { looksLike as looksLikeTWB, BOOK as TWB_BOOK } from "./books/twb.mjs";
@@ -143,8 +144,11 @@ export class SPUImporter extends HandlebarsApplicationMixin(ApplicationV2) {
       const p = s.pools ?? {};
       return [`${p.primary?.value ?? "?"}/${p.secondary?.value ?? "?"}/${p.desperation?.value ?? "?"}`, `Def ${s.defense?.value ?? "?"}`, `Inj ${s.injuries?.max ?? "?"}`, s.role].filter(Boolean).join(" · ");
     }
-    return Object.entries(s).filter(([k, v]) => !["description", "source"].includes(k) && (v !== "") && (v !== null) && (v !== false))
-      .map(([k, v]) => `${k}: ${String(v).length > 60 ? `${String(v).slice(0, 60)}…` : v}`).join(" · ");
+    // The Enhancements its text gives, as they will be set up on the item.
+    const gives = ENHANCED_TYPES.includes(row.type) && !s.enhancements?.length ? readEnhancements(s.description).map(e => `+${e.value}${e.stacking ? ` ${game.i18n.localize("SPU.Importer.stacks")}` : ""}`) : [];
+    return [...Object.entries(s).filter(([k, v]) => !["description", "source", "enhancements"].includes(k) && (v !== "") && (v !== null) && (v !== false))
+      .map(([k, v]) => `${k}: ${String(v).length > 60 ? `${String(v).slice(0, 60)}…` : v}`),
+      ...(gives.length ? [`${game.i18n.localize("SPU.Item.enhancements")}: ${gives.join(", ")}`] : [])].join(" · ");
   }
 
   _onRender(context, options) {
@@ -349,7 +353,8 @@ export class SPUImporter extends HandlebarsApplicationMixin(ApplicationV2) {
     try {
       const result = await runImport(rows, this.state.book, this.destinations, message => this.#setProgress(message), { byType: this.state.byType });
       this.notice = game.i18n.format("SPU.Importer.done", { created: result.created, skipped: result.skipped, failed: result.failed.length })
-        + (result.moved ? ` ${game.i18n.format("SPU.Importer.moved", { n: result.moved })}` : "");
+        + (result.moved ? ` ${game.i18n.format("SPU.Importer.moved", { n: result.moved })}` : "")
+        + (result.linked ? ` ${game.i18n.format("SPU.Importer.linked", { count: result.linked })}` : "");
       this.notes = result.failed.map(f => `${f.name}: ${f.error}`);
       for ( const r of this.rows ) validateRow(r, this.state.book);
       await markExisting(this.rows, this.state.book, this.destinations);

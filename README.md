@@ -17,6 +17,140 @@ All my work is always free, but a little bit of help is always appreciated!
 - **[Game-icons.net](https://game-icons.net/)** icons by Lorc and Delapouite, under the Creative Commons Attribution 3.0 license (`LICENSES/CC-BY-3.0.txt`). Each icon and its author is listed in [assets/icons/ATTRIBUTION.md](assets/icons/ATTRIBUTION.md).
 - **[PDF.js](https://mozilla.github.io/pdf.js/)** 6.4.299 by Mozilla, under the Apache License 2.0 (`LICENSES/Apache-2.0-PDFjs.txt`). It is the unchanged release build, in `vendor/pdfjs`, and reads PDFs for the importer.
 
+# v 0.1.34
+
+**Character Builder: every game looks like itself**
+
+Until now the builder used one title font and one text font for every game, and Steam Wars, Jadestorm and Monster Kingdoms differed only by an accent colour. Each game now has its own typefaces, its own full palette and its own shapes, chosen to follow that game's logo and book.
+
+- **At the Gates.** Carved capitals (Cinzel) over a bookish serif (Alegreya); violet with a soft glow; rounded, double-ruled frames.
+- **Curseborne.** Tall poster capitals (Oswald) over a plain grotesque (Barlow); ash and dried blood; square corners and a heavy red rule down the side.
+- **The World Below.** Hand-lettered titles like the logo's (Amatic SC) over a humanist sans (Alegreya Sans); lantern green; dashed, hand-drawn edges.
+- **Steam Wars.** Show-poster titles (Rye) over a sturdy slab (Bitter); leather brown and brass; riveted double frames.
+- **Jadestorm.** Angular titles (Oxanium) over a geometric sans (Exo 2); deep teal and jade; corners cut off instead of rounded.
+- **Monster Kingdoms.** Blackletter titles like the logo's (Grenze Gotisch) over an old-style serif (Crimson Pro); oxblood and bone with the sheet's purple.
+- **Core** keeps Foundry's own type and the blue and gold it had.
+- The window's title bar and the card that opens when you hover over an entry follow the game too. The green, orange and red of a budget mean the same in every game.
+- The twelve typefaces are in `assets/fonts` (Latin, WOFF2, about 680 KB together). All are under the SIL Open Font License; `assets/fonts/LICENSE.txt` names each and its authors. They are loaded only when a builder of that game is open.
+- Character sheets are unchanged.
+
+# v 0.1.33
+
+- **Each game's logo stands behind its Character Builder.** The logo of the game chosen in step 0 (the same art its character sheets carry) is set large and faint behind the steps. It stays put while the steps scroll, takes no clicks, and is dim enough that the text over it reads as before. Core shows the Storypath Ultra mark.
+
+# v 0.1.32
+
+- **The Character Builder wears the colours of the game.** Choosing a game in step 0 changes the builder to that game's colour scheme, the same one its character sheets use: violet for At the Gates, ash and red for Curseborne (with its title font), deep green for The World Below, and the accent colour of Steam Wars, Jadestorm and Monster Kingdoms. Titles, the current step, the chosen Path, borders and the card that opens when you hover over an entry all follow it. Core keeps the blue and gold it had.
+
+# v 0.1.31
+
+**Importer: read a book that is not one of the rulebooks**
+
+A supplement or a draft manuscript is read by the shape of what it prints, since the importer has no list of its pages. This version teaches that reader what the Delver's Guide draft showed it was missing. Nothing changes for the rulebooks the importer knows page by page: the Core Manual, At the Gates, Curseborne, The World Below and Jadestorm import exactly as they did.
+
+- **Titles now have sizes.** The PDF reader used to mark every line of larger type as a title, all alike. It now says how large each one is set, from the largest type in the book down, so the importer can tell a section from the parts under it. Text files and pasted text mark titles with one to nine `#`; a single `#` still works.
+- **A Path is named after its own title.** The Skills and Attributes of a Dialectic or a Calling are printed under the last part of its write-up, so the Draconal was imported as "Synthesis" and the Gem Master as "See It Shine". The Path is now named after the title all its parts stand under, and its description holds the whole write-up with each part's title in bold. Paths under "Dialectics" are filed as Dialectic, under "Callings" as Calling.
+- **The World Below: Communities, Settlements and Dogmas are Paths.** A title of the form "Community: …", "Settlement: …", "Dogma: …", "Ancestry: …" or "Guild: …" is a Dawn Path of that kind, with its Skills where it has them (a Dogma has none) and its story hooks kept in its description. They used to be journal pages.
+- **Syntheses stay Syntheses.** A stray line of a table ended the list early, so every Synthesis was imported as a plain Edge. A list whose entries are each rated in dots is now ended only by a title set as large as its own. Theses and Syntheses are imported as such, each with its prerequisites, and the prerequisites link to the new Paths.
+- **Antagonists.**
+  - A name printed in ordinary type on the line above a stat block ("Summoned Snake", then "Template: Pest") names that block. The snake a Thesis summons is its own antagonist, and the Thesis is an Edge again instead of being swallowed by it.
+  - A title on a page that is mostly a stat block set in large type ("Snapjaws") is found by standing larger than the lines above and below it. The block was named after the scene it is in.
+  - A block with no pools of its own is a kind of the creature before it only when that creature is within a few pages. "City Walls" no longer borrows a snake's pools.
+  - A form to fill in ("Primary Pool: See Milestone Two") is left as text.
+- **Tags printed as a list.** Under "Weapon Tags", "Armor Tags" or "Tool Tags", every paragraph that opens with a name and a colon is a tag of that kind. A Trick a tag grants stays in the tag's text. The Delver's Guide gave three tags of ten thousand characters; it now gives 76.
+- **A manuscript's tables.** Rows between `[TABLE]` and `[END TABLE]` are never titles. Under "Example Weapons", "Example Armor" and "Example Tools" each row becomes a piece of equipment: its name, what it is, its tags and the kind of weapon it is listed under.
+- **Kalm rituals.** Under "… Rituals", an entry that opens on its prerequisites is imported as a ritual of that Calling.
+- **What the Delver's Guide draft gives now:** 17 Paths (6 Communities and Settlements, 4 Dogmas, 3 Dialectics, 4 Callings), 30 Theses, 23 Syntheses, 36 Sorceries, 4 Kalm rituals, 16 antagonists (the three creatures of the adventure, the summoned snake and the 12 settlement defenses), 2 Qualities, 4 Antitheses, 76 tags, 40 pieces of equipment, 40 status effects, 20 area effects, 124 Tricks, and the rest of the book as 299 journal pages.
+- **Other books read by shape gain from the same changes.** Both ashcans import their tags one by one, The World Below's ashcan names an antagonist it used to call after its scene, and the Steam Wars manuscript gives four vehicles that were run into the one before them.
+
+# v 0.1.30
+
+- **Contact tags from every game, in one list.** The tag drop-down now holds all 21 tags the books suggest: the nine of the Core Manual, *Archive* from At the Gates and Curseborne, *Bribes*, *Healer*, *Loyal* and *Training* from The World Below and Monster Kingdoms, and Jadestorm's *Authoritative*, *Cool*, *Persistent*, *Popular*, *Powerful*, *Reliable* and *Sympathetic*. Hovering over a tag says what it means, and for a tag not every game lists, which games do.
+  - **In the Character Builder**, as before: one drop-down per dot.
+  - **On character sheets**, a tag button beside each contact's tags opens the same list. Picking a tag adds it to the contact; picking one it already has takes it off. The text box stays, for tags of your own.
+- **Equipment can be narrowed by what it is.** In the Character Builder, the equipment list has a drop-down for Weapons, Armor, Gear and Vehicles, and is listed in that order.
+- **Pictures.**
+  - The Character Builder's first step has a **Choose picture** button for Foundry's file browser, and a **Tokenizer** or **Tokenizer 2** button when that module is active in the world. A token made there is shown beside the portrait and goes onto the character.
+  - The Antagonist Builder has had the same three buttons since v 0.1.24. Both builders now say, when neither module is active, that the button appears once one is.
+
+# v 0.1.29
+
+**Character Builder**
+
+- **Over budget shows red.** A count that has gone past what the step gives turns red: a Path's Skill dots, each Arena's Attribute dots, free Skill dots, contact dots, and the dots or number of Edges, spells and the rest. For Skill and Attribute dots the boxes turn red too. Short of the budget is still orange; on it, green.
+- **Read the whole entry before choosing.** Hovering over a row in a list, or over a Path card, opens a card beside it with the full text, its prerequisites and what it gives. Move the pointer onto the card to scroll it. It closes when the pointer leaves.
+- **Momentum Generators are a drop-down**, filled from the Path that suggests them: the ancestry in The World Below, the philosophy in Jadestorm, the heritage in Monster Kingdoms. A box beside it takes one of your own. Until that Path is chosen it is a plain text box.
+- **A sentence that introduces a list stands on its own line**, in bold, above the list (*Momentum Generators for elvs include:*), instead of ending the paragraph before it. This applies to the text shown in the builder; the items themselves are not changed.
+
+# v 0.1.28
+
+**Character Builder: choices you can read before you make them, and lists that show only what your character can take.**
+
+- **Paths are cards, not a drop-down.** Hover over a Path to read what it is and what it gives; click to choose it, click again to take it back. Once chosen, its full description from the book is shown under the cards, with its Skills, Attribute dots and anything else it lists.
+- **At the Gates has no Major or Minor Paths**, and the builder no longer says it does. A Heritage and an Upbringing still give 4 Attribute dots and 3 Skill dots, a Profession 10 and 6.
+- **At the Gates Perks and advantages are shown, not typed.** Choosing a Heritage shows its Perk; choosing an Upbringing shows its advantages. Both are written on the character's sheet when the Storyguide creates it.
+- **Pillar of magic and Keystone Block are buttons.** The Pillars offered are the ones your Profession teaches; the Keystone Blocks are those of the Pillar you chose; the spell list shows that Pillar's spells only.
+- **A Profession brings its own technique and starting gear.** Both are added when you choose the Profession and swapped if you change it. The second technique is offered from the Profession's Art only.
+- **Only what you qualify for is listed.** Edges, Theses, Syntheses, spells, Sorceries and techniques with prerequisites are hidden until the character meets them: the right Path, enough dots in a Skill or Attribute, another Edge, or (for At the Gates spells) the Echelon.
+  - Each row shows its requirements one by one, ticked as met. A requirement that is another Edge can be opened from the row.
+  - **Show what I do not qualify for** (top right) lists the rest, marked with what is missing.
+  - A pick the character stops qualifying for, after a change further up, is flagged on its step and in the review.
+  - A line the books word in a way the builder cannot read is shown with a question mark instead of being hidden.
+- **Lists can be narrowed by the book's own groups**: a Pillar and Block, a practice, an Art. With **Every game** ticked, each group carries its game's name.
+- **Contact tags are chosen from a list**, one per dot: Dangerous, Fence, Influential, Informant, Investigator, Mentor, Moneyed, Security, Sneaky. Hover over a tag to read what it means, or write your own.
+- **Attributes and Skills have tooltips**, in the builder and on character sheets. A Skill's tooltip gives its game's own examples; an Attribute's says what it measures and lists the Skill actions that game pairs with it.
+- **"Add a contact" is no longer struck through.** On a full step the next section's rule was drawn across it.
+
+**Items**
+
+- **Required items.** A Path, Edge, spell or technique has a box for the items it needs. Drag an item onto it to link it; click a link to open that item. The printed prerequisites line stays, for what is not an item.
+- **The importer links them.** After a book is imported, each item's prerequisites are matched to the Paths, Edges and powers of the same compendium and linked. Names it cannot find are listed unlinked.
+  - For a book imported before this version, run the import again into the same compendium: nothing is made twice, and the links are added.
+- **The description box grows with the window.**
+
+# v 0.1.27
+
+**Character Builder: make a character step by step, in any of the games, with the Storyguide's approval.**
+
+- **Where it is**
+  - A **Character Builder** button at the top of the Actors tab. Every player can use it. `game.spu.characterBuilder()` opens it from a macro.
+- **Step 0: the game**
+  - A drop-down with every Storypath Ultra game in the system: the Core Manual, At the Gates, Curseborne, The World Below, and the three drafts (Steam Wars, Jadestorm, Monster Kingdoms). It starts on the world's own game.
+  - Changing the game starts that game's steps over; the name, concept and picture are kept.
+- **The steps are the book's own**, in the book's order, one at a time. Each shows the rule in short with its page, counts what you have placed against what the step gives, and lists what is still missing.
+  - **Core Manual:** Concept, Major Path, Minor Paths, Finalize statistics, Aspirations.
+  - **At the Gates:** Concept, Heritage, Upbringing, Profession (techniques, Pillar, Keystone and three spells), Round out, Bonds, Aspirations.
+  - **Curseborne:** Concept, Lineage (with torments), Family (only the Families of your Lineage are offered), Role, Finalize statistics, Edges and spells, Bonds, Aspirations.
+  - **The World Below:** Concept, Dawn (ancestry, community or settlement, dogma, guild), Dialectic, Calling, Personal interest, Heroic talents, Forging the party.
+  - **Steam Wars:** Concept, Role, Alliance, Origin, Finalize, Forming the crew.
+  - **Jadestorm:** Concept, Hook (origin, bloodline, philosophy), Discipline, Nether, Personal interest, Jadebearer powers, Forming the party.
+  - **Monster Kingdoms:** Concept, Kingdom (realm, heritage, house, doctrine; only the houses of your heritage are offered), Mantle, Dusk, Personal interest, Nefarious talents, Forging the squad.
+- **Paths**
+  - Paths come from the world and the compendiums, so import the game's book first. A Path that is not there can be written in by hand.
+  - Where a game lets you choose, tick which Path is the Major one. The dots follow: 6 Skill dots, 10 Attribute dots and 3 contact dots for the Major Path; 3, 4 and 1 for a Minor one.
+  - Skill dots go only into the Skills the chosen Path teaches. Attribute dots are counted per Arena, as the Path lists them.
+- **Edges, spells and the rest**
+  - Each list is searchable and shows the rating, the book's group and the prerequisites; hover for the text. Dragging an item onto the window adds it too.
+  - Budgets follow the game and your Major Path: The World Below gives 8 or 7 dots of Theses, 6 or 5 of Syntheses and 4 or 3 of Sorceries; Jadestorm 7 or 5 dots of Edges, 3 or 1 Chains and 3 or 1 Gateway Sorceries; Monster Kingdoms 8 or 7 dots of Edges, 2 or 1 sceptres and one crown; Curseborne and Steam Wars 5 dots of Edges.
+  - Something the compendiums do not hold can be written in by name.
+  - **Every game** (top right) also offers the other games' Paths, Edges, spells and gear.
+- **Saving and approval** work as in the 10,000 Swords charactermancer.
+  - **Nothing saves on its own.** Closing the window with unsaved changes asks first.
+  - **Save to chat** puts the draft on a chat card whispered to the Storyguide and the player. Saving again updates the same card.
+  - **Open in the Character Builder** on the card works for the player who saved it and for any Storyguide. Other players do not see the button.
+  - **Submit to the Storyguide** marks the card *Waiting for approval* and whispers a line to the Storyguide.
+  - **Storyguide review.** The Storyguide opens the card, can change anything, and can leave a note that shows on the card. **Send back for changes** returns it to the player with the note.
+  - **Only a Storyguide can create the character.** *Create character in the Actors tab* asks for the owning player and lists anything still missing; the Storyguide may create it anyway. The card then shows **Created** and the draft is locked.
+- **The character** gets its game's sheet, Attributes and Skills, contacts (with their Path and tags), bonds, Aspirations, Momentum Generators, the game's own traits (Echelon, Keystone, torments, Entanglement, Jade, Infamy), and its Paths, Edges, spells, techniques and gear as items, the Major Path marked.
+
+**Enhancements are set up on import.**
+
+- An Edge, spell, Path, technique, power, Quality or status effect whose text gives an Enhancement (*gain +2 Enhancement to actions to keep it hidden*) is imported with that Enhancement on it: its value, whether it stacks, and what it is for. It can be clicked in the roll window straight away.
+- The preview row shows what was read (*Enhancements: +2, +1 stacks*).
+- The Character Builder does the same for the items it puts on a new character, when they have none set.
+- A bonus the text gives to someone else (*attackers gain +1 Enhancement*) and penalties are left out. Equipment keeps the rating its tags give.
+- Items imported before this version are not changed. Import the book again into a new compendium, or add the Enhancement on the item.
+
 # v 0.1.26
 
 **The importer reads character sheets, and keeps loose text in one journal.**

@@ -195,7 +195,8 @@
       "rating": "Dots",
       "tags": "Tags",
       "bond": "Bond",
-      "rollHint": "Roll this contact's action"
+      "rollHint": "Roll this contact's action",
+      "tagPick": "Choose from every game's suggested tags. Picking one the contact has takes it off."
     },
     "Bond": {
       "name": "Character",
@@ -358,7 +359,12 @@
         "none": "None yet. Add one to offer it in the roll window of whoever carries this.",
         "stacking": "Stacks",
         "stackingHint": "Tick this only when the rule says the Enhancement stacks. Otherwise just the highest Enhancement on a roll counts."
-      }
+      },
+      "requires": "Required items",
+      "requiresHint": "Drag the Paths, Edges or powers this one needs onto this box. Each opens when clicked.",
+      "requiresNone": "None linked.",
+      "requiresUnlinked": "Named in the prerequisites, but not linked to an item yet.",
+      "requiresRemove": "Remove this link"
     },
     "Roll": {
       "title": "Action",
@@ -547,7 +553,10 @@
       "packActorsOld": "Antagonists",
       "packJournal": "Journal",
       "pageType": "Journal page",
-      "makingJournal": "Writing the journal…"
+      "makingJournal": "Writing the journal…",
+      "stacks": "stacks",
+      "linked": "Linked {count} prerequisites to their items.",
+      "linking": "Linking prerequisites: {n} of {of}…"
     },
     "Cooldown": {
       "dynamic": "Dynamic",
@@ -1090,7 +1099,654 @@
       },
       "category": "Book group",
       "anyCategory": "Every book group",
-      "otherSource": "Other"
+      "otherSource": "Other",
+      "tokenizerHint": "With the Tokenizer or Tokenizer 2 module active in this world, a button for it appears here."
+    },
+    "CB": {
+      "title": "Character Builder",
+      "button": "Character Builder",
+      "unnamed": "Unnamed character",
+      "unknownPlayer": "Unknown player",
+      "player": "Player",
+      "stepN": "Step {n}",
+      "step": {
+        "game": "Choose a game",
+        "review": "Review and approval"
+      },
+      "gameRule": "Choose the Storypath Ultra game this character is for. The steps that follow are that game's own, in the order its book gives them.",
+      "stepsOf": "{game}: the steps",
+      "draftHint": "This game is read from a draft manuscript. Its steps and numbers can change before the book is printed.",
+      "noCatalog": "No Paths, Edges or spells of {game} were found in this world or its compendiums. Import the book first, or write names in by hand as you go.",
+      "howItWorks": "Nothing is saved while you work. Save to chat puts the draft on a card whispered to you and the Storyguide, and you can open it again from there. Submit it when it is ready; the Storyguide reviews it and creates the character.",
+      "state": {
+        "draft": "Draft",
+        "ready": "Ready",
+        "submitted": "Waiting for approval",
+        "created": "Created"
+      },
+      "rank": {
+        "major": "Major Path",
+        "minor": "Minor Path"
+      },
+      "unit": {
+        "dots": "dots",
+        "count": "chosen"
+      },
+      "unsaved": "unsaved changes",
+      "notSaved": "not saved yet",
+      "save": "Save to chat",
+      "submit": "Submit to the Storyguide",
+      "sendBack": "Send back for changes",
+      "createActor": "Create character in the Actors tab",
+      "gmCreates": "Only the Storyguide can create the character from this draft.",
+      "back": "Back",
+      "next": "Next",
+      "refresh": "Read the world and compendiums again",
+      "allGames": "Every game",
+      "allGamesHint": "Also offer Paths, Edges, spells and gear from the other Storypath Ultra games.",
+      "makeMajor": "This is my Major Path",
+      "choose": "Choose…",
+      "noneFound": "Nothing found",
+      "orWrite": "or write one in",
+      "gone": "no longer there",
+      "written": "written in",
+      "inspect": "Open it",
+      "anySkill": "Choose a Path to see its Skills. Until then any Skill can take the dots.",
+      "freeArenas": "This Path does not say which Arenas its dots go to; place them as its text says.",
+      "contactHints": "The Path suggests",
+      "remove": "Remove",
+      "add": "Add",
+      "addContact": "Add a contact",
+      "addBond": "Add a bond",
+      "freeSkills": "Free Skill dots",
+      "freeSkillBudget": "Skill dots this game gives here",
+      "totalHint": "From Paths + free = total",
+      "contactsRule": "Share the dots between three to five contacts, 1 to 3 dots each, with at least one from each Path. Each dot gives the contact one tag.",
+      "nothingChosen": "Nothing chosen yet. Add from the list, or drag an item here.",
+      "writeIn": "Not in the list? Write its name and press Enter",
+      "search": "Search {count}…",
+      "more": "{count} more: narrow the search.",
+      "generators": "Momentum Generator",
+      "generatorsRule": "A feat that adds Momentum to the pool when the character does it.",
+      "short": "Short-term Aspiration",
+      "long": "Long-term Aspiration",
+      "bondWith": "With whom",
+      "bondNotes": "What it is",
+      "positiveHint": "Ticked: a positive bond. Unticked: a negative one.",
+      "sheet": "The sheet so far",
+      "statsRule": "Defense 1 and Integrity 1. Three Injury Levels of seven boxes. Initiative pool: {initiative}.",
+      "stillToDo": "Still to do",
+      "allDone": "Every step is complete.",
+      "gmNote": "Storyguide's note",
+      "gmNoteHint": "Shown on the chat card and to the player.",
+      "noNote": "No note.",
+      "locked": "{name} was created. This draft is locked.",
+      "issue": {
+        "left": "{what}: {n} left to place.",
+        "over": "{what}: {n} too many.",
+        "name": "The character needs a name.",
+        "concept": "Write a concept.",
+        "pick": "Choose: {what}.",
+        "skillDots": "{path}, Skill dots",
+        "arenaDots": "{path}, {arena} Attribute dots",
+        "attributeDots": "{path}, Attribute dots",
+        "contactDots": "{path}, contact dots",
+        "notPathSkill": "{path}: {skills} is not one of its Skills.",
+        "eachSkill": "{path} is the Major Path: at least one dot in each of {n} of its Skills.",
+        "freeSkills": "Free Skill dots",
+        "cap": "{what} would be {n}. No trait starts above 5.",
+        "contactsAll": "Contact dots",
+        "contactCount": "Share the dots between at least three contacts.",
+        "contactPath": "No contact yet from: {paths}.",
+        "dots": "{what}, dots",
+        "count": "{what}",
+        "field": "Fill in: {what}.",
+        "generator": "Choose a Momentum Generator.",
+        "short": "Write two short-term Aspirations.",
+        "long": "Write a long-term Aspiration.",
+        "bonds": "Add at least one bond.",
+        "tags": "Give {names} one tag for each dot.",
+        "prereq": "{name}: prerequisites not met ({what})."
+      },
+      "card": {
+        "title": "Character Builder · {name}",
+        "player": "Player",
+        "created": "{name} is in the Actors tab.",
+        "submitted": "The Storyguide can review it and create the character.",
+        "ready": "Every step is complete. Not submitted yet.",
+        "draft": "Still to do: {steps}.",
+        "gm": "Storyguide",
+        "savedBy": "Last saved by {name}.",
+        "openSheet": "Open character",
+        "open": "Open in the Character Builder",
+        "view": "View the draft"
+      },
+      "info": {
+        "saved": "{name} was saved to chat. The card is whispered to the Storyguide and {player}.",
+        "submitted": "{name} was submitted to the Storyguide.",
+        "submittedLine": "{player} submitted {name} for approval.",
+        "sentBack": "The draft went back to {player}.",
+        "sentBackLine": "The Storyguide sent {name} back for changes. Open the card to read the note.",
+        "created": "{name} was created in the Actors tab.",
+        "createdLine": "{name} was approved and is in the Actors tab."
+      },
+      "warn": {
+        "noDraft": "That card holds no draft.",
+        "notYours": "Only the player who saved this draft, or a Storyguide, can open it.",
+        "gmOnly": "Only a Storyguide can create the character from a draft.",
+        "actorGone": "That character is no longer in the Actors tab.",
+        "gone": "That item is no longer there.",
+        "missing": "Left out, because they are no longer in the world or a compendium: {names}.",
+        "dropStep": "Go to the step it belongs to, then drop it there.",
+        "dropPath": "{name} does not fit a Path of this step.",
+        "dropHere": "{name} does not belong on this step."
+      },
+      "confirm": {
+        "close": "This draft has changes that are not saved to chat. Close and lose them?",
+        "game": "Changing the game starts the {game} draft over. The name, concept and picture are kept. Go on?"
+      },
+      "create": {
+        "title": "Create character",
+        "ask": "Create {name} in the Actors tab?",
+        "owner": "Owner",
+        "noOwner": "No player owner",
+        "notDone": "Not complete yet:",
+        "anywayHint": "Creating it now is the Storyguide's call; the character can still be finished on its sheet.",
+        "done": "Every step is complete.",
+        "anyway": "Create anyway",
+        "ok": "Create character"
+      },
+      "core": {
+        "step": {
+          "concept": {
+            "title": "Concept",
+            "rule": "A short phrase or sentence for who the character is and what they do (Core Manual p.23)."
+          },
+          "major": {
+            "title": "Major Path",
+            "rule": "The Path that matters most in the character's life. It gives 6 Skill dots among its Skills, 10 Attribute dots in the Arenas it lists (every Attribute starts at 1) and 3 contact dots, and a bond rated 2 with another player's character (p.24)."
+          },
+          "minor": {
+            "title": "Minor Paths",
+            "rule": "One Path from each of the two remaining Path categories. Each gives 3 Skill dots among its Skills, 4 Attribute dots in its Arenas, 1 contact dot and a bond rated 1 with another player's character (p.24)."
+          },
+          "finalize": {
+            "title": "Finalize statistics",
+            "rule": "Three or four more Skill dots, depending on the game, in any Skills. Defense and Integrity are 1. Give each contact one tag per dot. Edges and a template apply only if your game's setting uses them (p.25)."
+          },
+          "aspirations": {
+            "title": "Aspirations",
+            "rule": "One long-term Aspiration and two short-term ones. They can also be left open and filled in during play (p.25)."
+          }
+        },
+        "slot": {
+          "major": "Major Path",
+          "minor1": "First Minor Path",
+          "minor2": "Second Minor Path"
+        },
+        "group": {
+          "edges": "Edges"
+        },
+        "field": {
+          "template": "Template and notes"
+        },
+        "bonds": "The Major Path gives a bond rated 2 with one other player's character; each Minor Path a bond rated 1.",
+        "groupHint": {
+          "edges": "How many Edge dots a character starts with is set by the game's setting; five is a common figure."
+        },
+        "fieldHint": {
+          "template": "What the setting's template adds, if it has one."
+        }
+      },
+      "atg": {
+        "step": {
+          "concept": {
+            "title": "Decide a concept",
+            "rule": "A short phrase or sentence for who the character is (At the Gates p.81)."
+          },
+          "heritage": {
+            "title": "Select your Heritage",
+            "rule": "The nation the character calls home. Each Heritage comes in two versions, one for each of its Perks: choose the one whose Perk you want. Then assign 4 Attribute dots in its Arenas and 3 Skill dots among its Skills (p.81)."
+          },
+          "upbringing": {
+            "title": "Select your Upbringing",
+            "rule": "How the character was raised and taught. Assign 4 Attribute dots in its Arenas and 3 Skill dots among its Skills. Its advantages are shown below (p.81)."
+          },
+          "profession": {
+            "title": "Select your Profession",
+            "rule": "Assign 10 Attribute dots and 6 Skill dots. You gain the starting technique of the Profession's Art and choose one more. Choose a Pillar of magic your Profession teaches, a Keystone Block in it, and three spells from that Pillar. The Profession's starting gear is listed for you (p.81)."
+          },
+          "round": {
+            "title": "Round out your character",
+            "rule": "4 more Skill dots in any Skills. 5 dots of contacts: three to five contacts, at least one from each Path. Defense and Integrity are 1; Echelon starts at 1 (p.112)."
+          },
+          "bonds": {
+            "title": "Create character bonds",
+            "rule": "A bond rated 2 with one other player's character, and bonds rated 1 with all the others (p.112)."
+          },
+          "aspirations": {
+            "title": "Determine your Aspirations",
+            "rule": "Two short-term Aspirations and one long-term Aspiration. The Storyguide sets the Group Aspiration (p.113)."
+          }
+        },
+        "slot": {
+          "heritage": "Heritage",
+          "upbringing": "Upbringing",
+          "profession": "Profession"
+        },
+        "group": {
+          "techniques": "Techniques",
+          "spells": "Spells",
+          "gear": "Starting equipment"
+        },
+        "field": {
+          "pillar": "Pillar of magic",
+          "keystone": "Keystone Block",
+          "echelon": "Echelon"
+        },
+        "bonds": "A bond rated 2 with one other player's character, then rated 1 with each of the others. Bonds with Storyguide characters need the Storyguide's approval.",
+        "groupHint": {
+          "techniques": "Your Profession's own technique is added for you. Choose one more from its Art that you meet the requirements for.",
+          "spells": "Three spells from your Pillar, from any of its Blocks.",
+          "gear": "Your Profession's starting gear is added for you. Change or add to it as your Storyguide allows."
+        },
+        "fieldHint": {
+          "echelon": "Usually 1; the Storyguide may start the group higher (p.119).",
+          "pillar": "The Pillars your Profession teaches. Your spells come from the one you choose.",
+          "keystone": "One Block of your Pillar. Spells of your Keystone Block gain +1 Enhancement (p.187)."
+        }
+      },
+      "curseborne": {
+        "step": {
+          "concept": {
+            "title": "Decide on a concept",
+            "rule": "A one-line description of the character (Curseborne p.223)."
+          },
+          "lineage": {
+            "title": "Choose a Lineage Path",
+            "rule": "The form the curse takes. Decide whether Lineage is the Major or a Minor Path. Major: 6 Skill dots, at least one in each of three of its Skills, and 10 Attribute dots. Minor: 3 Skill dots and 4 Attribute dots. Choose one Lineage torment and write a personal one (p.225)."
+          },
+          "family": {
+            "title": "Choose a Family Path",
+            "rule": "A Family of your Lineage. It is the Major Path if the Lineage is Minor, and Minor otherwise. It gives one Motif and access to the Family's secret spells. The Major Path also gives its Inheritance (p.227)."
+          },
+          "role": {
+            "title": "Choose a Role Path",
+            "rule": "The character's profession or reason for being: 3 Skill dots among its Skills and 4 Attribute dots in its Arenas (p.228)."
+          },
+          "finalize": {
+            "title": "Finalize statistics",
+            "rule": "4 more Skill dots in any Skills. 5 dots of contacts: three to five contacts, at least one from each Path. Defense and Integrity are 1; Entanglement starts at 1 (p.231)."
+          },
+          "edges": {
+            "title": "Gain Edges and spells",
+            "rule": "5 dots of Edges, and three spells from your Lineage's practices or your Family's secret spells (p.232)."
+          },
+          "bonds": {
+            "title": "Character bonds",
+            "rule": "A bond rated 2 with one other character and bonds rated 1 with all the others."
+          },
+          "aspirations": {
+            "title": "Assign Aspirations",
+            "rule": "Three Aspirations: two short-term and one long-term."
+          }
+        },
+        "slot": {
+          "lineage": "Lineage",
+          "family": "Family",
+          "role": "Role"
+        },
+        "group": {
+          "edges": "Edges",
+          "spells": "Spells"
+        },
+        "field": {
+          "tormentLineage": "Lineage torment",
+          "tormentPersonal": "Personal torment",
+          "motifs": "Motif",
+          "inheritance": "Inheritance",
+          "entanglement": "Entanglement"
+        },
+        "bonds": "A bond rated 2 with one other character, then rated 1 with each of the others. Bonds with Storyguide characters need the Storyguide's approval.",
+        "groupHint": {
+          "spells": "From your Lineage's practices or your Family's secret spells. Spells with the Shared attunement come later, in play."
+        },
+        "fieldHint": {
+          "inheritance": "What your Major Path's Inheritance gives.",
+          "motifs": "One from your Family's list.",
+          "entanglement": "Usually 1; the Storyguide may start the group higher (p.243)."
+        }
+      },
+      "twb": {
+        "step": {
+          "concept": {
+            "title": "Concept",
+            "rule": "A one-line description and a name, worked out with the other players and the Storyguide (The World Below p.79)."
+          },
+          "dawn": {
+            "title": "Dawn",
+            "rule": "Build the Dawn Path from an ancestry, a community or settlement, a dogma and a guild. As a Major Path it gives 6 Skill dots among its Skills, 10 Attribute dots in its Arenas and 3 contact dots; as a Minor Path 3, 4 and 1. Skills come from the community or settlement, Attributes from the guild. Choose two short-term Aspirations and a long-term one tied to the dogma, and a Momentum Generator tied to the ancestry (p.82)."
+          },
+          "dialectic": {
+            "title": "Dialectic",
+            "rule": "Choose a Dialectic Path. As a Major Path it gives 6 Skill dots among its Skills, 10 Attribute dots in its Arenas and 3 contact dots; as a Minor Path 3, 4 and 1. (p.86)."
+          },
+          "calling": {
+            "title": "Calling",
+            "rule": "Choose a Calling Path. As a Major Path it gives 6 Skill dots among its Skills, 10 Attribute dots in its Arenas and 3 contact dots; as a Minor Path 3, 4 and 1. (p.90)."
+          },
+          "interest": {
+            "title": "Personal interest",
+            "rule": "4 Skill dots in any Skills, also outside your Paths (p.93)."
+          },
+          "talents": {
+            "title": "Heroic talents",
+            "rule": "Theses: 8 dots if Dawn is the Major Path, 7 if not. Syntheses: 6 dots if Dialectic is Major, 5 if not. Sorceries: 4 dots if Calling is Major, 3 if not. The character must meet each one's prerequisites (p.94)."
+          },
+          "party": {
+            "title": "Forging the party",
+            "rule": "A bond rated 2 with one player character and bonds rated 1 with two others. Equip two of: a weapon, a piece of armor, a piece of adventuring equipment; and two personal items. Settle the Party Aspiration together (p.96)."
+          }
+        },
+        "slot": {
+          "dawn": "Dawn",
+          "dialectic": "Dialectic",
+          "calling": "Calling"
+        },
+        "group": {
+          "theses": "Theses",
+          "syntheses": "Syntheses",
+          "sorceries": "Sorceries",
+          "gear": "Equipment"
+        },
+        "field": {
+          "personal": "Personal items",
+          "party": "Party Aspiration"
+        },
+        "bonds": "One bond rated 2, and two bonds rated 1, each with a different player character.",
+        "pick": {
+          "ancestry": "Ancestry",
+          "community": "Community or settlement",
+          "dogma": "Dogma",
+          "guild": "Guild"
+        },
+        "groupHint": {
+          "gear": "Two of: one weapon, one piece of armor, one piece of equipment. Two personal items of no great use but of personal importance go in the box below."
+        }
+      },
+      "sw": {
+        "step": {
+          "concept": {
+            "title": "Concept",
+            "rule": "A one-line description and a name, worked out with the rest of the crew (Steam Wars draft p.38)."
+          },
+          "role": {
+            "title": "Role Path",
+            "rule": "The Major Path: 6 Skill dots among its three Skills, the Attribute dots it lists in each Arena (every Attribute starts at 1), and 3 contact dots (draft p.38)."
+          },
+          "alliance": {
+            "title": "Alliance Path",
+            "rule": "3 Skill dots among its three Skills, the Attribute dots it lists, and 1 contact dot (draft p.38)."
+          },
+          "origin": {
+            "title": "Origin Path",
+            "rule": "3 Skill dots among its three Skills, the Attribute dots it lists, and 1 contact dot (draft p.38)."
+          },
+          "finalize": {
+            "title": "Finalize",
+            "rule": "5 dots of Edges whose prerequisites you meet, and 4 Skill dots in any Skills. Defense and Integrity are 1. One tag per contact dot. Equip two of: a weapon, a piece of armor, a tool; and two personal items. Two short-term Aspirations and a long-term one tied to your Role (draft p.38)."
+          },
+          "crew": {
+            "title": "Forming the crew",
+            "rule": "A bond rated 2 with one player character and bonds rated 1 with two others. The crew chooses or builds its war rig and sets the Crew Aspiration together (draft p.39)."
+          }
+        },
+        "slot": {
+          "role": "Role",
+          "alliance": "Alliance",
+          "origin": "Origin"
+        },
+        "group": {
+          "edges": "Edges",
+          "gear": "Equipment"
+        },
+        "field": {
+          "personal": "Personal items",
+          "party": "Crew Aspiration"
+        },
+        "bonds": "One bond rated 2, and two bonds rated 1, each with a different player character.",
+        "groupHint": {
+          "gear": "Two of: one weapon, one piece of armor, one piece of equipment. Two personal items of no great use but of personal importance go in the box below."
+        }
+      },
+      "jadestorm": {
+        "step": {
+          "concept": {
+            "title": "Concept",
+            "rule": "A one-line description and a name, worked out with the other players and the Storyguide (Jadestorm draft p.78)."
+          },
+          "hook": {
+            "title": "Hook",
+            "rule": "Build the Hook Path from an origin, a bloodline and a philosophy. As a Major Path it gives 6 Skill dots among its Skills, 10 Attribute dots in its Arenas and 3 contact dots; as a Minor Path 3, 4 and 1. Skills come from the origin, Attributes from the bloodline. Choose a Momentum Generator from the philosophy, and two short-term Aspirations and a long-term one tied to it (draft p.78)."
+          },
+          "discipline": {
+            "title": "Discipline",
+            "rule": "Choose a Discipline Path. As a Major Path it gives 6 Skill dots among its Skills, 10 Attribute dots in its Arenas and 3 contact dots; as a Minor Path 3, 4 and 1. One contact may be your master (draft p.78)."
+          },
+          "nether": {
+            "title": "Nether",
+            "rule": "Choose a Nether Path. As a Major Path it gives 6 Skill dots among its Skills, 10 Attribute dots in its Arenas and 3 contact dots; as a Minor Path 3, 4 and 1. (draft p.79)."
+          },
+          "interest": {
+            "title": "Personal interest",
+            "rule": "4 Skill dots in any Skills, also outside your Paths (draft p.79)."
+          },
+          "powers": {
+            "title": "Jadebearer powers",
+            "rule": "Start with 1 Jade. Edges: 7 dots if Hook is the Major Path, 5 if not, plus your Major Path's Edge for free. Chains: 3 if Discipline is Major, 1 if not. Gateway Sorceries: 3 if Nether is Major, 1 if not (draft p.79)."
+          },
+          "party": {
+            "title": "Forming the party",
+            "rule": "A bond rated 2 with your master and one rated 2 with a player character, then bonds rated 1 with two others. Equip two of: a weapon, a piece of armor, a piece of equipment; and two personal items. Settle the Party Aspiration together (draft p.79)."
+          }
+        },
+        "slot": {
+          "hook": "Hook",
+          "discipline": "Discipline",
+          "nether": "Nether"
+        },
+        "group": {
+          "edges": "Edges",
+          "pathEdge": "Major Path Edge",
+          "chains": "Chains",
+          "gateways": "Gateway Sorceries",
+          "gear": "Equipment"
+        },
+        "field": {
+          "jade": "Jade",
+          "personal": "Personal items",
+          "party": "Party Aspiration"
+        },
+        "bonds": "A bond rated 2 with your master, one rated 2 with a player character, and two rated 1 with other player characters.",
+        "pick": {
+          "origin": "Origin",
+          "bloodline": "Bloodline",
+          "philosophy": "Philosophy"
+        },
+        "groupHint": {
+          "pathEdge": "The Edge tied to your Major Path's bloodline, Nether or Discipline. It costs no dots.",
+          "gear": "Two of: one weapon, one piece of armor, one piece of equipment. Two personal items of no great use but of personal importance go in the box below."
+        }
+      },
+      "mk": {
+        "step": {
+          "concept": {
+            "title": "Concept",
+            "rule": "A one-line description and a name, shared with the other players (Monster Kingdoms draft p.96)."
+          },
+          "kingdom": {
+            "title": "Kingdom",
+            "rule": "Build the Kingdom Path from a realm, a heritage, a house and a doctrine. As a Major Path it gives 6 Skill dots among its Skills, 10 Attribute dots in its Arenas and 3 contact dots; as a Minor Path 3, 4 and 1. Skills come from the realm, Attributes from the house. Choose two short-term Aspirations and a long-term one tied to the doctrine, and a Momentum Generator tied to the heritage (draft p.96)."
+          },
+          "mantle": {
+            "title": "Mantle",
+            "rule": "Choose a Mantle Path. As a Major Path it gives 6 Skill dots among its Skills, 10 Attribute dots in its Arenas and 3 contact dots; as a Minor Path 3, 4 and 1. (draft p.97)."
+          },
+          "dusk": {
+            "title": "Dusk",
+            "rule": "Choose a Dusk Path. As a Major Path it gives 6 Skill dots among its Skills, 10 Attribute dots in its Arenas and 3 contact dots; as a Minor Path 3, 4 and 1. (draft p.97)."
+          },
+          "interest": {
+            "title": "Personal interest",
+            "rule": "4 Skill dots in any Skills, also outside your Paths (draft p.97)."
+          },
+          "talents": {
+            "title": "Nefarious talents",
+            "rule": "Edges: 8 dots if Kingdom is the Major Path, 7 if not. Sceptres: 2 if Mantle is Major, 1 if not. One crown. The character must meet each one's prerequisites (draft p.97)."
+          },
+          "squad": {
+            "title": "Forging the squad",
+            "rule": "A bond rated 2 with one player character and bonds rated 1 with two others. Equip two of: a weapon, a piece of armor, a piece of adventuring equipment; and two personal items. Settle the Squad Aspiration, and a shared background if you want one (draft p.97)."
+          }
+        },
+        "slot": {
+          "kingdom": "Kingdom",
+          "mantle": "Mantle",
+          "dusk": "Dusk"
+        },
+        "group": {
+          "edges": "Edges",
+          "sceptres": "Sceptres",
+          "crowns": "Crowns",
+          "gear": "Equipment"
+        },
+        "field": {
+          "infamy": "Infamy",
+          "personal": "Personal items",
+          "party": "Squad Aspiration",
+          "background": "Shared background"
+        },
+        "bonds": "One bond rated 2, and two bonds rated 1, each with a different player character.",
+        "pick": {
+          "realm": "Realm",
+          "heritage": "Heritage",
+          "house": "House",
+          "doctrine": "Doctrine"
+        },
+        "groupHint": {
+          "gear": "Two of: one weapon, one piece of armor, one piece of equipment. Two personal items of no great use but of personal importance go in the box below."
+        }
+      },
+      "showUnmet": "Show what I do not qualify for",
+      "showUnmetHint": "The lists show only what this character meets the prerequisites for. Tick to see the rest, marked with what is missing.",
+      "hoverPath": "Hover over a Path to read it in full; click to choose it.",
+      "category": "Group",
+      "everyCategory": "Every group",
+      "otherWays": "or one of {count} other ways",
+      "hiddenUnmet": "{count} more are hidden: this character does not meet their prerequisites.",
+      "fromPath": "from your Path",
+      "unmet": "prerequisites not met",
+      "unmetHint": "A choice made since then means this character no longer qualifies.",
+      "perks": "Perks and advantages",
+      "perksNone": "{name} lists no Perk or advantage in its text.",
+      "perksWritten": "{name} was written in by hand, so there is no text to show.",
+      "perksChoose": "Choose the Path above to see what it gives.",
+      "choiceWaits": "Choose the one above first.",
+      "choiceNone": "None were found in the compendiums. Write it in:",
+      "chooseTag": "Choose a tag",
+      "ownTag": "or write your own",
+      "contactDots": "Dots, 1 to 3. Each dot is one tag.",
+      "tag": {
+        "archive": {
+          "label": "Archive",
+          "hint": "Holds deep or ancient lore you can draw on."
+        },
+        "authoritative": {
+          "label": "Authoritative",
+          "hint": "A leading expert in a field, and not shy about it."
+        },
+        "bribes": {
+          "label": "Bribes",
+          "hint": "Knows dirty secrets and how to make use of them."
+        },
+        "cool": {
+          "label": "Cool",
+          "hint": "Can charm a way past most social obstacles."
+        },
+        "dangerous": {
+          "label": "Dangerous",
+          "hint": "Quick to violence, and can bring it to bear for you."
+        },
+        "fence": {
+          "label": "Fence",
+          "hint": "Has a way into an illegal market, to buy or sell what cannot be had openly."
+        },
+        "healer": {
+          "label": "Healer",
+          "hint": "Trained to treat injuries, ordinary and otherwise."
+        },
+        "influential": {
+          "label": "Influential",
+          "hint": "Can open doors: gets you into places and circles that are closed to most."
+        },
+        "informant": {
+          "label": "Informant",
+          "hint": "Good at finding out and passing on information."
+        },
+        "investigator": {
+          "label": "Investigator",
+          "hint": "Good at turning up evidence."
+        },
+        "loyal": {
+          "label": "Loyal",
+          "hint": "Cannot be turned against you."
+        },
+        "mentor": {
+          "label": "Mentor",
+          "hint": "Gives guidance; in a scene, the Storyguide can speak through them."
+        },
+        "moneyed": {
+          "label": "Moneyed",
+          "hint": "Can lend a large sum, and expects it paid back."
+        },
+        "persistent": {
+          "label": "Persistent",
+          "hint": "Does not rest until the job is done."
+        },
+        "popular": {
+          "label": "Popular",
+          "hint": "What they do, others are likely to copy."
+        },
+        "powerful": {
+          "label": "Powerful",
+          "hint": "Given time, can bring down a person or a place."
+        },
+        "reliable": {
+          "label": "Reliable",
+          "hint": "Gets the task done competently and without show."
+        },
+        "security": {
+          "label": "Security",
+          "hint": "Can give you a safe place when you need one."
+        },
+        "sneaky": {
+          "label": "Sneaky",
+          "hint": "Good at getting in and out of places unseen."
+        },
+        "sympathetic": {
+          "label": "Sympathetic",
+          "hint": "Good at steadying you when you are under strain."
+        },
+        "training": {
+          "label": "Training",
+          "hint": "Helps you learn new skills and abilities."
+        }
+      },
+      "noText": "This entry has no text.",
+      "generatorsFrom": "Suggested by {names}. Choose one, or write your own.",
+      "generatorsNone": "None of the Paths chosen so far lists any. Choose the Path that does, or write one in.",
+      "generatorOwn": "or write your own",
+      "tagFrom": "Suggested in: {games}."
     }
   }
 }

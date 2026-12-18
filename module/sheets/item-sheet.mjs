@@ -10,7 +10,8 @@ export class SPUItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     position: { width: 520, height: 560 },
     window: { resizable: true },
     form: { submitOnChange: true },
-    actions: { enhancementAdd: SPUItemSheet.#onEnhancementAdd, enhancementDelete: SPUItemSheet.#onEnhancementDelete }
+    actions: { enhancementAdd: SPUItemSheet.#onEnhancementAdd, enhancementDelete: SPUItemSheet.#onEnhancementDelete,
+      requireOpen: SPUItemSheet.#onRequireOpen, requireDelete: SPUItemSheet.#onRequireDelete }
   };
 
   /** @override */
@@ -57,6 +58,9 @@ export class SPUItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         secrets: item.isOwner, relativeTo: item
       }),
       hasEnhancements: "enhancements" in fields,
+      // What it needs, as links: dropped here by hand, or made by the importer from the printed prerequisites.
+      hasRequires: "requires" in fields,
+      requires: (item.system.requires ?? []).map((r, index) => ({ ...r, index, dots: "•".repeat(r.rating ?? 0) })),
       enhancements: (item.system.enhancements ?? []).map((e, index) => ({ ...e, index })),
       editable: this.isEditable
     });
@@ -69,6 +73,43 @@ export class SPUItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const rows = data.system?.enhancements;
     if ( rows && !Array.isArray(rows) ) data.system.enhancements = Object.values(rows);
     return data;
+  }
+
+  /** @override */
+  _onRender(context, options) {
+    super._onRender(context, options);
+    const box = this.element.querySelector(".spu-requires");
+    if ( !box || !this.isEditable ) return;
+    box.addEventListener("dragover", event => event.preventDefault());
+    box.addEventListener("drop", event => this.#onRequireDrop(event));
+  }
+
+  /** An Item dropped on the box becomes one of the things this item needs. */
+  async #onRequireDrop(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    let data;
+    try { data = JSON.parse(event.dataTransfer.getData("text/plain")); } catch { return; }
+    if ( (data?.type !== "Item") || !data.uuid || (data.uuid === this.document.uuid) ) return;
+    const other = await fromUuid(data.uuid);
+    if ( !other ) return;
+    const rows = this.document.system.toObject().requires ?? [];
+    const same = rows.findIndex(r => (r.uuid === other.uuid) || (!r.uuid && (r.name.toLowerCase() === other.name.toLowerCase())));
+    const row = { uuid: other.uuid, name: other.name, rating: same >= 0 ? rows[same].rating : 0 };
+    if ( same >= 0 ) rows[same] = row; else rows.push(row);
+    await this.document.update({ "system.requires": rows });
+  }
+
+  static async #onRequireOpen(event, target) {
+    const other = await fromUuid(target.dataset.uuid);
+    if ( other ) other.sheet.render({ force: true });
+    else ui.notifications.warn(game.i18n.localize("SPU.CB.warn.gone"));
+  }
+
+  static async #onRequireDelete(event, target) {
+    const rows = this.document.system.toObject().requires ?? [];
+    rows.splice(Number(target.closest("[data-index]").dataset.index), 1);
+    await this.document.update({ "system.requires": rows });
   }
 
   static async #onEnhancementAdd() {

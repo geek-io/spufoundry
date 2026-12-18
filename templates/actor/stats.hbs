@@ -7,7 +7,8 @@
       <h4>{{arena.label}}</h4>
       {{#each arena.attributes as |attr|}}
       <div class="trait">
-        <a class="trait-name rollable" data-action="roll" data-attribute="{{attr.key}}" data-label="{{attr.label}}">{{attr.label}}</a>
+        <a class="trait-name rollable" data-action="roll" data-attribute="{{attr.key}}" data-label="{{attr.label}}"
+           data-tooltip-html="{{attr.tooltip}}" data-tooltip-class="spu-tooltip" data-tooltip-direction="RIGHT">{{attr.label}}</a>
         <div class="dots" data-path="system.attributes.{{attr.key}}.value" data-value="{{attr.value}}" data-min="1">
           {{#each attr.dots}}<button type="button" class="dot{{#if filled}} filled{{/if}}" data-action="setDots" data-n="{{n}}" aria-label="{{n}}"></button>{{/each}}
         </div>

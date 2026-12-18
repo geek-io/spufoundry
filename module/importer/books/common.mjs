@@ -33,7 +33,9 @@ export function readLines(text, { mend = true, furniture = null } = {}) {
     const marker = raw.match(/^\[\[p\.(-?\d+)\]\]$/);
     if ( marker ) { page = Number(marker[1]); continue; }
     let t = raw.replace(/\s+/g, " ").trim();
-    let heading = t.startsWith("# ");
+    // "# " is the largest type a title is set in, "## " the next size down…; pasted text has one level.
+    const level = t.match(/^(#+) /)?.[1].length ?? 0;
+    let heading = level > 0;
     const bare = plain(t.replace(/^#+\s*/, ""));
     // A stat block set a little larger than the page's text reads as a run of headings ("# Primary Pool: 6").
     // Its lines are stat lines all the same, and so are the lines its values wrap onto.
@@ -56,12 +58,13 @@ export function readLines(text, { mend = true, furniture = null } = {}) {
     }
     // A heading broken over two lines: "Craftsmen, Scholars, Merchants," + "and Entertainers".
     const before = lines.findLast(l => !l.blank);
-    if ( heading && before?.heading && ((before === lines.at(-1)) || !lines.at(-1)?.text)
+    // Set in another size, a line that reads as a title of its own ("Synthesis", then "The World Below") is one.
+    if ( heading && before?.heading && ((before.level === level) || !titleLike(bare)) && ((before === lines.at(-1)) || !lines.at(-1)?.text)
       && (/[,:–—\/-]$/.test(before.text) || /^(and|or|of|the)\b/i.test(bare) || /\b(and|or|of|the)$/i.test(before.text) || /^\([^()]*\)$/.test(bare)) ) {
       before.text = `${before.text}${before.text.endsWith("/") ? "" : " "}${t.replace(/^#+\s*/, "")}`;
       continue;
     }
-    lines.push({ text: heading ? t.replace(/^#+\s*/, "") : t, heading, page, blank: !t });
+    lines.push({ text: heading ? t.replace(/^#+\s*/, "") : t, heading, page, blank: !t, ...(heading ? { level } : {}) });
   }
   // A draft manuscript is one column of whole lines: nothing to mend.
   return mend ? mendLines(boxLines(lines), text) : lines;
@@ -441,6 +444,9 @@ export function readStatBlocks(lines, warnings, { game = "core", skip } = {}) {
       return;
     }
     const name = marks[b.title].name;
+    // A block with no pools is a kind of the creature before it only where that creature is close by: "City Walls"
+    // (Defense and Injuries alone) is no kind of a snake printed seventy pages earlier.
+    if ( bases.length && (Math.abs((lines[b.start].page ?? 0) - (bases[0].entry.page ?? 0)) > 3) ) bases = [];
     // Description: from the title to the stats, and after the stats until the next creature's title.
     const nextTitle = blocks.slice(n + 1).map(x => x.title).filter(x => x !== undefined && x > b.end)[0] ?? lines.length;
     const before = lines.slice(b.title + 1, b.start).filter((l, k) => !(marks[b.title + 1 + k].kind === "heading" && marks[b.title + 1 + k].creature && blocks.some(x => x.title === b.title + 1 + k)));

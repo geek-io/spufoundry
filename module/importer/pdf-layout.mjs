@@ -1,6 +1,7 @@
 /**
  * Put the positioned text of a PDF page back into reading order. Lines set in larger type are marked with "# "
- * so the parser can treat them as headings, and italic runs are wrapped in *asterisks*.
+ * so the parser can treat them as headings, and italic runs are wrapped in *asterisks*. Read as a whole book
+ * (headingLevels), the marks say how large each title is set: "# " for the largest type, "## " for the next…
  *
  * A page is read in bands from top to bottom. A line that runs across the gutter between the columns is read
  * on its own; the lines between two such lines are read as two columns, left first. This copes with pages that
@@ -20,8 +21,9 @@ export function fontStyle(name) {
  * @param {"auto"|"single"|"two"} [options.columns]
  * @param {number} [options.height]     Page height. Rows in the top and bottom margins are read on their own.
  * @param {Object<string, {italic: boolean, bold: boolean}>} [options.fonts]  Style of each font name on the page.
+ * @param {boolean} [options.sizes]     Mark each title with the size of its type ("#{16.1} Title") for headingLevels.
  */
-export function pageText(items, width, { columns = "auto", fonts = {}, height = 0 } = {}) {
+export function pageText(items, width, { columns = "auto", fonts = {}, height = 0, sizes = false } = {}) {
   const words = items.filter(item => typeof item.str === "string" && item.str.trim()).map(item => ({
     text: item.str, x: item.transform[4], y: item.transform[5], width: item.width ?? 0,
     height: Math.abs(item.transform[3]) || item.height || 10,
@@ -101,16 +103,39 @@ export function pageText(items, width, { columns = "auto", fonts = {}, height = 
   let region = [];
   const flush = () => {
     if ( !region.length ) return;
-    const left = region.map(r => ({ y: r.y, words: r.words.filter(w => w.x + w.width / 2 < gutter) })).filter(r => r.words.length);
-    const right = region.map(r => ({ y: r.y, words: r.words.filter(w => w.x + w.width / 2 >= gutter) })).filter(r => r.words.length);
-    out.push(...renderRows(left, normal));
+    const left = region.map(r => ({ y: r.y, title: r.title, words: r.words.filter(w => w.x + w.width / 2 < gutter) })).filter(r => r.words.length);
+    const right = region.map(r => ({ y: r.y, title: r.title, words: r.words.filter(w => w.x + w.width / 2 >= gutter) })).filter(r => r.words.length);
+    out.push(...renderRows(left, normal, sizes));
     if ( left.length && right.length ) out.push("");
-    out.push(...renderRows(right, normal));
+    out.push(...renderRows(right, normal, sizes));
     region = [];
   };
   // Running heads and page numbers sit in the margins; read them apart so they never join a column.
   const margin = normal * 3.5;
   const edge = row => height && ((row.y < margin) || (row.y > height - margin));
+  // A page that is mostly a stat block or a table set large has a large "normal": a title there is no larger than
+  // the page's type, but it is one short line in title case standing larger than the line above it and the line
+  // below it in its own column.
+  const tall = row => Math.max(...row.words.map(w => w.height));
+  const extent = row => [Math.min(...row.words.map(w => w.x)), Math.max(...row.words.map(w => w.x + w.width))];
+  const flow = rows.filter(r => r.words.length && !edge(r));
+  const minor = /^(a|an|and|as|at|by|for|from|in|into|of|on|or|the|to|with)$/;
+  flow.forEach((row, i) => {
+    const h = tall(row);
+    if ( (h > normal * 1.15) || (h < normal * 0.98) || row.words.some(w => w.height < h * 0.94) ) return;
+    const text = [...row.words].sort((a, b) => a.x - b.x).map(w => w.text).join(" ").replace(/\s+/g, " ").trim();
+    const parts = text.split(" ");
+    if ( (text.length > 48) || (parts.length > 6) || !/^[A-Z][A-Za-z’' &-]*$/.test(text) || parts.some((w, n) => n && !minor.test(w) && !/^[A-Z&]/.test(w)) ) return;
+    // The lines above and below it in the same column: the nearest rows that stand over or under its own words.
+    const [x0, x1] = extent(row);
+    const beside = r => { const [a, b] = extent(r); return (a < x1 + normal) && (b > x0 - normal) && r.words.some(w => (w.x < x1) && (w.x + w.width > x0 - normal * 0.5)); };
+    const above = flow.slice(0, i).findLast(beside);
+    const below = flow.slice(i + 1).find(beside);
+    if ( !above || !below || (above.y - row.y > h * 4) || (row.y - below.y > h * 4) ) return;
+    const near = (r, x) => Math.max(...r.words.filter(w => (w.x < x1 + normal) && (w.x + w.width > x0 - normal)).map(w => w.height), 0) || x;
+    if ( (near(above, h) * 1.2 > h) || (near(below, h) * 1.2 > h) ) return;
+    row.title = true;
+  });
   // A box set in larger type across both columns (a quotation, a piece of fiction) shares baselines with the
   // columns' text. Lift its words out so the columns read on their own; the box is read after them.
   const floats = [];
@@ -183,12 +208,12 @@ export function pageText(items, width, { columns = "auto", fonts = {}, height = 
     const table = tables.get(row);
     if ( table === null ) continue;
     if ( table ) { flush(); out.push("", ...table, ""); continue; }
-    if ( edge(row) || spans(row) || topTitle(row) ) { flush(); out.push(...renderRows([row], normal)); }
-    else if ( region.length && bandStart(row) ) { flush(); out.push(...renderRows([row], normal)); }
+    if ( edge(row) || spans(row) || topTitle(row) ) { flush(); out.push(...renderRows([row], normal, sizes)); }
+    else if ( region.length && bandStart(row) ) { flush(); out.push(...renderRows([row], normal, sizes)); }
     else region.push(row);
   }
   flush();
-  if ( floats.length ) out.push("", ...renderRows(floats.sort((a, b) => b.y - a.y), normal));
+  if ( floats.length ) out.push("", ...renderRows(floats.sort((a, b) => b.y - a.y), normal, sizes));
   return out.join("\n").replace(/\n{3,}/g, "\n\n");
 }
 
@@ -287,13 +312,13 @@ function joinDropCaps(words, normal) {
 }
 
 /** Turn rows of words into lines: spaces where the words stand apart, # before larger type, *italics*. */
-function renderRows(rows, normal) {
+function renderRows(rows, normal, sizes = false) {
   const lines = [];
   let lastY;
   for ( const row of rows ) {
     const sorted = [...row.words].sort((a, b) => a.x - b.x);
     const height = Math.max(...sorted.map(w => w.height));
-    const heading = (height > normal * 1.15);
+    const heading = (height > normal * 1.15) || Boolean(row.title);
     let text = "";
     let lastEnd;
     let italic = false;
@@ -318,9 +343,28 @@ function renderRows(rows, normal) {
     const isHeading = heading && (text.length < 110) && /[A-Za-z]{2}/.test(text);
     if ( (lastY !== undefined) && (lastY - row.y > normal * 1.8) ) lines.push("");
     lastY = row.y;
-    lines.push(isHeading ? `\n# ${text}\n` : text);
+    lines.push(isHeading ? `\n#${sizes ? `{${height.toFixed(1)}}` : ""} ${text}\n` : text);
   }
   return lines;
+}
+
+/**
+ * Turn the sizes pageText marked the titles with into levels for the whole book: "# " for the largest type any
+ * title is set in, "## " for the next size down, and so on. Sizes within a twentieth of each other are one level.
+ * @param {{page: number, text: string}[]} pages
+ */
+export function headingLevels(pages) {
+  const mark = /^#\{(\d+(?:\.\d+)?)\} /gm;
+  const found = new Set();
+  for ( const p of pages ) for ( const m of p.text.matchAll(mark) ) found.add(Number(m[1]));
+  const level = new Map();
+  let top = Infinity;
+  let n = 0;
+  for ( const size of [...found].sort((a, b) => b - a) ) {
+    if ( size < top * 0.95 ) { top = size; n = Math.min(9, n + 1); }
+    level.set(size, n);
+  }
+  return pages.map(p => ({ ...p, text: p.text.replace(mark, (m, size) => `${"#".repeat(level.get(Number(size)) ?? 1)} `) }));
 }
 
 /** Read "1-10, 15" into a sorted list of page numbers; empty means every page. */

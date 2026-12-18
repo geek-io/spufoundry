@@ -1,8 +1,10 @@
-import { pageText, pageRange, removeRunningHeaders, detectOffset, fontStyle } from "./pdf-layout.mjs";
+import { pageText, pageRange, removeRunningHeaders, detectOffset, fontStyle, headingLevels } from "./pdf-layout.mjs";
 
 /**
  * Read the text of a PDF in the browser with PDF.js (vendor/pdfjs). The file never leaves this computer.
  * Each page starts with a [[p.N]] line so entries can be given their page; N is the PDF page plus offset.
+ * Titles are marked "# ", "## ", "### "… from the largest type in the book down, so a reader can tell a section
+ * from the parts under it.
  */
 
 let library = null;
@@ -65,13 +67,14 @@ export async function extractPDF(source, { pages = "", columns = "auto", offset 
           try { fonts[id] = fontStyle(page.commonObjs.get(id)?.name); } catch { /* A font that never loaded has no style. */ }
         }
       } catch { /* Without fonts the text is still read, only without italics. */ }
-      const text = pageText(content.items, viewport.width, { columns, fonts, height: viewport.height });
+      const text = pageText(content.items, viewport.width, { columns, fonts, height: viewport.height, sizes: true });
       if ( text.replace(/\s/g, "").length < 30 ) warnings.push(`Page ${number} has no readable text. It may be a picture or a scan.`);
       output.push({ page: number, text });
       page.cleanup();
     }
-    const shift = (offset === "auto") ? detectOffset(output) : (Number(offset) || 0);
-    const cleaned = removeRunningHeaders(output, shift);
+    const levelled = headingLevels(output);
+    const shift = (offset === "auto") ? detectOffset(levelled) : (Number(offset) || 0);
+    const cleaned = removeRunningHeaders(levelled, shift);
     const text = cleaned.map(p => `[[p.${p.page + shift}]]\n${p.text}`).join("\n\n");
     return { text, pages: cleaned, warnings, total: pdf.numPages, offset: shift };
   }
