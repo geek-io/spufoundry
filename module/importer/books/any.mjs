@@ -7,6 +7,9 @@
  *   it is in, or "Unnamed antagonist" when the book prints its name as a picture;
  * - a title above "Path Skills:" is a Path, above "Cost:" and "Attunements:" a spell, above "Type:" a power,
  *   one rated in dots an Edge or an Heirloom, one with "Resolution:" a status effect, and so on;
+ * - where the book sets its titles in several sizes, a Path is named after the title its whole write-up stands
+ *   under, not after the last part of it ("Draconal", not the "Synthesis" its Skills are printed below);
+ * - The World Below's "Community: …", "Settlement: …", "Dogma: …" titles are Dawn Paths;
  * - a title named in a stat block's Qualities or powers is that Quality or power;
  * - every "Name (2 hits): …" line is a Trick, and every equipment table row a piece of equipment;
  * - a character sheet printed as text (Concept, Skills, Attributes…) is a player character;
@@ -26,6 +29,16 @@ const FIELD = /^(Prerequisites?|Type|Cost|Cooldown|Attunements?|Entanglement|Inj
 /** Titles that name a list or a box, never a creature or an entry of their own. */
 const GENERIC = /^(qualities|dread powers?(: .*)?|antagonist (powers?|arts?)|antitheses|actions|reactions|((new|example) )?((weapon|armor|armour|tool|gear|vehicle) )?tags?|story seeds?|story hook.*|plot hook.*|escalations?|relations|path|lineage path|special|using (a|an|the) .*|where to start|motifs|credits|introduction|(table of )?contents|tricks?|(new |example )?[\w’' -]* tricks|edges|[\w’' -]* edges|gear|relics|artifacts|heirlooms|(new |example )?(spells|rituals)|role paths)$/i;
 const TIERS = "Shiver|Fright|Terror|Nightmare|Shattered Space|Grunt|Adept|Elite|Archon|Sovereign|Pest|Blight|Scourge|Horror|Professional|Villain|Nemesis|Nascent|Risen|Worthy|Eternal|Scum|Bastard|Tyrant|Beyond";
+
+/** The World Below: the parts of a Dawn Path, each under a title that says which part it is. */
+const DAWN = /^(Ancestry|Community|Settlement|Dogma|Guild):\s*(\S.*)$/i;
+/** Titles over a run of Paths, and what a Path under them is. */
+const PATH_GROUPS = { dialectics: "Dialectic", callings: "Calling", lineages: "Lineage", origins: "Origin", roles: "Role", heritages: "Heritage", upbringings: "Upbringing", professions: "Profession" };
+/** A draft manuscript marks where a table starts and stops. */
+const TABLE_START = /^\[?TABLE\]?$/i;
+const TABLE_END = /^\[?(END TABLE|TABLE ENDS?)\]?$/i;
+/** Lists whose entries each carry a mark of their own (a rating, "Prerequisites:"): other titles do not end them. */
+const MARKED = new Set(["edge", "sorcery", "ritual", "heirloom"]);
 
 const item = (type, name, page, system) => ({ kind: "item", type, name: name.trim(), page: page ?? "", system });
 const filled = lines => lines.filter(l => !l.blank);
@@ -53,13 +66,13 @@ export function readContents(text) {
   const out = { pages: new Set(), chapters: [] };
   const front = Math.max(8, Math.ceil(pages.length * 0.08));
   for ( const p of pages.slice(0, front) ) {
-    const numbered = p.lines.filter(l => /\D\s*\d{1,3}\*?$/.test(l) || /^(#\s*)?\d{1,3}\s+\D/.test(l));
+    const numbered = p.lines.filter(l => /\D\s*\d{1,3}\*?$/.test(l) || /^(#+\s*)?\d{1,3}\s+\D/.test(l));
     // The last page of the contents can be short, or shared with something else.
     const runsOn = out.pages.has(p.page - 1) && (p.lines.length < 60) && (numbered.length >= p.lines.length * 0.25);
     if ( !runsOn && ((p.lines.length < 6) || (numbered.length < p.lines.length * 0.5)) ) continue;
     out.pages.add(p.page);
     for ( const l of p.lines ) {
-      const heading = l.startsWith("# ");
+      const heading = /^#+ /.test(l);
       // A line that also starts with a number is two columns run together: its page cannot be trusted.
       const m = plain(l.replace(/^#+\s*/, "")).match(/^(\D.*?[^\d\s])\s*(\d{1,3})$/);
       if ( !m || !heading ) continue;
@@ -88,6 +101,29 @@ function prepare(text) {
   let lines = readLines(text, { furniture });
   const toc = readContents(text);
   if ( toc.pages.size ) { const last = Math.max(...toc.pages); lines = lines.filter(l => (l.page === null) || (l.page > last)); }
+  // A manuscript's tables stand between "[TABLE]" and "[END TABLE]": their rows are no titles, whatever size they
+  // are set in. The first line may be the table's own title.
+  for ( let i = 0; i < lines.length; i++ ) {
+    if ( lines[i].blank || !TABLE_START.test(plain(lines[i].text)) ) continue;
+    let end = -1;
+    for ( let k = i + 1; (k < lines.length) && (k < i + 400); k++ ) {
+      if ( lines[k].blank ) continue;
+      const t = plain(lines[k].text);
+      if ( TABLE_END.test(t) ) { end = k; break; }
+      if ( TABLE_START.test(t) ) break;
+    }
+    if ( end < 0 ) continue;
+    let first = true;
+    for ( let k = i + 1; k < end; k++ ) {
+      if ( lines[k].blank ) continue;
+      if ( lines[k].heading && !(first && titleLike(headingName(lines[k].text))) ) lines[k] = { ...lines[k], heading: false, table: true };
+      else if ( !lines[k].heading ) lines[k] = { ...lines[k], table: true };
+      first = false;
+    }
+    lines[i] = { ...lines[i], heading: false, blank: true, text: "" };
+    lines[end] = { ...lines[end], heading: false, blank: true, text: "" };
+    i = end;
+  }
   const out = [];
   const after = i => lines.slice(i + 1).find(x => !x.blank);
   // How many brackets the stat block being read has open: its value runs on until they close.
@@ -104,6 +140,8 @@ function prepare(text) {
     if ( !l.heading && !l.stat && /^[A-Z0-9][A-Z0-9 ’'&,:\/-]{2,48}\s*\((?:[^()•]*;\s*)?•+(?:\s*(?:TO|to|-|–)\s*•+)?\)$/.test(plain(l.text)) ) { depth = 0; out.push({ ...l, heading: true }); continue; }
     if ( !l.heading || l.stat ) { out.push(l); continue; }
     const t = plain(l.text);
+    // "— Boneshaker, Iprecean Ichori" under a line of speech says who spoke it.
+    if ( /^[—–]\s*\S/.test(t) ) { out.push({ ...l, heading: false, text: `*${t}*` }); continue; }
     // A stat block set in large type: the end of a list that wrapped ("Piercing, Transcendent)") is no title.
     const prev = out.findLast(x => !x.blank);
     const next = after(i);
@@ -119,6 +157,20 @@ function prepare(text) {
     const sentence = !/[a-z][A-Z]/.test(t) && (t.split(/\s+/).filter(w => /^[a-z’'-]{4,}[.,;:!?]?$/.test(w)).length >= 2);
     if ( (t.length > 64) || sentence || !titleLike(name) || /^[a-z]/.test(t) || /[-–,]$/.test(t) ) { out.push({ ...l, heading: false, large: true, text: `*${t.replace(/\*/g, "")}*` }); continue; }
     out.push(l);
+  }
+  // A name printed in the text's own type on the line above a stat block ("Summoned Snake", then "Template: Pest")
+  // is that block's title.
+  for ( let i = 1; i < out.length; i++ ) {
+    if ( out[i].blank || out[i].heading || !STAT_START.test(plain(out[i].text)) ) continue;
+    let p = i - 1;
+    while ( (p >= 0) && out[p].blank ) p--;
+    if ( (p < 0) || out[p].heading || out[p].stat || out[p].large || out[p].table || /^\*/.test(out[p].text) ) continue;
+    const t = plain(out[p].text);
+    if ( (t.length > 40) || (t.split(/\s+/).length > 5) || /[.?!,:;)]$/.test(t) || FIELD.test(t) || STAT_ANY.test(t) || !titleLike(headingName(t)) || !/^[A-Z]/.test(t) || GENERIC.test(t) ) continue;
+    let pp = p - 1;
+    while ( (pp >= 0) && out[pp].blank ) pp--;
+    const closed = (pp < 0) || out[pp].heading || (out[pp].page !== out[p].page) || /[.!?:”"*)]$/.test(out[pp].text.trim());
+    if ( closed ) out[p] = { ...out[p], heading: true, level: 9, runin: true };
   }
   // Chapters: the title the contents name, on the page they name. Where the page has no such title, give it one.
   const same = (a, b) => key(a) === key(b);
@@ -205,6 +257,69 @@ function groupOf(name) {
 }
 
 /* -------------------------------------------- */
+/*  A manuscript's tables of equipment          */
+/* -------------------------------------------- */
+
+const SMALL_WORD = /^(a|an|and|as|at|by|for|from|in|into|of|on|or|the|to|with)$/;
+
+/**
+ * "Head of the Fallen This flail has a silver skull for its head": a manuscript sets a row's cells one after the
+ * other with nothing between them. The name is in title case; the description is a sentence, so its first word
+ * is followed by words in lower case.
+ * @returns {[string, string]|null}
+ */
+export function splitNameDescription(text) {
+  // "Hzetik HelmFinely scaled": the cells stand so close that the words ran together.
+  const words = text.replace(/([a-z’'])([A-Z][a-z])/g, "$1 $2").split(/\s+/).filter(Boolean);
+  const cap = w => /^[A-Z0-9“"‘']/.test(w);
+  for ( let k = 1; k < words.length - 1; k++ ) {
+    if ( !cap(words[k]) ) continue;
+    let n = k + 1;
+    while ( (n < words.length) && SMALL_WORD.test(words[n]) ) n++;
+    if ( (n >= words.length) || cap(words[n]) ) continue;
+    // "Forgotten Blade A Yorothi longsword": the sentence starts at its article.
+    const at = ((k > 1) && /^(A|An|The)$/.test(words[k - 1])) ? k - 1 : k;
+    return [words.slice(0, at).join(" "), words.slice(at).join(" ")];
+  }
+  return null;
+}
+
+/**
+ * The rows of a manuscript's table of weapons, armor or tools: a name, what it is, and its tags in italics, with
+ * a line now and then that names the kind of thing the rows under it are ("Short Blades", "Bludgeons").
+ */
+function readGearRows(rows, { kind, page, warnings }) {
+  const out = [];
+  let group = "";
+  let open = [];
+  rows.forEach((x, n) => {
+    const raw = x.text.trim();
+    const t = plain(raw);
+    if ( !open.length ) {
+      const header = t.match(/^(.*?)\s*Description\s+Tags$/i);
+      if ( header ) { if ( header[1] && !/^(name|item|weapons?|armou?r|tools?)$/i.test(header[1]) ) group = header[1]; return; }
+      if ( !raw.includes("*") && (t.length <= 40) && (t.split(/\s+/).length <= 5) && !/[.,;:]$/.test(t) && titleLike(t) && rows[n + 1] ) { group = t; return; }
+    }
+    open.push(x);
+    const next = rows[n + 1];
+    if ( !/\*[^*]+\*(\s*[×x]\s*\d+)?\s*[.,]?$/.test(raw) || (next && /^\*/.test(next.text.trim())) ) return;
+    const text = open.map(o => o.text.trim()).join(" ");
+    const first = open[0];
+    open = [];
+    const tail = text.match(/((?:\*[^*]+\*(?:\s*[×x]\s*\d+)?\s*[,.]?\s*)+)$/);
+    const cells = splitNameDescription(plain(text.slice(0, tail.index)));
+    if ( !cells ) { warnings.push(`A row of the table on p.${first.page ?? page ?? "?"} could not be split into a name and a description: "${plain(text).slice(0, 60)}…"`); return; }
+    const tags = plain(tail[1]).replace(/([a-z])\s*[x×]\s*(\d)/g, "$1 ×$2").replace(/\s*,\s*/g, ", ").replace(/[.,]\s*$/, "").trim();
+    const padded = [...tags.matchAll(/\bPadded\b(?:\s*[×x]\s*(\d))?/gi)].reduce((sum, m) => sum + Number(m[1] ?? 1), 0);
+    out.push(item("equipment", cells[0], first.page ?? page, {
+      kind, enhancement: (kind === "weapon") ? 1 : 0, armor: (kind === "armor") ? padded : 0, tags,
+      description: `${group ? `<p><em>${esc(group)}</em></p>` : ""}<p>${esc(cells[1])}</p>`
+    }));
+  });
+  return out;
+}
+
+/* -------------------------------------------- */
 /*  The reader                                  */
 /* -------------------------------------------- */
 
@@ -229,6 +344,13 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
   const spans = marks.length ? marks.map((at, n) => ({ name: lines[at].chapter, from: at, to: marks[n + 1] ?? lines.length })) : [];
   if ( !spans.length || (spans[0].from > 0) ) spans.unshift({ name: "", from: 0, to: spans[0]?.from ?? lines.length });
   const chapterOf = i => spans.findLast(s => s.from <= i) ?? spans[0];
+  // Where the book sets its titles in several sizes, a title stands under the nearest one above it set larger.
+  const levelled = new Set(lines.filter(l => l.heading && l.level && !l.runin).map(l => l.level)).size > 1;
+  const parentOf = i => {
+    if ( !levelled || !lines[i].level ) return -1;
+    for ( let k = i - 1; k >= 0; k-- ) if ( lines[k].heading && lines[k].level && (lines[k].level < lines[i].level) ) return k;
+    return -1;
+  };
 
   /* ---- Antagonists ---- */
 
@@ -299,6 +421,10 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
     if ( !part.some(l => !l.blank && STAT_START.test(plain(l.text))) ) continue;
     for ( const e of readStatBlocks(part, warnings, { game, skip }) ) {
       const at = e._at;
+      // "Primary Pool: See Milestone Two" is a form to fill in, not a creature.
+      const numbers = [e.system.pools?.primary?.value, e.system.pools?.secondary?.value, e.system.pools?.desperation?.value, e.system.defense?.value, e.system.injuries?.max].some(v => Number(v) > 0);
+      const told = part.slice(at.start, at.end + 1).filter(x => !x.blank && /:\s*See\b/.test(plain(x.text))).length;
+      if ( !numbers || (told >= 3) ) { warnings.push(`"${e.name}" (p.${e.page || "?"}) is set out like a stat block but gives no numbers of its own; it was left as text.`); continue; }
       actors.push({ entry: e, span, title: at.title + span.from, start: at.start + span.from, end: at.end + span.from, base: at.base });
     }
   }
@@ -317,13 +443,44 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
   };
   let group = null;
   let groupTitle = "";
+  let groupLevel = 0;
+  let groupAt = -1;
   let pathEnd = 0;
   for ( const i of heads ) {
     if ( consumed[i] ) continue;
     const l = lines[i];
     const name = nameOf(l.text, game);
     const g = groupOf(name);
-    if ( g?.kind === "path" ) groupTitle = g.label;
+    if ( g?.kind === "path" ) { groupTitle = g.label; groupLevel = 0; groupAt = -1; }
+    // "Dialectics", "Callings": what the Paths under the title are, until a title as large as it comes.
+    else if ( PATH_GROUPS[name.toLowerCase()] ) { groupTitle = PATH_GROUPS[name.toLowerCase()]; groupLevel = l.level ?? 0; groupAt = i; }
+    else if ( (groupAt >= 0) && (l.chapter || (i - groupAt > 1500) || ((levelled && groupLevel) ? (l.level && (l.level <= groupLevel)) : /^(chapter|part|appendix)\b/i.test(name))) ) { groupTitle = ""; groupLevel = 0; groupAt = -1; }
+    // The World Below: "Community: Furundin", "Dogma: Cult of the Mother Serpent". A Dogma has no Skills of its own.
+    const dawn = (game === "twb") ? plain(l.text).match(DAWN) : null;
+    if ( dawn ) {
+      let end = lines.length;
+      for ( const h of heads ) {
+        if ( h <= i ) continue;
+        const n = nameOf(lines[h].text, game);
+        const larger = levelled && lines[h].level && l.level && (lines[h].level <= l.level);
+        if ( consumed[h] || larger || DAWN.test(plain(lines[h].text)) || /\b(table|quick reference)$/i.test(n) || groupOf(n) || PATH_GROUPS[n.toLowerCase()]
+          || (!levelled && /^(ancestr(y|ies)|communit(y|ies)|settlements?|dogmas?|guilds?)( and (communities|settlements))?$/i.test(n)) ) { end = h; break; }
+      }
+      const kind = titleCase(dawn[1].toLowerCase());
+      let body = lines.slice(i + 1, end);
+      // Pasted text has no sizes to tell where a write-up stops: a community's ends at its Skills.
+      const at = body.findIndex(x => !x.blank && /^Skills:/.test(plain(x.text)));
+      if ( !levelled && (at >= 0) ) { let k = at + 1; while ( (k < body.length) && !body[k].blank && !body[k].heading && (k < at + 3) ) k++; end = i + 1 + k; body = body.slice(0, k); }
+      if ( size(body) >= 200 ) {
+        const skills = label(body, /^Skills:\s*/);
+        const shown = body.map(x => (x.heading ? { ...x, heading: false, text: `**${headingName(x.text)}**` } : x));
+        entries.push(item("path", headingName(dawn[2]), l.page, { game, category: `Dawn (${kind})`, major: false,
+          skills: SKILLS.filter(k => new RegExp(`\\b${k}\\b`, "i").test(skills)).map(skillKey), arenas: "", description: html(shown) }));
+        take(i, end);
+        pathEnd = end;
+        continue;
+      }
+    }
     const plainPath = /^(lineage )?path$/i.test(name);
     // A Family's Path runs to the foot of its page; any other entry to the next title.
     let end = nextHead(i);
@@ -347,6 +504,27 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
     if ( secret ) system.secretSpell = secret;
     let title = name;
     let from = i + 1;
+    // The Skills stand under the last part of a write-up ("Synthesis", under "Draconal"): the Path is named after
+    // the title the parts stand under, where no other Path has been read since, it is no title of a list, and the
+    // parts between are all set like the last one.
+    if ( !plainPath && levelled ) {
+      const p = parentOf(i);
+      const pn = (p >= 0) ? nameOf(lines[p].text, game) : "";
+      const parts = heads.filter(h => (h > p) && (h < i));
+      const list = !pn || groupOf(pn) || PATH_GROUPS[pn.toLowerCase()] || GENERIC.test(pn) || lines[p].chapter || /^(chapter|part|appendix|book)\b/i.test(pn) || !titleLike(pn) || (pn.length > 50);
+      const skilled = (p >= 0) && lines.slice(p, i).some(x => !x.blank && /^(Path )?Skills:/.test(plain(x.text)));
+      if ( (p >= pathEnd) && !consumed[p] && !list && !skilled && parts.length && parts.every(h => !consumed[h] && (lines[h].level === l.level)) ) {
+        title = pn;
+        from = p + 1;
+      }
+    }
+    // Pasted text has no sizes: under "Dialectics" or "Callings", a Path is named after the first title since the
+    // list's own or the Path before it.
+    if ( !plainPath && !levelled && (groupAt >= 0) ) {
+      const first = heads.find(h => (h > Math.max(groupAt, pathEnd - 1)) && (h < i) && !consumed[h] && (i - h < 400));
+      const fn = (first !== undefined) ? nameOf(lines[first].text, game) : "";
+      if ( fn && titleLike(fn) && !groupOf(fn) && !GENERIC.test(fn) && !lines.slice(first, i).some(x => !x.blank && /^(Path )?Skills:/.test(plain(x.text))) ) { title = fn; from = first + 1; }
+    }
     if ( plainPath ) {
       // The Family's own name is printed as a picture; its Path names it all the same.
       const around = [...lines.slice(Math.max(pathEnd, i - 14), i), ...body].filter(x => !x.blank).map(x => plain(x.text)).join(" ");
@@ -367,10 +545,13 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
       }
     }
     else system.category = groupTitle || (flat && !major ? "Role" : "Path");
-    const shown = lines.slice(Math.min(from, i + 1), end).filter((x, k) => (Math.min(from, i + 1) + k) !== i).map(x => (x.heading ? { ...x, heading: false, text: `**${headingName(x.text)}**` } : x));
+    // A write-up read from the title above its parts keeps every part's title; one found from its Path box does not
+    // repeat the word "Path".
+    const whole = !plainPath && (from <= i);
+    const shown = lines.slice(Math.min(from, i + 1), end).filter((x, k) => whole || ((Math.min(from, i + 1) + k) !== i)).map(x => (x.heading ? { ...x, heading: false, text: `**${headingName(x.text)}**` } : x));
     system.description = html(shown);
-    entries.push(item("path", title, lines[Math.min(from, i)].page ?? l.page, system));
-    take(Math.min(from, i), end);
+    entries.push(item("path", title, lines[whole ? from - 1 : Math.min(from, i)].page ?? l.page, system));
+    take(whole ? from - 1 : Math.min(from, i), end);
     pathEnd = end;
   }
 
@@ -394,12 +575,21 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
     const chars = size(body);
     const g = groupOf(name);
     const made = e => { entries.push(e); Object.defineProperty(e, "_line", { value: i, enumerable: false }); take(i, end); };
+    // A title set larger than the title of the list being read ends the list.
+    if ( group?.level && l.level && (l.level < group.level) && !g ) group = null;
     // A box of advice in the middle of a list is not one of its entries, and does not end it.
     if ( chars && !g && filled(body).every(x => x.large) ) { left.push({ at: i, end, name, page, body, generic: GENERIC.test(name), group: false }); continue; }
     // The entries of one list are all set alike: a title in other type is the next section, not one more entry.
     const caps = shouting(raw);
     const alike = () => { if ( group.caps === undefined ) group.caps = caps; return group.caps === caps; };
 
+    // A manuscript's table of weapons, armor or tools, under its title.
+    const gear = !r && name.match(/^(?:(?:new|example|sample|more)\s+)?(weapons|armou?r|tools|gear|equipment)$/i);
+    if ( gear && (body.filter(x => !x.blank && x.table).length >= 2) ) {
+      const kind = /armou?r/i.test(gear[1]) ? "armor" : (/weapons/i.test(gear[1]) ? "weapon" : "gear");
+      const found = readGearRows(body.filter(x => !x.blank && x.table), { kind, page, warnings });
+      if ( found.length ) { for ( const e of found ) made(e); continue; }
+    }
     // A spell: its cost and attunements (Curseborne), its keyword (At the Gates), its Wisdom (The World Below).
     const costs = top.find(t => /^Cost:/.test(t)) ?? "";
     // At the Gates: a spell names its cooldown; it belongs to the Pillar and Block whose titles stand above it.
@@ -450,6 +640,13 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
         suite: power ?? group?.suite ?? { curseborne: "Dread Power", twb: "Antithesis", atg: "Antagonist Art" }[game] ?? "Antagonist Power",
         rating: r?.rating ?? 0, cost: [label(body, /^Type:\s*/), injuries && `Injuries: ${injuries}`].filter(Boolean).join("; "), description: described(body)
       }));
+      continue;
+    }
+    // A ritual: under "… Rituals", an entry that opens on what it asks of the one who works it.
+    if ( (group?.kind === "ritual") && !g && !r && chars && (chars <= 4000) && top.slice(0, 2).some(t => /^Prerequisites?:/.test(t)) ) {
+      const whose = group.label.replace(/\s*rituals$/i, "");
+      const kind = (game === "twb") ? `Kalm ritual${whose && !/^kalm$/i.test(whose) ? ` (${whose})` : ""}` : group.label.replace(/s$/i, "");
+      made(item("spell", name, page, { ...(game === "core" ? {} : { game }), ...(game === "twb" ? { style: "simple" } : {}), rating: 1, prerequisites: label(body, /^Prerequisites?:\s*/), description: `<p><em>${esc(kind)}</em></p>` + described(body) }));
       continue;
     }
     // Rated in dots: an Heirloom under Gear, Relics or Artifacts, otherwise an Edge.
@@ -513,15 +710,33 @@ export function parseAny(text, { game = "core", sections = true } = {}) {
     }
     // A list's own title, or a section of the book.
     if ( g ) {
-      if ( !(g.keep && (group?.kind === "power")) ) group = g;
-      // "New Weapon Tag" over one "Warping: …" paragraph: the tag is named in the paragraph.
+      if ( !(g.keep && (group?.kind === "power")) ) { group = g; group.level = l.level ?? 0; }
+      // "New Weapon Tag" over one "Warping: …" paragraph, or "Weapon Tags" over a list of them: each tag is named
+      // at the head of its paragraph. A Trick a tag grants ("Salt Shock (3 hits): …") stays in the tag's text.
       if ( (g.kind === "tag") && chars ) {
-        const at = body.findIndex(x => { const m = x.blank ? null : plain(x.text).match(/^([A-Z][\w’'-]*(?: [\w’'-]+){0,2}):\s+\S/); return m && !FIELD.test(`${m[1]}:`); });
-        if ( at >= 0 ) { made(item("tag", plain(body[at].text).split(":")[0], page, { kind: g.tag, description: html(body.slice(at)) })); continue; }
+        const starts = [];
+        body.forEach((x, k) => {
+          if ( x.blank || x.heading || x.table || /^\*/.test(x.text) ) return;
+          const m = plain(x.text).match(/^([A-Z][\w’'-]*(?: [\w’'-]+){0,3}):\s+[A-Z0-9“"‘'(+−-]/);
+          // A line the text wrapped onto ("…they roll with a" / "Complication: unless bought off…") opens no tag.
+          const above = body.slice(0, k).findLast(y => !y.blank);
+          const wrapped = above && !above.heading && !/[.!?)”"*:]$/.test(above.text.trim());
+          if ( m && !wrapped && !FIELD.test(`${m[1]}:`) && !/\b(hits?|Tricks?)$/i.test(m[1]) ) starts.push(k);
+        });
+        if ( starts.length ) {
+          starts.forEach((at, n) => {
+            const part = body.slice(at, starts[n + 1] ?? body.length);
+            const [, tag, rest] = plain(part[0].text).match(/^([^:]+):\s*(.*)$/);
+            // A bullet the book sets as a letter of a symbol font ("Y All-terrain") is no part of the name.
+            made(item("tag", tag.replace(/^[=€yY.•❚♥]\s+(?=[A-Z])/, ""), part[0].page ?? page, { kind: g.tag, description: html([{ ...part[0], text: part[0].text.replace(/^\**[^:]+:\**\s*/, "") || rest }, ...part.slice(1)]) }));
+          });
+          continue;
+        }
       }
     }
-    // Anything else ends the list.
-    else group = null;
+    // Anything else ends the list, unless the list's entries carry a mark of their own and this title is set
+    // smaller than the list's (a part of its introduction) or, where sizes are not known, has nothing under it.
+    else if ( !(MARKED.has(group?.kind) && ((group.level && l.level) ? (l.level > group.level) : !chars)) ) group = null;
     // The title above a run of spells is their Practice; any short title may be the next one.
     if ( chars <= 400 ) lead = name;
     if ( chars ) left.push({ at: i, end, name, page, body, generic: GENERIC.test(name), group: Boolean(g) });

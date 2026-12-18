@@ -16,7 +16,17 @@
       <input type="text" name="system.contacts.{{c.index}}.name" value="{{c.name}}">
       <input type="text" name="system.contacts.{{c.index}}.path" value="{{c.path}}">
       <input type="number" name="system.contacts.{{c.index}}.rating" value="{{c.rating}}" min="1" max="3" step="1">
-      <input type="text" name="system.contacts.{{c.index}}.tags" value="{{c.tags}}">
+      <span class="spu-tag-cell">
+        <input type="text" name="system.contacts.{{c.index}}.tags" value="{{c.tags}}">
+        <details class="spu-tag-drop">
+          <summary data-tooltip="{{localize 'SPU.Contact.tagPick'}}"><i class="fa-solid fa-tags"></i></summary>
+          <ul>
+            {{#each @root.contactTags as |tag|}}
+            <li><a data-action="contactTag" data-index="{{c.index}}" data-tag="{{tag.label}}" data-tooltip="{{tag.hint}}" data-tooltip-direction="LEFT">{{tag.label}}</a></li>
+            {{/each}}
+          </ul>
+        </details>
+      </span>
       <input type="number" name="system.contacts.{{c.index}}.bond" value="{{c.bond}}" min="0" max="5" step="1">
       <span class="controls">
         <a data-action="roll" data-pool="8" data-enhancement="{{c.rating}}" data-label="{{c.name}}" data-tooltip="{{localize 'SPU.Contact.rollHint'}}"><i class="spu-d10"></i></a>

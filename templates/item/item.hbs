@@ -15,6 +15,20 @@
       {{/if}}
     {{/each}}
   </div>
+  {{#if hasRequires}}
+  <h3 class="spu-title">{{localize "SPU.Item.requires"}}</h3>
+  <ul class="spu-requires" data-tooltip="{{localize 'SPU.Item.requiresHint'}}">
+    {{#each requires}}
+    <li data-index="{{index}}" class="{{#unless uuid}}unlinked{{/unless}}">
+      {{#if uuid}}<a class="link" data-action="requireOpen" data-uuid="{{uuid}}"><i class="fa-solid fa-link"></i> {{name}}</a>{{else}}<span data-tooltip="{{localize 'SPU.Item.requiresUnlinked'}}">{{name}}</span>{{/if}}
+      {{#if dots}}<span class="rating">{{dots}}</span>{{/if}}
+      {{#if @root.editable}}<a data-action="requireDelete" data-tooltip="{{localize 'SPU.Item.requiresRemove'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+    </li>
+    {{else}}
+    <li class="hint">{{localize "SPU.Item.requiresNone"}} {{#if editable}}{{localize "SPU.Item.requiresHint"}}{{/if}}</li>
+    {{/each}}
+  </ul>
+  {{/if}}
   {{#if hasEnhancements}}
   <h3 class="spu-title">{{localize "SPU.Item.enhancements"}}
     {{#if editable}}<a class="add" data-action="enhancementAdd" data-tooltip="{{localize 'SPU.Item.enhancement.add'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}

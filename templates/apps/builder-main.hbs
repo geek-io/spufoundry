@@ -15,6 +15,7 @@
         {{#if tokenizer}}<button type="button" data-action="tokenizer"><i class="fa-solid fa-circle-user" inert></i> Tokenizer</button>{{/if}}
         {{#if tokenizer2}}<button type="button" data-action="tokenizer2"><i class="fa-solid fa-circle-user" inert></i> Tokenizer 2</button>{{/if}}
       </div>
+      {{#unless tokenizer}}{{#unless tokenizer2}}<p class="hint">{{localize "SPU.Builder.tokenizerHint"}}</p>{{/unless}}{{/unless}}
     </div>
   </header>
 

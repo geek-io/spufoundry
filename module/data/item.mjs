@@ -19,6 +19,17 @@ export const enhancements = () => new f.ArrayField(new f.SchemaField({
   hint: text("SPU.Item.enhancement.hint")
 }), { label: "SPU.Item.enhancements" });
 
+/**
+ * The other items an item needs before a character may take it: the Paths, Edges or powers its prerequisites name,
+ * each linked so it can be opened from here. The printed line stays beside it for what is not an item, such as a
+ * Skill rating.
+ */
+export const requires = () => new f.ArrayField(new f.SchemaField({
+  uuid: text("SPU.Item.requires"),
+  name: text("SPU.Sheet.name"),
+  rating: int("SPU.Item.rating", 0, 0, 5)
+}), { label: "SPU.Item.requires" });
+
 /** Which book and page the entry comes from. */
 const source = () => text("SPU.Item.source", "SPU.Item.sourceHint");
 
@@ -32,6 +43,7 @@ export class PathData extends foundry.abstract.TypeDataModel {
       category: text("SPU.Item.path.category", "SPU.Item.path.categoryHint"),
       major: new f.BooleanField({ initial: false, label: "SPU.Item.path.major" }),
       prerequisites: text("SPU.Item.prerequisites"),
+      requires: requires(),
       skills: new f.SetField(new f.StringField({ choices: choices(SPU.skills, "SPU.Skill") }), { label: "SPU.Item.path.skills", hint: "SPU.Item.path.skillsHint" }),
       arenas: text("SPU.Item.path.arenas", "SPU.Item.path.arenasHint"),
       contacts: text("SPU.Item.path.contacts"),
@@ -59,6 +71,7 @@ export class EdgeData extends foundry.abstract.TypeDataModel {
       kind: new f.StringField({ required: true, initial: "edge", choices: choices(SPU.edgeKinds, "SPU.EdgeKind"), label: "SPU.Item.edge.kind" }),
       rating: int("SPU.Item.rating", 1, 1, 5),
       prerequisites: text("SPU.Item.prerequisites"),
+      requires: requires(),
       enhancements: enhancements(),
       description: description()
     };

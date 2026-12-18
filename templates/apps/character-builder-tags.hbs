@@ -1,0 +1,13 @@
+<div class="spu-chb-tags">
+  {{#each tagSlots}}
+  <details class="spu-chb-drop">
+    <summary {{#if hint}}data-tooltip="{{hint}}"{{/if}}>{{#if value}}{{value}}{{else}}<span class="hint">{{localize "SPU.CB.chooseTag"}}</span>{{/if}}</summary>
+    <ul>
+      {{#each @root.tagOptions}}
+      <li><button type="button" data-action="setTag" data-index="{{../index}}" data-n="{{../n}}" data-tag="{{label}}" data-tooltip="{{hint}}" data-tooltip-direction="RIGHT">{{label}}</button></li>
+      {{/each}}
+      <li><input type="text" name="contactTag.{{index}}.{{n}}" value="{{own}}" placeholder="{{localize 'SPU.CB.ownTag'}}"></li>
+    </ul>
+  </details>
+  {{/each}}
+</div>

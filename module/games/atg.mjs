@@ -1,7 +1,7 @@
 import { SPU, SYSTEM_ID, choices } from "../config.mjs";
 import { CharacterSheet } from "../sheets/actor-sheet.mjs";
 import { Momentum } from "../momentum.mjs";
-import { enhancements } from "../data/item.mjs";
+import { enhancements, requires } from "../data/item.mjs";
 
 /**
  * At the Gates: the Soul (Echelon and Energy), Arts with their techniques, and spells on cooldown.
@@ -25,6 +25,7 @@ export class TechniqueData extends foundry.abstract.TypeDataModel {
       source: text("SPU.Item.source", "SPU.Item.sourceHint"),
       art: text("SPU.Item.technique.art"),
       prerequisites: text("SPU.Item.prerequisites"),
+      requires: requires(),
       cost: text("SPU.Item.technique.cost", "SPU.Item.technique.costHint"),
       readiness: text("SPU.Item.technique.readiness", "SPU.Item.technique.readinessHint"),
       desperation: text("SPU.Item.technique.desperation", "SPU.Item.technique.desperationHint"),
@@ -58,6 +59,7 @@ export class SpellData extends foundry.abstract.TypeDataModel {
       style: new f.StringField({ required: true, initial: "simple", choices: choices(SPU.sorceryStyles, "SPU.SorceryStyle"), label: "SPU.Item.spell.style" }),
       rating: new f.NumberField({ required: true, nullable: false, integer: true, initial: 1, min: 1, max: 5, label: "SPU.Item.rating" }),
       prerequisites: text("SPU.Item.prerequisites"),
+      requires: requires(),
       pool: text("SPU.Item.spell.pool", "SPU.Item.spell.poolHint"),
       tricks: text("SPU.Item.spell.tricks"),
       // Jadestorm: what a Sorcery or Chain is rolled against, and how long it lasts.

@@ -8,6 +8,7 @@ import { SPUItemSheet } from "./sheets/item-sheet.mjs";
 import { SPUImporter, addImporterButton } from "./importer/app.mjs";
 import { SPUCompendiumBrowser, addBrowserButton, setupBrowser } from "./compendium-browser.mjs";
 import { SPUAntagonistBuilder, addBuilderButton } from "./antagonist-builder.mjs";
+import { SPUCharacterBuilder, addCharacterBuilderButton, setupCharacterBuilder } from "./character-builder/app.mjs";
 import { TechniqueData, SpellData, AtGCharacterSheet } from "./games/atg.mjs";
 import { Momentum, registerMomentum, setupMomentum } from "./momentum.mjs";
 import { registerKaos } from "./kaos.mjs";
@@ -21,7 +22,8 @@ import { MonsterKingdomsCharacterSheet } from "./games/monsterkingdoms.mjs";
 
 Hooks.once("init", () => {
   CONFIG.SPU = SPU;
-  game.spu = { config: SPU, rollAction, resolveRoll, importer: () => SPUImporter.open(), browser: () => SPUCompendiumBrowser.open(), antagonistBuilder: actor => SPUAntagonistBuilder.open(actor), momentum: Momentum };
+  game.spu = { config: SPU, rollAction, resolveRoll, importer: () => SPUImporter.open(), browser: () => SPUCompendiumBrowser.open(), antagonistBuilder: actor => SPUAntagonistBuilder.open(actor),
+    characterBuilder: options => SPUCharacterBuilder.open(options), momentum: Momentum };
   registerMomentum();
 
   // The game new characters are made for. Characters of other games can still be added to the same world.
@@ -45,7 +47,9 @@ Hooks.once("init", () => {
   foundry.applications.handlebars.loadTemplates({
     spuItemDesc: `systems/${SYSTEM_ID}/templates/parts/item-desc.hbs`,
     spuLineGenerators: `systems/${SYSTEM_ID}/templates/lines/generators.hbs`,
-    spuLineMagic: `systems/${SYSTEM_ID}/templates/lines/magic-row.hbs`
+    spuLineMagic: `systems/${SYSTEM_ID}/templates/lines/magic-row.hbs`,
+    spuCharacterBuilderSheet: `systems/${SYSTEM_ID}/templates/apps/character-builder-sheet.hbs`,
+    spuCharacterBuilderTags: `systems/${SYSTEM_ID}/templates/apps/character-builder-tags.hbs`
   });
 
   // The World Below: the Kaos level of the place the party is in, set from the scene controls.
@@ -127,3 +131,6 @@ Hooks.on("renderCompendiumDirectory", addBrowserButton);
 // The Antagonist Builder opens from the Actors sidebar, for the Storyguide.
 Hooks.on("renderActorDirectory", addBuilderButton);
 Hooks.once("ready", setupBrowser);
+// The Character Builder opens from the Actors sidebar, for everyone; its chat cards carry the draft and its approval.
+Hooks.on("renderActorDirectory", addCharacterBuilderButton);
+Hooks.once("init", setupCharacterBuilder);

@@ -1,0 +1,12 @@
+<div class="spu-chb-sheet">
+  {{#each arenas}}
+  <div class="arena">
+    <p class="arena-name">{{label}}</p>
+    {{#each attrs}}<p class="{{#if over}}over{{/if}}"><span>{{label}}</span><strong>{{value}}</strong></p>{{/each}}
+  </div>
+  {{/each}}
+  <div class="skills">
+    <p class="arena-name">{{localize "SPU.Section.skills"}}</p>
+    {{#each skills}}<p class="{{#if over}}over{{/if}}"><span>{{label}}</span><strong>{{value}}</strong></p>{{else}}<p class="hint">—</p>{{/each}}
+  </div>
+</div>
